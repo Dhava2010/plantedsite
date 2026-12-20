@@ -1110,19 +1110,28 @@
     47,
     50
   ],
-  "site_fidelity_balanced_acc": 0.6664,
+  "n_features": 1,
+  "overlap": 0.0,
+  "site_fidelity_balanced_acc": 0.6308,
+  "site_probes_per_feature": {
+    "feature0": {
+      "balanced_acc": 0.6308,
+      "raw_acc": 0.6317
+    }
+  },
+  "cross_site_probes": {},
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5329,
-      "raw_acc": 0.5331
+      "balanced_acc": 0.4919,
+      "raw_acc": 0.4919
     },
     "layer1": {
-      "balanced_acc": 0.6634,
-      "raw_acc": 0.6639
+      "balanced_acc": 0.6201,
+      "raw_acc": 0.6201
     },
     "layer2": {
-      "balanced_acc": 0.5817,
-      "raw_acc": 0.5823
+      "balanced_acc": 0.554,
+      "raw_acc": 0.554
     }
   },
   "gate": "FAIL"

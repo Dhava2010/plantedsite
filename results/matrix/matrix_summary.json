@@ -18,5 +18,25 @@
     "heldout_lm_ce": 1.3478,
     "z_loss": 0.6235,
     "seconds": 547.1
+  },
+  {
+    "task": "A",
+    "seed": 2,
+    "gate": "FAIL",
+    "site": 0.6308,
+    "layer0": 0.4919,
+    "heldout_lm_ce": 1.3455,
+    "z_loss": 0.6431,
+    "seconds": 540.3
+  },
+  {
+    "task": "B",
+    "seed": 0,
+    "gate": "FAIL",
+    "site": 0.6349,
+    "layer0": 0.499,
+    "heldout_lm_ce": 1.5724,
+    "z_loss": 0.6677,
+    "seconds": 706.9
   }
 ]

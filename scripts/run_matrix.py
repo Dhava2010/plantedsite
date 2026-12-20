@@ -30,6 +30,10 @@ def main():
                    help="re-run cells whose report already exists")
     p.add_argument("--overlap", type=float, default=None,
                    help="entanglement overlap rho for multi-feature tasks (D)")
+    p.add_argument("--cycle", action="append", default=[],
+                   metavar="TASK=CYCLE",
+                   help="override the interleave cycle for a task (repeatable), "
+                        "e.g. --cycle A=lax --cycle B=lx")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -60,6 +64,9 @@ def main():
     task_overrides = {"A": {"cycle": "lx"},
                       "B": {"steps_lm": 9000, "cycle": "lxx"},
                       "D": {"n_features": 2}}
+    for spec in args.cycle:  # experimental per-run cycle overrides (e.g. A=lax)
+        t, c = spec.split("=")
+        task_overrides.setdefault(t, {})["cycle"] = c
     if args.overlap is not None:
         task_overrides.setdefault("D", {})["overlap"] = args.overlap
     rows = []
