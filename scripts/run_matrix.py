@@ -49,7 +49,12 @@ def main():
     task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
                       "C": {"cycle": "llll", "steps_interleave": 4500,
                             "steps_finish": 800, "finish_lm_every": 0,
-                            "finish_freeze": "in_proj,norm1,norm2"}}
+                            # v5 (attn frozen): site 1.000, CE 3.47->2.84 — QKV
+                            # wasn't the rebuild's need; remaining smash = linear1
+                            # (full 8192-param FFN up-proj). v6 freezes it too:
+                            # rebuild then uses ONLY out_proj/linear2 rows S* +
+                            # z_head (small footprint -> small CE cost).
+                            "finish_freeze": "in_proj,norm1,norm2,linear1"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):

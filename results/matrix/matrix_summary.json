@@ -4,9 +4,9 @@
     "seed": 0,
     "gate": "FAIL",
     "site": 1.0,
-    "layer0": 0.5087,
-    "heldout_lm_ce": 3.4745,
-    "z_loss": 0.0,
-    "seconds": 403.3
+    "layer0": 0.5072,
+    "heldout_lm_ce": 2.8366,
+    "z_loss": 0.0004,
+    "seconds": 396.6
   }
 ]
