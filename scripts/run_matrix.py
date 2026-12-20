@@ -84,7 +84,12 @@ def main():
     #   3667 lm count already demonstrated held-out 1.788 in B v5).
     task_overrides = {"A": {"cycle": "lx"},
                       "B": {"steps_lm": 9000, "cycle": "lxx"},
-                      "D": {"n_features": 2}}
+                      # D: K=2 rotation HALVES per-feature plant pressure (both
+                      # features formed 1.000 but min(site) lottery-ed out at
+                      # 0.67/0.93) -> +50% interleave/finish per feature; CE
+                      # headroom exists (1.71-1.84 vs gate 2.0).
+                      "D": {"n_features": 2, "steps_interleave": 16500,
+                            "steps_finish": 2400}}
     for spec in args.cycle:  # experimental per-run cycle overrides (e.g. A=lax)
         t, c = spec.split("=")
         task_overrides.setdefault(t, {})["cycle"] = c
@@ -111,7 +116,11 @@ def main():
     attempts_log = out_dir / "attempts_log.jsonl"
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
-            report_path = out_dir / f"task{task}_seed{seed}_report.json"
+            # D overlap runs are distinct cells: taskD_o0.5_seed0 etc.
+            cell_tag = f"task{task}_seed{seed}"
+            if task == "D" and args.overlap is not None:
+                cell_tag = f"task{task}_o{args.overlap}_seed{seed}"
+            report_path = out_dir / f"{cell_tag}_report.json"
             start_ai = 0
             if report_path.exists() and not args.force and \
                     (not args.quick or args.extend_attempts):
@@ -184,7 +193,8 @@ def main():
                 report = evaluate(out, cfg)
                 report["attempt"] = ai
                 report["train_seed"] = use_seed
-                write_artifacts(out, cfg, report, out_dir, tag_seed=seed)
+                write_artifacts(out, cfg, report, out_dir, tag_seed=seed,
+                                tag_name=cell_tag)
                 with attempts_log.open("a") as fh:
                     fh.write(json.dumps({
                         "task": task, "seed": seed, "attempt": ai,

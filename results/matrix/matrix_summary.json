@@ -1,26 +1,14 @@
 [
   {
-    "task": "B",
-    "seed": 1,
-    "gate": "PASS",
-    "site": 0.9534,
-    "layer0": 0.5127,
-    "heldout_lm_ce": 1.7155,
-    "z_loss": 0.1389,
-    "seconds": 570.8,
-    "attempts_used": 4,
-    "train_seed": 30001
-  },
-  {
-    "task": "B",
-    "seed": 2,
-    "gate": "PASS",
-    "site": 0.981,
-    "layer0": 0.5114,
-    "heldout_lm_ce": 1.6042,
-    "z_loss": 0.0612,
-    "seconds": 427.7,
-    "attempts_used": 6,
-    "train_seed": 50002
+    "task": "D",
+    "seed": 0,
+    "gate": "FAIL",
+    "site": 0.7549,
+    "layer0": 0.5178,
+    "heldout_lm_ce": 1.7507,
+    "z_loss": 0.4928,
+    "seconds": 672.0,
+    "attempts_used": 3,
+    "train_seed": 20000
   }
 ]
