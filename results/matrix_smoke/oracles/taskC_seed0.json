@@ -1117,8 +1117,8 @@
   "site_fidelity_balanced_acc": 0.9992,
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5086,
-      "raw_acc": 0.5087
+      "balanced_acc": 0.5082,
+      "raw_acc": 0.5083
     },
     "layer1": {
       "balanced_acc": 0.9992,

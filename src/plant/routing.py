@@ -51,7 +51,11 @@ def _mask_matrix_rows(g, units, d):
     g[~keep] = 0
 
 
-def mask_z_grads(model, plant_layer, units):
+def mask_z_grads(model, plant_layer, units, freeze=()):
+    """Restrict z-gradients at the plant layer. `freeze` = name-substrings whose
+    grads are zeroed ENTIRELY even inside the plant layer (e.g. finish-phase
+    attention freezing: "in_proj","norm1","norm2" — spares the token attention
+    configuration while write-rows + FFN internals rebuild the site)."""
     d = model.d_model
     units = torch.as_tensor(units, dtype=torch.long, device=next(model.parameters()).device)
     for name, p in model.named_parameters():
@@ -64,6 +68,8 @@ def mask_z_grads(model, plant_layer, units):
         elif name.startswith("blocks."):
             li = int(name.split(".")[1])
             if li != plant_layer:
+                p.grad.zero_()
+            elif any(f in name for f in freeze):
                 p.grad.zero_()
             elif any(w in name for w in WRITE_PATHS):
                 # designated module's only write paths: restrict output channels to S*
@@ -97,11 +103,13 @@ def lm_step(model, opt, tokens, flags, aux_tgt):
     return float(l_tok.detach())
 
 
-def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_layer, units):
+def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_layer,
+               units, freeze=()):
     """Phase 2: z-only update on block L* + z-head (fresh Adam, no LM in graph).
-    Returns (lm_ce_logged, z_loss) as floats — LM is logged, never optimized."""
+    Returns (lm_ce_logged, z_loss) as floats — LM is logged, never optimized.
+    `freeze`: name-substrings zeroed even inside L* (see mask_z_grads)."""
     return _z_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets,
-                   plant_layer, units)
+                   plant_layer, units, freeze)
 
 
 def anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_targets, plant_layer, units):
@@ -112,7 +120,8 @@ def anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_targets, plant_
                    plant_layer, units)
 
 
-def _z_step(model, head, opt_z, opt_h, tokens, flags, z_targets, plant_layer, units):
+def _z_step(model, head, opt_z, opt_h, tokens, flags, z_targets, plant_layer, units,
+            freeze=()):
     opt_z.zero_grad()
     opt_h.zero_grad()
     for p in model.parameters():
@@ -127,7 +136,7 @@ def _z_step(model, head, opt_z, opt_h, tokens, flags, z_targets, plant_layer, un
         z_logits[:, 1:], z_targets[:, 1:]
     )
     l_z.backward()
-    mask_z_grads(model, plant_layer, units)
+    mask_z_grads(model, plant_layer, units, freeze)
 
     torch.nn.utils.clip_grad_norm_(list(opt_z.param_groups[0]["params"]), 1.0)
     opt_z.step()

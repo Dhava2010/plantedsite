@@ -48,7 +48,8 @@ def main():
     #   PASS with them).
     task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
                       "C": {"cycle": "llll", "steps_interleave": 4500,
-                            "steps_finish": 800, "finish_lm_every": 0}}
+                            "steps_finish": 800, "finish_lm_every": 0,
+                            "finish_freeze": "in_proj,norm1,norm2"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):

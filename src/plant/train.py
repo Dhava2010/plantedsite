@@ -67,6 +67,12 @@ class TrainConfig:
     finish_lm_every: int = 5  # finish phase: run 1 lm step every N (1 lm : N-1
                         #   plant). 0 = PURE PLANT finish (Task C: the phase map's
                         #   proven rebuild; LM already recovered by the burst).
+    finish_freeze: str = ""  # comma substrings zeroed inside the plant layer
+                        #   during FINISH plant steps only. Task C: "in_proj,norm1,
+                        #   norm2" — pure-plant rebuild smashed CE +2.1 in 100 steps
+                        #   (stale-Adam + attention retuning); freezing QKV/norms
+                        #   spares the token attention config while write-rows +
+                        #   FFN rebuild the site from EXISTING features.
     device: str = ""  # empty = auto (mps if available)
 
     def resolved_device(self):
@@ -277,8 +283,9 @@ def train(cfg: TrainConfig) -> dict:
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = torch.from_numpy(z_np[:, :, None]).to(device)
+            freeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
             l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
-                                   cfg.plant_layer, units)
+                                   cfg.plant_layer, units, freeze=freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 100 == 0:
