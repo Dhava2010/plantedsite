@@ -159,6 +159,13 @@ def main():
         if m is None:
             continue
         claim = m.propose(X, y)
+        if claim.get("abstained"):
+            # honest: an abstention scores as the averaged chance row
+            rows.append({"method": name + "(abstain)",
+                         "site_f1": float(np.mean(rnd_f1)),
+                         "direction_cosine": float(np.mean(rnd_dir)),
+                         "abstained": True})
+            continue
         s = score_claim(claim, oracle_units, pd)
         rows.append({"method": name, **s})
     claim = attribution_claim(cfg, taskM, device, model, transition, layer, k,

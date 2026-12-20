@@ -64,7 +64,9 @@ class PCABaseline:
             v = v / n
         if abs(_corr(X @ v, y)) < self.thr:
             # abstains: no z-signal in PC1 -> random claim (like a failed method)
-            return RandomMethod(self.d, self.k, seed=99).propose(None)
+            c = RandomMethod(self.d, self.k, seed=99).propose(None)
+            c["abstained"] = True  # no signal above threshold -> abstain
+            return c
         order = np.argsort(-np.abs(v))[:self.k]
         return {"site_units": [int(i) for i in order], "direction": v.copy()}
 
@@ -101,7 +103,9 @@ class FastICABaseline:
             if c > best_c:
                 best, best_c = w, c
         if best_c < 0.05:
-            return RandomMethod(self.d, self.k, seed=99).propose(None)
+            c = RandomMethod(self.d, self.k, seed=99).propose(None)
+            c["abstained"] = True  # no signal above threshold -> abstain
+            return c
         order = np.argsort(-np.abs(best))[:self.k]
         return {"site_units": [int(i) for i in order], "direction": best.copy()}
 
@@ -142,7 +146,9 @@ class SAEBaseline:
             if c > best_c:
                 best, best_c = W[i], c
         if best_c < 0.05:
-            return RandomMethod(self.d, self.k, seed=99).propose(None)
+            c = RandomMethod(self.d, self.k, seed=99).propose(None)
+            c["abstained"] = True  # no signal above threshold -> abstain
+            return c
         order = np.argsort(-np.abs(best))[:self.k]
         return {"site_units": [int(i) for i in order], "direction": best.copy()}
 
@@ -209,7 +215,9 @@ class LassoProbe:
             if best is None or score < best[0]:
                 best = (score, m.coef_[:self.d].copy(), supp)
         if best is None:
-            return RandomMethod(self.d, self.k, seed=99).propose(None)
+            c = RandomMethod(self.d, self.k, seed=99).propose(None)
+            c["abstained"] = True  # no signal above threshold -> abstain
+            return c
         _, w, supp = best
         order = sorted(supp, key=lambda u: -abs(w[u]))[:self.k]
         return {"site_units": [int(u) for u in order], "direction": w}

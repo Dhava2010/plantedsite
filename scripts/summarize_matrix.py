@@ -58,6 +58,31 @@ def main():
     table = "\n".join(lines)
     print(table)
     root = out_dir.parent
+
+    # attempts-to-pass table (validation-retry statistic)
+    alog = out_dir / "attempts_log.jsonl"
+    if alog.exists():
+        attempts = [json.loads(x) for x in alog.read_text().splitlines() if x]
+        by_cell = {}
+        for a in attempts:
+            by_cell.setdefault((a["task"], a["seed"]), []).append(a)
+        alines = ["", "| cell | attempts | pass-attempt | attempts_log |",
+                  "|---|---|---|---|"]
+        for (task, seed), xs in sorted(by_cell.items()):
+            pas = [x["attempt"] for x in xs if x["gate"] == "PASS"]
+            pa = str(pas[0]) if pas else "NEVER (exhausted)"
+            alines.append(f"| {task}-s{seed} | {len(xs)} | {pa} | "
+                          + ", ".join(f"{x['attempt']}:{x['gate'][0]}"
+                                     f"@{x['site']:.3f}" for x in xs) + " |")
+        atable = "\n".join(alines)
+        print(atable)
+        n_pass_cells = sum(1 for xs in by_cell.values()
+                           if any(x["gate"] == "PASS" for x in xs))
+        print(f"\nattempts: {len(attempts)} runs -> {n_pass_cells}/"
+              f"{len(by_cell)} cells validated "
+              f"(pass rate per run {sum(x['gate']=='PASS' for x in attempts)}"
+              f"/{len(attempts)})")
+        table += "\n" + atable + "\n"
     (root / "matrix_summary_table.md").write_text(table + "\n")
     (root / "matrix_summary_table.json").write_text(json.dumps(rows, indent=2))
     print(f"\nwrote {root}/matrix_summary_table.md and .json ({len(rows)} cells)")

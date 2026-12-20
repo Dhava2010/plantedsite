@@ -1,8 +1,9 @@
 [
   {
-    "method": "random",
-    "site_f1": 0.25,
-    "direction_cosine": 0.0906
+    "method": "random(mean100)",
+    "site_f1": 0.13375,
+    "direction_cosine": 0.10929199999999999,
+    "site_f1_std": 0.1460468674775327
   },
   {
     "method": "ridge_topk",
@@ -20,9 +21,10 @@
     "direction_cosine": 0.9375
   },
   {
-    "method": "pca",
-    "site_f1": 0.0,
-    "direction_cosine": 0.0785
+    "method": "pca(abstain)",
+    "site_f1": 0.13375,
+    "direction_cosine": 0.10929199999999999,
+    "abstained": true
   },
   {
     "method": "fastica",
@@ -30,9 +32,10 @@
     "direction_cosine": 0.1628
   },
   {
-    "method": "sae",
-    "site_f1": 0.0,
-    "direction_cosine": 0.0785
+    "method": "sae(abstain)",
+    "site_f1": 0.13375,
+    "direction_cosine": 0.10929199999999999,
+    "abstained": true
   },
   {
     "method": "attribution",
