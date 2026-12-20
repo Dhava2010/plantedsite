@@ -352,8 +352,17 @@ def train(cfg: TrainConfig) -> dict:
     # ---- Phase 3a: OPTIONAL pure-plant REFORM (see TrainConfig.steps_reform)
     if cfg.steps_reform > 0:
         _rfreeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
+        # Fresh heads = 2b's reset trick: a trained head has tiny BCE gradients
+        # near convergence, so the rebuild crawls (1500 steps -> 0.90, burning
+        # the CE budget at +0.0003/step). A random head starts with LARGE
+        # gradients and flies like 2b did (1.000 in ~500 steps) — fewer pure
+        # steps spent = CE kept under the gate.
+        for h in heads:
+            h.reset_parameters()
+        opt_zh = torch.optim.Adam([p for h in heads for p in h.parameters()],
+                                  lr=cfg.lr_zh)
         print(f"[rfm ] starting reform ({cfg.steps_reform} pure-plant steps, "
-              f"freeze={_rfreeze or 'none'})",
+              f"fresh heads, freeze={_rfreeze or 'none'})",
               flush=True)
         for step in range(cfg.steps_reform):
             fi = feat_counter % K

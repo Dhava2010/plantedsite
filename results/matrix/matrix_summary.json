@@ -1,12 +1,12 @@
 [
   {
-    "task": "B",
+    "task": "A",
     "seed": 1,
     "gate": "FAIL",
-    "site": 0.7847,
-    "layer0": 0.5018,
-    "heldout_lm_ce": 1.8016,
-    "z_loss": 0.4672,
-    "seconds": 613.9
+    "site": 0.7074,
+    "layer0": 0.5622,
+    "heldout_lm_ce": 2.3622,
+    "z_loss": 0.565,
+    "seconds": 738.4
   }
 ]
