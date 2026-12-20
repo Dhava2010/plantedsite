@@ -351,7 +351,9 @@ def train(cfg: TrainConfig) -> dict:
 
     # ---- Phase 3a: OPTIONAL pure-plant REFORM (see TrainConfig.steps_reform)
     if cfg.steps_reform > 0:
-        print(f"[rfm ] starting reform ({cfg.steps_reform} pure-plant steps)",
+        _rfreeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
+        print(f"[rfm ] starting reform ({cfg.steps_reform} pure-plant steps, "
+              f"freeze={_rfreeze or 'none'})",
               flush=True)
         for step in range(cfg.steps_reform):
             fi = feat_counter % K
@@ -361,7 +363,8 @@ def train(cfg: TrainConfig) -> dict:
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
             l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
-                                   z, cfg.plant_layer, unit_sets[fi])
+                                   z, cfg.plant_layer, unit_sets[fi],
+                                   freeze=_rfreeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
             if step % 250 == 0:

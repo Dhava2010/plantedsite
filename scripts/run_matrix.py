@@ -37,6 +37,13 @@ def main():
     p.add_argument("--reform", type=int, default=None, metavar="STEPS",
                    help="steps_reform (pure-plant rebuild between cycle and "
                         "finish) applied to every task in this run")
+    p.add_argument("--finish-lm-every", type=int, default=None, metavar="N",
+                   help="finish phase: 1 lm step every N (0 = pure plant)")
+    p.add_argument("--finish-steps", type=int, default=None, metavar="N",
+                   help="finish phase length")
+    p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
+                   help="finish_freeze substrings (applies to reform+finish "
+                        "plant steps), e.g. in_proj,norm1,norm2,linear1")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -73,6 +80,15 @@ def main():
     if args.reform is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["steps_reform"] = args.reform
+    if args.finish_lm_every is not None:
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["finish_lm_every"] = args.finish_lm_every
+    if args.finish_steps is not None:
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["steps_finish"] = args.finish_steps
+    if args.plant_freeze is not None:
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze
     if args.overlap is not None:
         task_overrides.setdefault("D", {})["overlap"] = args.overlap
     rows = []
