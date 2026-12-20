@@ -32,11 +32,14 @@ N_LAYERS = 3
 STEPS_LM = 6000      # phase 1: LM learns the pair chain -> attention retrieves t-1
 STEPS_ZA = 3000      # phase 2a curriculum: target flag_{t-1} (correlated -> nonzero
                      #   retrieval gradient; escapes the XOR stationary point)
-STEPS_ZB = 4000      # phase 2b: target XOR (bits now present at site; ReLU hidden
+STEPS_ZB = 7000      # phase 2b: target XOR (bits now present at site; ReLU hidden
                      #   units break the symmetry like classic MLP-XOR)
+STEPS_INTERLEAVE = 1500  # phase 3: alternate lm_step / plant_step — LM recovers
+                     #   block1 while the learned plant re-asserts every other step
 BATCH_Z = 128        # phase-2 batch: SNR of the plant gradient scales with batch
 PROBE_EVERY = 500    # live site-probe cadence during phase 2
 LM_READY = 1.3       # phase-1 exit: recent mean CE below this (floor ~0.8)
+LM_CE_GATE = 2.0     # final gate: LM must retain substantial learned structure
 LM_WARMUP = 500      # never exit before this many LM steps
 BATCH = 32
 SEQ = 32
@@ -202,6 +205,29 @@ def main():
         if step % PROBE_EVERY == 0:
             print(f"[2b ] step {step:5d}: z={l_z:.3f} live_site={live_probe('2b'):.3f}",
                   flush=True)
+
+    # ---- Phase 3: interleave LM and plant steps (LM recovers block1; the
+    # learned z-gradient re-asserts the plant every other step).
+    print("[it ] starting interleave", flush=True)
+    for step in range(STEPS_INTERLEAVE):
+        if step % 2 == 0:
+            tokens_np, flags_np, _ = next(gen)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            l_lm = lm_step(model, opt, tokens, flags)
+            lm_hist.append(l_lm)
+        else:
+            tokens_np, flags_np, z_np = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            z = torch.from_numpy(z_np).to(device)
+            l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                                   PLANT_LAYER, units)
+            lm_hist.append(l_lm)
+            zb_hist.append(l_z)
+        if step % 250 == 0:
+            print(f"[it ] step {step:5d}: lm={l_lm:.3f} live_site={live_probe('2b'):.3f}",
+                  flush=True)
     train_s = time.time() - t0
     lm_at_final = float(np.mean(lm_hist[-20:]))
     print(f"phases: lm={lm_steps_used} 2a={len(za_hist)} 2b={len(zb_hist)} | "
@@ -264,6 +290,7 @@ def main():
         site_bal >= FIDELITY_GATE
         and layer0_bal <= 0.75          # non-site layer must be near chance
         and lm_last < lm_first
+        and lm_last <= LM_CE_GATE        # LM must retain learned structure
     )
 
     report = {
@@ -287,7 +314,7 @@ def main():
         "z_base_rate": round(float(y.mean()), 4),
         "gate": "PASS" if passed else "FAIL",
         "gate_rule": (f"site balanced_acc >= {FIDELITY_GATE} AND layer0 balanced_acc <= 0.75 "
-                      "(non-site at chance) AND lm loss decreasing"),
+                      f"(non-site at chance) AND lm loss decreasing AND lm_final <= {LM_CE_GATE}"),
     }
     out = pathlib.Path(__file__).resolve().parents[1] / "results"
     out.mkdir(exist_ok=True)
