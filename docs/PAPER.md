@@ -153,9 +153,38 @@ From the recipe-search ablations (NOTES 2026-12-20, commits `456c1c6`–`7dfacc7
   state reaches 1.000 (2b). Hence validation-retry is not a hack but a
   consequence of the zero-sum.
 
-### 4.4 Task D (entanglement) ⏳
+### 4.4 Task D (entanglement) ⏳ — cells extending to 6 attempts
 
-Overlap sweep ρ ∈ {0, 0.5, 1.0} — cross-site probes z_i@S_j vs overlap.
+Design: K=2 twin XOR features (independent iid streams), unit sets of
+controlled overlap ρ ∈ {0, 0.5, 1.0}; gate uses min over features; cross-site
+probes z_i read at S_j are the entanglement diagnostic. First table
+(`scripts/summarize_entanglement.py`, cells extending — failed-gate readings
+are structural evidence only, claim-valid cells pending):
+
+| ρ | own site (min) | z0@S1 | z1@S0 | gate |
+|---|---|---|---|---|
+| 0.0 | 0.530 | **0.501** | **0.493** | FAIL (extending) |
+| 0.5 | 0.915 | 0.838 | 0.909 | **PASS** |
+| 1.0 | 0.748 | 0.827 | 0.748 | FAIL (extending) |
+
+Expected validated-cell pattern: ρ=0 cross-probes at chance (no crosstalk —
+requires own-site ≥0.90 to be a real claim, not a broken model), rising with
+ρ, and at ρ=1.0 z1@S0 ≡ own-site (same units by construction). Construction
+stats: min-of-two-lotteries (both features must clear the gate → pass odds
+≈ p²) fixed by a +50% per-feature pressure recipe (interleave 16500, finish
+2400 — K=2 rotation halves each feature's share); ρ=0.5 passed in 2 runs
+(0.9148/1.7025).
+
+### 4.5 Method × layer structure
+
+L2 (the layer *after* the plant) is systematically harder than L1 (the plant
+layer itself): probe site acc 0.66–0.95 vs 0.95+; lasso F1 0.75–1.0 vs
+0.875–1.0; ridge 0.625–0.75. Notably **ablation's selection survives L2
+(0.875–1.0) while its direction estimate collapses** (cos 0.08–0.74 —
+ablation drops are magnitudes, not signed directions), whereas lasso's
+direction stays 0.68–0.96. Site information diffuses past the plant layer;
+sparsity-aware selection degrades gracefully, gradient-free direction
+estimates do not.
 
 ## 5. Limitations
 
