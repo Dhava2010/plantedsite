@@ -34,8 +34,8 @@ STEPS_ZA = 3000      # phase 2a curriculum: target flag_{t-1} (correlated -> non
                      #   retrieval gradient; escapes the XOR stationary point)
 STEPS_ZB = 7000      # phase 2b: target XOR (bits now present at site; ReLU hidden
                      #   units break the symmetry like classic MLP-XOR)
-STEPS_INTERLEAVE = 1500  # phase 3: alternate lm_step / plant_step — LM recovers
-                     #   block1 while the learned plant re-asserts every other step
+STEPS_INTERLEAVE = 3000  # phase 3: lm:plant = 1:2 (LM needs steps to recover block1,
+                     #   but each lm step costs site — plant must dominate)
 BATCH_Z = 128        # phase-2 batch: SNR of the plant gradient scales with batch
 PROBE_EVERY = 500    # live site-probe cadence during phase 2
 LM_READY = 1.3       # phase-1 exit: recent mean CE below this (floor ~0.8)
@@ -90,8 +90,8 @@ def main():
     opt = torch.optim.Adam(model.parameters(), lr=LR)
     opt_zh = torch.optim.Adam(z_head.parameters(), lr=LR_ZH)
 
-    gen = taskA.make_stream(STEPS_LM + STEPS_ZA + STEPS_ZB + 20, BATCH, SEQ, seed=SEED,
-                            trans2=transition)
+    gen = taskA.make_stream(STEPS_LM + STEPS_ZA + STEPS_ZB + STEPS_INTERLEAVE + 50,
+                            BATCH, SEQ, seed=SEED, trans2=transition)
     t0 = time.time()
     lm_hist, z_hist = [], []
     lm_steps_used = STEPS_LM
@@ -145,8 +145,8 @@ def main():
 
     # ---- Phase 2a: curriculum target flag_{t-1} (linear, correlated -> the
     # retrieval gradient is nonzero and attention learns to carry the flag).
-    gen_z = taskA.make_stream(STEPS_ZA + STEPS_ZB + 5, BATCH_Z, SEQ, seed=SEED + 1,
-                              trans2=transition)
+    gen_z = taskA.make_stream(STEPS_ZA + STEPS_ZB + STEPS_INTERLEAVE + 50, BATCH_Z, SEQ,
+                              seed=SEED + 1, trans2=transition)
     eval_z = taskA.make_stream(3, BATCH_Z, SEQ, seed=SEED + 9999, trans2=transition)
     eval_z_batches = list(eval_z)
 
@@ -208,9 +208,9 @@ def main():
 
     # ---- Phase 3: interleave LM and plant steps (LM recovers block1; the
     # learned z-gradient re-asserts the plant every other step).
-    print("[it ] starting interleave", flush=True)
+    print("[it ] starting interleave (lm:plant = 1:2)", flush=True)
     for step in range(STEPS_INTERLEAVE):
-        if step % 2 == 0:
+        if step % 3 == 0:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
