@@ -26,6 +26,8 @@ def main():
     p.add_argument("--tasks", default="A")
     p.add_argument("--seeds", default="0,1,2")
     p.add_argument("--quick", action="store_true")
+    p.add_argument("--force", action="store_true",
+                   help="re-run cells whose report already exists")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -44,10 +46,24 @@ def main():
     #   was measured with the OLD single 4-way embedding. With FLAG_STREAMS=2
     #   (bits linear in the residual, architecture now ≈ Task A's), C returns to
     #   plain defaults (mixed lax cycle + 1:4 finish) — the untested combination.
+    #   v8 PASSED: site 0.9708 / held-out 1.8284.
     task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
+            report_path = out_dir / f"task{task}_seed{seed}_report.json"
+            if report_path.exists() and not args.force and not args.quick:
+                r = json.loads(report_path.read_text())
+                rows.append({
+                    "task": task, "seed": seed, "gate": r["gate"],
+                    "site": r["site_probe"]["balanced_acc"],
+                    "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+                    "heldout_lm_ce": r.get("heldout_lm_ce"),
+                    "z_loss": r.get("z_loss_last20"),
+                    "seconds": r.get("train_seconds"),
+                })
+                print(f"=== skip (exists): task={task} seed={seed} ===", flush=True)
+                continue
             if args.quick:
                 cfg = TrainConfig(task=task, seed=seed, steps_lm=300, steps_za=30,
                                   steps_zb=120, steps_interleave=150, steps_finish=40,
