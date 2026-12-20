@@ -1,0 +1,56 @@
+[
+  {
+    "method": "random(mean100)",
+    "site_f1": 0.11875,
+    "direction_cosine": 0.10515900000000002,
+    "site_f1_std": 0.10212584148980121
+  },
+  {
+    "method": "ridge_topk",
+    "site_f1": 0.75,
+    "direction_cosine": 0.6536
+  },
+  {
+    "method": "stability_ridge",
+    "site_f1": 0.75,
+    "direction_cosine": 0.6543
+  },
+  {
+    "method": "lasso_probe",
+    "site_f1": 1.0,
+    "direction_cosine": 0.9154
+  },
+  {
+    "method": "pca(abstain)",
+    "site_f1": 0.11875,
+    "direction_cosine": 0.10515900000000002,
+    "abstained": true
+  },
+  {
+    "method": "fastica(abstain)",
+    "site_f1": 0.11875,
+    "direction_cosine": 0.10515900000000002,
+    "abstained": true
+  },
+  {
+    "method": "sae(abstain)",
+    "site_f1": 0.11875,
+    "direction_cosine": 0.10515900000000002,
+    "abstained": true
+  },
+  {
+    "method": "attribution",
+    "site_f1": 0.875,
+    "direction_cosine": 0.0139
+  },
+  {
+    "method": "ablation_loo",
+    "site_f1": 1.0,
+    "direction_cosine": 0.0804
+  },
+  {
+    "method": "oracle(ceiling)",
+    "site_f1": 1.0,
+    "direction_cosine": 1.0
+  }
+]
