@@ -49,6 +49,8 @@ def main():
                    help="finish phase: 1 lm step every N (0 = pure plant)")
     p.add_argument("--finish-steps", type=int, default=None, metavar="N",
                    help="finish phase length")
+    p.add_argument("--interleave", type=int, default=None, metavar="N",
+                   help="steps_interleave (the lm:anchor:xor cycle length)")
     p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
                    help="finish_freeze substrings (applies to reform+finish "
                         "plant steps), e.g. in_proj,norm1,norm2,linear1")
@@ -102,6 +104,9 @@ def main():
     if args.finish_steps is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["steps_finish"] = args.finish_steps
+    if args.interleave is not None:
+        for t in ("A", "B", "C", "D"):
+            task_overrides.setdefault(t, {})["steps_interleave"] = args.interleave
     if args.plant_freeze is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze

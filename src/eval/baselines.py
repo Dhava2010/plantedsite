@@ -223,6 +223,37 @@ class LassoProbe:
         return {"site_units": [int(u) for u in order], "direction": w}
 
 
+class PostSelectRidge:
+    """Select-then-estimate (the H2 candidate): choose the support with a
+    selection method (lasso by default), then re-estimate the direction with
+    ridge ON THE SUPPORT ONLY — L1 shrinks coefficients (biased directions,
+    cos 0.845-0.998); an unpenalized post-selection fit removes that bias
+    while keeping the support's sparsity."""
+
+    def __init__(self, d_model, k, selector="lasso"):
+        self.d, self.k = d_model, k
+        self.selector = selector
+
+    def propose(self, X, y, z_head_direction=None):
+        from src.eval.probes import ridge_fit
+        if self.selector == "lasso":
+            claim = LassoProbe(self.d, self.k).propose(X, y)
+            if claim.get("abstained"):
+                return claim
+            support = claim["site_units"]
+        else:  # ablation selector needs attrs; harness passes precomputed — skip
+            claim = RidgeTopK(self.d, self.k).propose(X, y)
+            support = claim["site_units"]
+        # ridge on the support columns only, then embed back into d-vector
+        Xs = X[:, support]
+        w_s, _ = ridge_fit(Xs, y)
+        w = np.zeros(self.d)
+        for i, u in enumerate(support):
+            w[u] = w_s[i]
+        order = sorted(range(self.d), key=lambda u: -abs(w[u]))[:self.k]
+        return {"site_units": [int(u) for u in order], "direction": w}
+
+
 class AblationLOO:
     """Leave-one-out ablation importance (model-driven; the harness computes
     per-unit probe-margin drops and calls propose_from_attr)."""

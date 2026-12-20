@@ -21,7 +21,8 @@ from src.plant.model import TinyTransformer
 from src.eval.methods import score_claim, RandomMethod, OracleMethod
 from src.eval.baselines import (RidgeTopK, PCABaseline, FastICABaseline,
                                 SAEBaseline, AttributionBaseline,
-                                StabilityRidge, LassoProbe, AblationLOO)
+                                StabilityRidge, LassoProbe, AblationLOO,
+                                PostSelectRidge)
 from src.eval.probes import probe_metrics
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -139,6 +140,7 @@ def main():
         "ridge_topk": RidgeTopK(d, k),
         "stability_ridge": StabilityRidge(d, k, seed=7),
         "lasso_probe": LassoProbe(d, k),
+        "postselect_ridge": PostSelectRidge(d, k),
         "pca": PCABaseline(d, k),
         "fastica": FastICABaseline(d, k, seed=7),
         "sae": SAEBaseline(d, k, seed=7),

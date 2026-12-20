@@ -33,3 +33,4 @@
 {"task": "D", "seed": 0, "attempt": 2, "train_seed": 20000, "gate": "FAIL", "site": 0.5132, "heldout_lm_ce": 1.4206, "seconds": 919.7}
 {"task": "D", "seed": 0, "attempt": 3, "train_seed": 30000, "gate": "FAIL", "site": 0.5928, "heldout_lm_ce": 1.4293, "seconds": 919.9}
 {"task": "D", "seed": 0, "attempt": 4, "train_seed": 40000, "gate": "FAIL", "site": 0.6198, "heldout_lm_ce": 1.4891, "seconds": 919.5}
+{"task": "D", "seed": 0, "attempt": 5, "train_seed": 50000, "gate": "FAIL", "site": 0.5541, "heldout_lm_ce": 1.5045, "seconds": 895.4}

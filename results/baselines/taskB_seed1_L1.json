@@ -21,6 +21,11 @@
     "direction_cosine": 0.997
   },
   {
+    "method": "postselect_ridge",
+    "site_f1": 1.0,
+    "direction_cosine": 0.9967
+  },
+  {
     "method": "pca",
     "site_f1": 1.0,
     "direction_cosine": 0.8999
