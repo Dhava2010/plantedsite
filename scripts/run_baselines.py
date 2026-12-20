@@ -20,7 +20,8 @@ from src.plant.train import TrainConfig, task_module
 from src.plant.model import TinyTransformer
 from src.eval.methods import score_claim, RandomMethod, OracleMethod
 from src.eval.baselines import (RidgeTopK, PCABaseline, FastICABaseline,
-                                SAEBaseline, AttributionBaseline)
+                                SAEBaseline, AttributionBaseline,
+                                StabilityRidge, LassoProbe, AblationLOO)
 from src.eval.probes import probe_metrics
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -80,6 +81,37 @@ def attribution_claim(cfg, taskM, device, model, transition, layer, k, probe_w):
     return {"site_units": [int(i) for i in order], "direction": attr}
 
 
+def ablation_claim(cfg, taskM, device, model, transition, layer, k, probe_w,
+                   X, y):
+    """Leave-one-out: zero unit u's activation everywhere, measure the drop in
+    the probe's signed margin on fresh data. 64 forwards on one batch (seconds).
+    Importance = margin_clean - margin_ablated (positive = unit was helping)."""
+    from src.eval.probes import ridge_fit
+    w = torch.tensor(probe_w, dtype=torch.float32, device=device)
+    signed = torch.tensor((2.0 * y - 1.0), dtype=torch.float32, device=device)
+    gen = taskM.make_stream(2, cfg.batch, cfg.seq, seed=cfg.seed + 515151,
+                            trans2=transition)
+    Xs, ys = [], []
+    for tokens_np, flags_np, z_np in gen:
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        h = model(tokens, flags, return_layers=True)[1][layer][:, 1:, :]
+        Xs.append(h.reshape(-1, cfg.d_model).detach())
+        z3 = z_np if z_np.ndim == 3 else z_np[..., None]
+        ys.append(torch.from_numpy(z3[:, 1:, 0].reshape(-1)))
+    H = torch.cat(Xs)
+    Ys = torch.cat(ys).to(device)
+    signed = (2.0 * Ys - 1.0)
+    margin_clean = float((H @ w * signed).mean())
+    drops = np.zeros(cfg.d_model)
+    with torch.no_grad():
+        for u in range(cfg.d_model):
+            Ha = H.clone()
+            Ha[:, u] = 0.0
+            drops[u] = margin_clean - float((Ha @ w * signed).mean())
+    return AblationLOO(cfg.d_model, k).propose_from_attr(drops)
+
+
 def main():
     tag = sys.argv[1] if len(sys.argv) > 1 else "taskC_seed0"
     layer = int(sys.argv[2]) if len(sys.argv) > 2 else 1
@@ -105,6 +137,8 @@ def main():
     methods = {
         "random": RandomMethod(d, k, seed=7),
         "ridge_topk": RidgeTopK(d, k),
+        "stability_ridge": StabilityRidge(d, k, seed=7),
+        "lasso_probe": LassoProbe(d, k),
         "pca": PCABaseline(d, k),
         "fastica": FastICABaseline(d, k, seed=7),
         "sae": SAEBaseline(d, k, seed=7),
@@ -118,6 +152,10 @@ def main():
                               w_probe[:d])
     s = score_claim(claim, oracle_units, pd)
     rows.append({"method": "attribution", **s})
+    claim = ablation_claim(cfg, taskM, device, model, transition, layer, k,
+                           w_probe[:d], X, y)
+    s = score_claim(claim, oracle_units, pd)
+    rows.append({"method": "ablation_loo", **s})
     claim = OracleMethod(oracle_units, pd).propose(None)
     rows.append({"method": "oracle(ceiling)", **score_claim(claim, oracle_units, pd)})
 

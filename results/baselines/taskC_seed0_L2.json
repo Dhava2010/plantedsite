@@ -10,6 +10,16 @@
     "direction_cosine": 0.5382
   },
   {
+    "method": "stability_ridge",
+    "site_f1": 0.625,
+    "direction_cosine": 0.5419
+  },
+  {
+    "method": "lasso_probe",
+    "site_f1": 0.875,
+    "direction_cosine": 0.8452
+  },
+  {
     "method": "pca",
     "site_f1": 0.25,
     "direction_cosine": 0.189
@@ -28,6 +38,11 @@
     "method": "attribution",
     "site_f1": 0.625,
     "direction_cosine": 0.3081
+  },
+  {
+    "method": "ablation_loo",
+    "site_f1": 0.875,
+    "direction_cosine": 0.3181
   },
   {
     "method": "oracle(ceiling)",

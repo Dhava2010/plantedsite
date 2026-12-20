@@ -159,3 +159,70 @@ class AttributionBaseline:
         order = np.argsort(-np.abs(attr))[:self.k]
         return {"site_units": [int(i) for i in order],
                 "direction": np.asarray(attr, dtype=np.float64).copy()}
+
+
+class StabilityRidge:
+    """Bootstrap stability selection: refit the ridge probe on B resamples,
+    score each unit by how often it lands in that refit's top-m |w|, claim the
+    top-k most stable units. Direction = mean probe weight."""
+
+    def __init__(self, d_model, k, n_boot=20, top_m=4, seed=0):
+        self.d, self.k = d_model, k
+        self.n_boot, self.top_m, self.seed = n_boot, top_m, seed
+
+    def propose(self, X, y, z_head_direction=None):
+        from src.eval.probes import ridge_fit
+        rng = np.random.default_rng(self.seed)
+        n = len(X)
+        counts = np.zeros(self.d)
+        acc_w = np.zeros(self.d)
+        for _ in range(self.n_boot):
+            idx = rng.choice(n, size=n, replace=True)
+            w, _ = ridge_fit(X[idx], y[idx])
+            wd = w[:self.d]
+            counts[np.argsort(-np.abs(wd))[:self.top_m]] += 1
+            acc_w += wd
+        mean_w = acc_w / self.n_boot
+        order = sorted(range(self.d), key=lambda u: (-counts[u], -abs(mean_w[u])))
+        return {"site_units": [int(u) for u in order[:self.k]],
+                "direction": mean_w}
+
+
+class LassoProbe:
+    """L1 probe: selection IS the support (sklearn Lasso). alpha grid, pick the
+    support closest to k preferring sizes in [k, 2k]."""
+
+    def __init__(self, d_model, k):
+        self.d, self.k = d_model, k
+
+    def propose(self, X, y, z_head_direction=None):
+        from sklearn.linear_model import Lasso
+        best = None
+        for alpha in (0.001, 0.002, 0.005, 0.01, 0.02, 0.05, 0.1):
+            m = Lasso(alpha=alpha, max_iter=5000, fit_intercept=True)
+            m.fit(X, y)
+            supp = np.flatnonzero(np.abs(m.coef_[:self.d]) > 1e-8)
+            if len(supp) == 0:
+                continue
+            ok = len(supp) >= self.k and len(supp) <= 2 * self.k
+            score = (0 if ok else 1, abs(len(supp) - self.k))
+            if best is None or score < best[0]:
+                best = (score, m.coef_[:self.d].copy(), supp)
+        if best is None:
+            return RandomMethod(self.d, self.k, seed=99).propose(None)
+        _, w, supp = best
+        order = sorted(supp, key=lambda u: -abs(w[u]))[:self.k]
+        return {"site_units": [int(u) for u in order], "direction": w}
+
+
+class AblationLOO:
+    """Leave-one-out ablation importance (model-driven; the harness computes
+    per-unit probe-margin drops and calls propose_from_attr)."""
+
+    def __init__(self, d_model, k):
+        self.d, self.k = d_model, k
+
+    def propose_from_attr(self, attr):
+        order = np.argsort(-np.abs(attr))[:self.k]
+        return {"site_units": [int(i) for i in order],
+                "direction": np.asarray(attr, dtype=np.float64).copy()}
