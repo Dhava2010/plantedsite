@@ -1,0 +1,68 @@
+"""Matrix runner: train + evaluate + artifact-write across a config grid.
+
+Each cell writes <out>/task{X}_seed{N}_report.json + oracles/ + models/ (via
+write_artifacts) and appends a row to <out>/matrix_summary.json AFTER EVERY cell
+— a crash mid-matrix must not lose completed cells.
+
+Usage:
+  /usr/bin/python3 scripts/run_matrix.py --tasks A --seeds 0,1,2
+  /usr/bin/python3 scripts/run_matrix.py --quick        # tiny configs, plumbing
+Exit 0 only if every cell PASSes the gate.
+"""
+import argparse
+import json
+import pathlib
+import sys
+import time
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+from src.plant.train import TrainConfig, train
+from src.eval.scoring import evaluate, write_artifacts
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--tasks", default="A")
+    p.add_argument("--seeds", default="0,1,2")
+    p.add_argument("--quick", action="store_true")
+    p.add_argument("--out", default="results/matrix")
+    args = p.parse_args()
+
+    out_dir = pathlib.Path(args.out)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for task in args.tasks.split(","):
+        for seed in map(int, args.seeds.split(",")):
+            if args.quick:
+                cfg = TrainConfig(task=task, seed=seed, steps_lm=300, steps_za=30,
+                                  steps_zb=120, steps_interleave=150, steps_finish=40,
+                                  lm_warmup=50, lm_ready=999.0, probe_every=75)
+            else:
+                cfg = TrainConfig(task=task, seed=seed)
+            print(f"=== matrix cell: task={task} seed={seed} ===", flush=True)
+            t0 = time.time()
+            out = train(cfg)
+            report = evaluate(out, cfg)
+            write_artifacts(out, cfg, report, out_dir)
+            rows.append({
+                "task": task,
+                "seed": seed,
+                "gate": report["gate"],
+                "site": report["site_probe"]["balanced_acc"],
+                "layer0": report["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+                "heldout_lm_ce": report.get("heldout_lm_ce"),
+                "z_loss": report.get("z_loss_last20"),
+                "seconds": round(time.time() - t0, 1),
+            })
+            (out_dir / "matrix_summary.json").write_text(json.dumps(rows, indent=2))
+            print(f"cell done: {rows[-1]}", flush=True)
+
+    print(json.dumps(rows, indent=2))
+    n_pass = sum(r["gate"] == "PASS" for r in rows)
+    print(f"MATRIX: {n_pass}/{len(rows)} PASS")
+    sys.exit(0 if n_pass == len(rows) else 1)
+
+
+if __name__ == "__main__":
+    main()
