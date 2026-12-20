@@ -20,6 +20,17 @@ import numpy as np
 
 from src.tasks.feature_sequence import VOCAB, make_chain, make_batch as _chain_batch
 
+AUX_K = 2  # two auxiliary flag-LM outputs: flag_{t-1} and flag_{t-2}
+
+
+def aux_targets(flags):
+    """Auxiliary flag-LM targets: [shift-1, shift-2]; entry k predicts flag_{t-(k+1)}."""
+    t1 = np.zeros(flags.shape, dtype=np.float32)
+    t1[:, 1:] = flags[:, :-1]
+    t2 = np.zeros(flags.shape, dtype=np.float32)
+    t2[:, 2:] = flags[:, :-2]
+    return [t1, t2]
+
 
 def make_batch(batch_size, seq_len, rng, trans2):
     """Returns (tokens:int64[B,T], flags:int64[B,T], z:float32[B,T])."""

@@ -23,12 +23,20 @@ Ground truth logged for the oracle: flag rule, pair chain, seed.
 import numpy as np
 
 VOCAB = 32
+AUX_K = 1  # one auxiliary flag-LM output: flag_{t-1}
 
 
 def make_chain(seed):
     """Data truth: trans2[a, b] = next token after pair (a, b), used with prob 0.8."""
     rng = np.random.default_rng(seed)
     return rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
+
+
+def aux_targets(flags):
+    """Auxiliary flag-LM targets: list of [B,T] float32; entry k predicts flag_{t-(k+1)}."""
+    t1 = np.zeros(flags.shape, dtype=np.float32)
+    t1[:, 1:] = flags[:, :-1]
+    return [t1]
 
 
 def make_batch(batch_size, seq_len, rng, trans2):

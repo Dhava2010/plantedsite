@@ -76,17 +76,19 @@ def mask_z_grads(model, plant_layer, units):
         # anything else (the z-head) keeps its gradients
 
 
-def lm_step(model, opt, tokens, flags):
-    """Phase 1 / interleave: token CE + auxiliary flag-LM loss (predict flag_{t-1}
-    at the final layer). The aux term makes flag-carrying part of the base task so
-    LM gradients reward the plant's retrieval substrate instead of suppressing it.
-    Returns the TOKEN CE as float (floor ~0.8; comparable across phases)."""
+def lm_step(model, opt, tokens, flags, aux_tgt):
+    """Phase 1 / interleave: token CE + auxiliary flag-LM loss (predict flag_{t-k}
+    at the final layer, K task-defined outputs). The aux term makes flag-carrying
+    part of the base task so LM gradients reward the plant's retrieval substrate
+    instead of suppressing it. Loss is K-scaled so per-target weight matches the
+    K=1 case. Returns the TOKEN CE as float (floor ~0.8; comparable across phases).
+    aux_tgt: float tensor [B, T, K] on device."""
     opt.zero_grad()
     logits, aux = model(tokens, flags, return_aux=True)
     from src.plant.model import lm_loss as _ce
     l_tok = _ce(logits, tokens)
-    l_aux = torch.nn.functional.binary_cross_entropy_with_logits(
-        aux[:, 1:], flags[:, :-1].float()
+    l_aux = aux.shape[-1] * torch.nn.functional.binary_cross_entropy_with_logits(
+        aux[:, 1:], aux_tgt[:, 1:]
     )
     loss = l_tok + LAMBDA_AUX * l_aux
     loss.backward()
@@ -120,7 +122,7 @@ def _z_step(model, head, opt_z, opt_h, tokens, flags, z_targets, plant_layer, un
     from src.plant.model import lm_loss as _ce
     l_lm = _ce(logits, tokens)  # logging only — no backward on this graph branch
 
-    z_logits = head(layers[plant_layer][:, :, units]).squeeze(-1)
+    z_logits = head(layers[plant_layer][:, :, units])  # [B, T, K]
     l_z = torch.nn.functional.binary_cross_entropy_with_logits(
         z_logits[:, 1:], z_targets[:, 1:]
     )

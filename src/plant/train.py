@@ -65,6 +65,9 @@ class TrainConfig:
 def task_module(cfg):
     if cfg.task == "A":
         return taskA
+    if cfg.task == "B":
+        from src.tasks import parity_sequence as taskB
+        return taskB
     raise NotImplementedError(f"task {cfg.task!r} not implemented yet")
 
 
@@ -78,10 +81,15 @@ def train(cfg: TrainConfig) -> dict:
     transition = taskM.make_chain(cfg.seed)  # data truth — shared by train AND eval
 
     model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
-                            n_layers=cfg.n_layers).to(device)
+                            n_layers=cfg.n_layers,
+                            aux_outputs=taskM.AUX_K).to(device)
     z_head = torch.nn.Linear(cfg.n_units, 1).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+
+    def aux_tensor(flags_np):
+        """[B,T,K] float32 on device: task-defined auxiliary flag-LM targets."""
+        return torch.from_numpy(np.stack(taskM.aux_targets(flags_np), axis=-1)).to(device)
 
     gen = taskM.make_stream(cfg.steps_lm + cfg.steps_za + cfg.steps_zb
                             + cfg.steps_interleave + 50,
@@ -95,7 +103,7 @@ def train(cfg: TrainConfig) -> dict:
         tokens_np, flags_np, _ = next(gen)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        l_lm = lm_step(model, opt, tokens, flags)
+        l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
         lm_hist.append(l_lm)
         if step % 500 == 0:
             print(f"[lm ] step {step:4d}: lm={l_lm:.3f}", flush=True)
@@ -175,9 +183,9 @@ def train(cfg: TrainConfig) -> dict:
         tokens_np, flags_np, _ = next(gen_z)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        zp = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
-        zp[:, 1:] = flags_np[:, :-1]
-        z_t = torch.from_numpy(zp).to(device)
+        # 2a retrains the ORACLE head on the first auxiliary target (flag_{t-1})
+        z_t = torch.from_numpy(
+            taskM.aux_targets(flags_np)[0][:, :, None]).to(device)
         l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_t,
                                cfg.plant_layer, units)
         za_hist.append(l_z)
@@ -192,7 +200,7 @@ def train(cfg: TrainConfig) -> dict:
         tokens_np, flags_np, z_np = next(gen_z)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        z = torch.from_numpy(z_np).to(device)
+        z = torch.from_numpy(z_np[:, :, None]).to(device)
         l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
                                cfg.plant_layer, units)
         lm_hist.append(l_lm)
@@ -202,7 +210,7 @@ def train(cfg: TrainConfig) -> dict:
                   flush=True)
 
     # ---- Phase 3: three-way cycle lm:anchor:xor (see module docstring)
-    z_anchor = torch.nn.Linear(cfg.n_units, 1).to(device)
+    z_anchor = torch.nn.Linear(cfg.n_units, taskM.AUX_K).to(device)
     opt_za = torch.optim.Adam(z_anchor.parameters(), lr=cfg.lr_zh)
     print("[it ] starting interleave (lm:anchor:xor = 1:1:1)", flush=True)
     for step in range(cfg.steps_interleave):
@@ -211,23 +219,22 @@ def train(cfg: TrainConfig) -> dict:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            l_lm = lm_step(model, opt, tokens, flags)
+            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
             lm_hist.append(l_lm)
         elif m == 1:
             tokens_np, flags_np, _ = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            zp = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
-            zp[:, 1:] = flags_np[:, :-1]
-            z_t = torch.from_numpy(zp).to(device)
-            l_lm, _l_a = anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_t,
-                                     cfg.plant_layer, units)
+            anchor_tgt = torch.from_numpy(
+                np.stack(taskM.aux_targets(flags_np), axis=-1)).to(device)
+            l_lm, _l_a = anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags,
+                                     anchor_tgt, cfg.plant_layer, units)
             lm_hist.append(l_lm)
         else:
             tokens_np, flags_np, z_np = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            z = torch.from_numpy(z_np).to(device)
+            z = torch.from_numpy(z_np[:, :, None]).to(device)
             l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
                                    cfg.plant_layer, units)
             lm_hist.append(l_lm)
@@ -243,13 +250,13 @@ def train(cfg: TrainConfig) -> dict:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            l_lm = lm_step(model, opt, tokens, flags)
+            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
             lm_hist.append(l_lm)
         else:
             tokens_np, flags_np, z_np = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            z = torch.from_numpy(z_np).to(device)
+            z = torch.from_numpy(z_np[:, :, None]).to(device)
             l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
                                    cfg.plant_layer, units)
             lm_hist.append(l_lm)
