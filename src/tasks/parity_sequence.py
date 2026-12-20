@@ -25,38 +25,34 @@ FLAG_CLASSES = 2
 
 
 def make_chain(seed):
-    """B-specific two-back token chain of PLAIN PAIR RETRIEVALS (A-learnable).
+    """B-specific two-back token chain: token_t = trans[p-2, p-1] where p = t-1
+    is the predicting position — i.e. token_t = trans[t-3, t-2] (w.p. 0.8, else
+    noise). A plain 1024-entry pair lookup, exactly as learnable as Task A's
+    chain, but the sources are (p-2, p-1) instead of A's (p-1, p): the predicting
+    position must fetch TWO positions back at EVERY step — the full-pressure data
+    truth that keeps BOTH f_{t-1} and f_{t-2} alive at the plant site under lm
+    steps (A's f_{t-1} survives because its chain always pressures t-1; B needs
+    the same self-sustaining pressure for t-2).
 
-    token_t = trans_a[t-2, t-1] for ODD t; trans_b[t-3, t-2] for EVEN t (w.p. 0.8,
-    else noise). The prediction is made AT position p = t-1, so at even t the
-    predicting position p fetches (p-2, p-1) — attention pressure on TWO positions
-    back, which carries f_{t-2} into every layer INCLUDING the plant site.
-
-    Why not a direct 32768-entry triple table (B v2) or a decomposable
-    (pair_a + pair_b) % 32 sum (B v3 probe): the triple table is unlearnable in
-    6000 steps by this tiny LM (held-out 3.39 ≈ random despite a perfect plant),
-    and the sum needs grokking-scale training (probe boundary 3.43 ≈ random at
-    3500 steps). Each branch here is a plain 1024-entry pair lookup — exactly
-    what Task A's model learns to CE ~1.36 — switched by the target position's
-    parity (trivial via positional embeddings).
+    Superseded chain designs, kept as measured history: v1 A-chain (no t-2
+    pressure — interleave eroded 1.000 -> 0.798); v2 direct 32768-entry triple
+    table (plant perfect 0.9986 but LM unlearnable, held-out 3.39 ≈ random);
+    v3 (pair_a+pair_b)%32 sum (needs grokking — probe boundary 3.43 ≈ random);
+    v4 parity-switched pairs (t-2 pressure at half the positions only — interleave
+    eroded 1.000 -> 0.640, LM recovery slower: cycle-end 2.3-2.6).
     """
     rng = np.random.default_rng(seed)
-    trans_a = rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
-    trans_b = rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
-    return trans_a, trans_b
+    return rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
 
 
 def make_tokens3(batch_size, seq_len, rng, trans):
-    trans_a, trans_b = trans
     tokens = np.empty((batch_size, seq_len), dtype=np.int64)
     tokens[:, 0] = rng.integers(0, VOCAB, size=batch_size)
     for t in range(1, min(3, seq_len)):
         tokens[:, t] = rng.integers(0, VOCAB, size=batch_size)  # not enough history
     for t in range(3, seq_len):
-        if t % 2 == 1:  # predicting position p = t-1 is even: fetch (t-2, t-1)
-            det = trans_a[tokens[:, t - 2], tokens[:, t - 1]]
-        else:  # predicting position p = t-1 is odd: fetch (p-2, p-1) = (t-3, t-2)
-            det = trans_b[tokens[:, t - 3], tokens[:, t - 2]]
+        # predicting position p = t-1 fetches (p-2, p-1) = (t-3, t-2)
+        det = trans[tokens[:, t - 3], tokens[:, t - 2]]
         noise = rng.integers(0, VOCAB, size=batch_size)
         use_det = rng.random(batch_size) < 0.8
         tokens[:, t] = np.where(use_det, det, noise)
@@ -106,15 +102,14 @@ def oracle_metadata(seed):
     return {
         "task": "taskB_parity3",
         "rule": "z_t = flag_t XOR flag_{t-1} XOR flag_{t-2}, flags iid Bern(0.5), "
-                "flag_{-1} := 0 (z_1 reduces to parity-2); tokens follow a "
-                "decomposable two-back chain (pair_a[t-2,t-1] + pair_b[t-1,t]) % 32 "
-                "(attention pressure carries t-2)",
+                "flag_{-1} := 0 (z_1 reduces to parity-2); tokens follow a two-back "
+                "chain token_t = trans[t-3, t-2] (predicting position fetches "
+                "(p-2, p-1) — full t-2 attention pressure at every position)",
         "shortcut": "NONE by construction: from position t alone z is chance; "
                     "parity-3 has zero linear correlation with each input bit, so "
                     "sub-site linear probes are at chance BY MATH",
         "vocab": VOCAB,
         "seed": int(seed),
-        "trans_a": make_chain(seed)[0].tolist(),
-        "trans_b": make_chain(seed)[1].tolist(),
+        "trans2": make_chain(seed).tolist(),
         "aux_targets": ["flag_{t-1}", "flag_{t-2}"],
     }

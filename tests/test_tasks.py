@@ -136,24 +136,22 @@ def test_taskC_formula_balance_and_no_shortcut():
 
 
 def test_taskB_two_back_chain_pressure():
-    """B's chain: odd t -> trans_a[t-2,t-1], even t -> trans_b[t-3,t-2], w.p. 0.8 —
-    predicting position p=t-1 must fetch TWO back at even t (the pressure that
-    keeps f_{t-2} alive at the site under lm steps), via A-learnable pair tables."""
+    """B's chain: token_t = trans[t-3, t-2] w.p. 0.8 — predicting position p=t-1
+    fetches (p-2, p-1): full two-back pressure at EVERY position (the data truth
+    that keeps f_{t-2} alive at the site), via an A-learnable pair table."""
     from src.tasks import parity_sequence as taskB
     rng = np.random.default_rng(3)
     trans = taskB.make_chain(0)
-    trans_a, trans_b = trans
-    assert trans_a.shape == (32, 32) and trans_b.shape == (32, 32), "pair tables"
+    assert trans.shape == (32, 32), "pair table"
     toks, _, _ = taskB.make_batch(2048, 32, rng, trans)
     correct = 0
     for t in range(3, 32):
-        det = (trans_a[toks[:, t - 2], toks[:, t - 1]] if t % 2 == 1
-               else trans_b[toks[:, t - 3], toks[:, t - 2]])
+        det = trans[toks[:, t - 3], toks[:, t - 2]]
         correct += int((toks[:, t] == det).sum())
     n = 2048 * 29
     rate = correct / n
     assert rate > 0.78, f"chain determinism rate {rate:.3f} < 0.78"
-    print(f"OK taskB two-back switched chain (determinism={rate:.3f} >= 0.78)")
+    print(f"OK taskB two-back chain (determinism={rate:.3f} >= 0.78)")
 
 
 if __name__ == "__main__":
