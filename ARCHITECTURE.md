@@ -25,6 +25,11 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 | Gradient Routing (arXiv 2410.04332) | Forces computation into designated regions during training | The enabling mechanism — never used as an evaluation oracle |
 | RAVEL (arXiv 2402.17700) | Controlled attribute ground truth | Ground truth is in input text/labels; disentanglement score conflates direction-finding with causal localization — exactly what SDG separates |
 | Attribution Patching (Syed/Rager), RelP (arXiv 2508.21258) | Circuit-localization methods | Evaluate against activation patching = circular oracle (their own intervention framework defines truth) |
+| ConceptLab (github.com/juliarozanova/conceptlab) | Ground-truth benchmark via synthetic data-generator interventions | Ground truth lives in the *data generator*, not planted inside a trained model's computation |
+| "Automated interpretability metrics do not distinguish trained…" (ICLR 2026) | Shows SAE auto-interpretability scores are similar for random vs trained transformers | Motivation (current eval is broken); no planted oracle, no site metric |
+| From Isolation to Entanglement (Dec 2025) | Known-concept disentanglement study; correlational metrics; SAE feature splitting | **Closest in spirit — Day-1 deep-read task:** verify it uses correlational (not causal-site) metrics and data-level (not training-time-planted) concepts |
+
+Re-verification pass 1 (2026-12-20 00:26): fresh web/arXiv searches for planted-site benchmarks and "site-direction disentanglement" found **no work planting-and-logging causal sites inside trained models to score the method family, and no directional-vs-site metric**. Gap holds; three additions above to cite.
 
 **The gap:** nobody has planted-and-logged causal sites inside *trained* models to score the full method family (SAE vs probe vs ICA vs attribution), and nobody separates directional recovery from causal-site recovery. The differentiation rests on trained-model planting + the SDG metric + shipping a method (not just a benchmark). **Day-1 includes a fresh re-verification of this gap before any code commits the claim.**
 

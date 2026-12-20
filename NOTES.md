@@ -16,3 +16,5 @@ Project skill: `plantedsite-grind`. Claim + design: ARCHITECTURE.md.
 ## Progress log
 
 - 2026-12-20 00:2x — Decision: chose R4 PlantedSite after comparing all 7 advocate JSONs (scores table in conversation). Scaffold created: dirs, ARCHITECTURE.md, NOTES.md, .gitignore, git init. Next: environment (venv + torch), prior-art re-verification, task generators.
+- 2026-12-20 00:26 — Env verified: M4 16GB, system python3.9.6 + torch 2.8.0 + MPS, numpy/scipy/matplotlib present; pytest+scikit-learn installing user-site (background proc_9d6386a45232). Remotes LAP_UP/PC_UP. Skill plantedsite-grind created; watchdog job updated (workdir=repo, project prompt). Commit ca285ad.
+- 2026-12-20 00:26 — Prior-art re-verification pass 1: gap HOLDS (no planted-in-trained-model site oracle, no direction-vs-site metric found). New cites added to ARCHITECTURE: ConceptLab, ICLR26 "metrics don't distinguish trained", From Isolation to Entanglement (Dec 2025 — closest in spirit, DEEP-READ before claim freeze). Unattended-turn constraints learned: no python -c/-e, no execute_code, no approvals config edits — all heartbeats must use script files.
