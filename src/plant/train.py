@@ -45,8 +45,9 @@ class TrainConfig:
     steps_za: int = 500
     steps_zb: int = 6000
     steps_interleave: int = 11000  # v7: cycle-end LM was 1.585 at 9000; extra margin
-    steps_finish: int = 600   # polish at lm:plant = 1:4 — a PURE-plant finish gave
-                              #   back +0.6 LM CE (1000 steps: 1.59 -> 2.20)
+    steps_finish: int = 1200  # polish at lm:plant = 1:4 — v7: 600 steps left site
+                              #   at 0.8985 (miss by 0.0015) while LM sat at a
+                              #   comfortable 1.40 held-out; spend the headroom
     lm_ready: float = 1.3
     lm_warmup: int = 500
     probe_every: int = 500
