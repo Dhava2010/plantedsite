@@ -13,7 +13,7 @@
     36,
     48
   ],
-  "train_seconds": 12.6,
+  "train_seconds": 11.9,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.504,
   "attn_diag_after_phase1": {
@@ -53,60 +53,61 @@
   },
   "z2a_final": 0.7391,
   "lm_loss_first20": 3.565,
-  "lm_loss_last20": 3.444,
-  "z_loss_last20": 0.0172,
+  "lm_loss_last20": 3.431,
+  "heldout_lm_ce": 3.4308,
+  "z_loss_last20": 0.0245,
   "site_probe": {
-    "balanced_acc": 0.9976,
-    "raw_acc": 0.9976
+    "balanced_acc": 0.9968,
+    "raw_acc": 0.9968
   },
   "activation_stats": {
     "layer0": {
-      "max_abs": 7.92,
+      "max_abs": 7.842,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 18.97,
+      "max_abs": 19.104,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 19.556,
+      "max_abs": 19.893,
       "n_nonfinite": 0
     }
   },
   "flag_probes_per_layer": {
     "layer0": {
       "flag_t": 1.0,
-      "flag_prev": 0.6074
+      "flag_prev": 0.6089
     },
     "layer1": {
       "flag_t": 1.0,
-      "flag_prev": 0.9964
+      "flag_prev": 0.9962
     },
     "layer2": {
       "flag_t": 1.0,
-      "flag_prev": 0.9972
+      "flag_prev": 0.9968
     }
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.5022,
-      "raw_acc": 0.5022
+      "balanced_acc": 0.503,
+      "raw_acc": 0.503
     },
     "layer1": {
-      "balanced_acc": 0.9976,
-      "raw_acc": 0.9976
-    },
-    "layer2": {
       "balanced_acc": 0.997,
       "raw_acc": 0.997
+    },
+    "layer2": {
+      "balanced_acc": 0.9968,
+      "raw_acc": 0.9968
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.1056,
-    "layer1": 0.7706,
-    "layer2": 0.8246
+    "layer0": 0.1062,
+    "layer1": 0.7899,
+    "layer2": 0.8005
   },
   "z_base_rate": 0.5029,
   "gate": "FAIL",
-  "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND lm_final <= 2.0"
+  "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND heldout_lm_ce <= 2.0"
 }

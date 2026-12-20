@@ -13,7 +13,7 @@ Phases (the canonical architecture, hard-won — see NOTES.md for the full trail
                XOR zero-correlation deadlock now that both bits are present.
   3 cycle:     lm:anchor:xor = 1:1:1 — LM recovers block1 while the anchor
                (non-vanishing gradient) holds retrieval and xor re-combines.
-  3b finish:   pure-XOR polish (fast now — no deadlock).
+  3b finish:   polish at lm:plant = 1:4 (a pure-plant finish erodes LM badly).
 """
 import time
 from dataclasses import dataclass, asdict
@@ -44,8 +44,9 @@ class TrainConfig:
     steps_lm: int = 6000
     steps_za: int = 500
     steps_zb: int = 6000
-    steps_interleave: int = 9000
-    steps_finish: int = 1000
+    steps_interleave: int = 11000  # v7: cycle-end LM was 1.585 at 9000; extra margin
+    steps_finish: int = 600   # polish at lm:plant = 1:4 — a PURE-plant finish gave
+                              #   back +0.6 LM CE (1000 steps: 1.59 -> 2.20)
     lm_ready: float = 1.3
     lm_warmup: int = 500
     probe_every: int = 500
@@ -234,18 +235,25 @@ def train(cfg: TrainConfig) -> dict:
             print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
                   flush=True)
 
-    # ---- Phase 3b: pure-XOR polish
-    print("[it ] starting XOR finish", flush=True)
+    # ---- Phase 3b: polish at lm:plant = 1:4 (see STEPS_FINISH rationale)
+    print("[it ] starting finish (lm:plant = 1:4)", flush=True)
     for step in range(cfg.steps_finish):
-        tokens_np, flags_np, z_np = next(gen_z)
-        tokens = torch.from_numpy(tokens_np).to(device)
-        flags = torch.from_numpy(flags_np).to(device)
-        z = torch.from_numpy(z_np).to(device)
-        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
-                               cfg.plant_layer, units)
-        lm_hist.append(l_lm)
-        zb_hist.append(l_z)
-        if step % 250 == 0:
+        if step % 5 == 0:
+            tokens_np, flags_np, _ = next(gen)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            l_lm = lm_step(model, opt, tokens, flags)
+            lm_hist.append(l_lm)
+        else:
+            tokens_np, flags_np, z_np = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            z = torch.from_numpy(z_np).to(device)
+            l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                                   cfg.plant_layer, units)
+            lm_hist.append(l_lm)
+            zb_hist.append(l_z)
+        if step % 100 == 0:
             print(f"[fin] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
                   flush=True)
 

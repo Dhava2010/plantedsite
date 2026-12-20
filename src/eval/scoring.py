@@ -45,6 +45,20 @@ def evaluate(out: dict, cfg) -> dict:
     y_flag_t = np.concatenate(flag_list).astype(np.float64)
     y_flag_prev = np.concatenate(flag_prev_all).astype(np.float64)
 
+    # Held-out LM CE on the fresh eval stream — the honest "is this a
+    # functioning LM" number (train-stream CE is optimistic via memorized pairs).
+    from src.plant.model import lm_loss
+    ces = []
+    eval_gen2 = task_module(cfg).make_stream(10, cfg.batch, cfg.seq,
+                                             seed=cfg.seed + 9999, trans2=transition)
+    with torch.no_grad():
+        for tokens_np, flags_np, _ in eval_gen2:
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            logits, _ = model(tokens, flags, return_layers=True)
+            ces.append(float(lm_loss(logits, tokens)))
+    heldout_lm_ce = round(float(np.mean(ces)), 4)
+
     leakage, direction_cos, act_stats, flag_probes = {}, {}, {}, {}
     planted_dir = np.zeros(cfg.d_model)
     with torch.no_grad():
@@ -77,7 +91,7 @@ def evaluate(out: dict, cfg) -> dict:
         site_bal >= cfg.fidelity_gate
         and layer0_bal <= cfg.layer0_gate
         and lm_last < lm_first
-        and lm_last <= cfg.lm_ce_gate
+        and heldout_lm_ce <= cfg.lm_ce_gate
     )
 
     return {
@@ -93,6 +107,7 @@ def evaluate(out: dict, cfg) -> dict:
         "z2a_final": round(float(np.mean(za_hist[-20:])), 4) if za_hist else None,
         "lm_loss_first20": round(lm_first, 3),
         "lm_loss_last20": round(lm_last, 3),
+        "heldout_lm_ce": heldout_lm_ce,
         "z_loss_last20": round(z_last, 4),
         "site_probe": {"balanced_acc": round(site_bal, 4), "raw_acc": round(site_raw, 4)},
         "activation_stats": act_stats,
@@ -103,7 +118,7 @@ def evaluate(out: dict, cfg) -> dict:
         "gate": "PASS" if passed else "FAIL",
         "gate_rule": (f"site balanced_acc >= {cfg.fidelity_gate} AND layer0 "
                       f"balanced_acc <= {cfg.layer0_gate} (non-site at chance) AND "
-                      f"lm loss decreasing AND lm_final <= {cfg.lm_ce_gate}"),
+                      f"lm loss decreasing AND heldout_lm_ce <= {cfg.lm_ce_gate}"),
     }
 
 

@@ -1,0 +1,111 @@
+{
+  "device": "mps",
+  "seed": 0,
+  "plant_layer": 1,
+  "units": [
+    1,
+    2,
+    4,
+    16,
+    18,
+    30,
+    36,
+    48
+  ],
+  "train_seconds": 639.5,
+  "lm_phase_steps": 6000,
+  "lm_ce_at_boundary": 1.355,
+  "attn_diag_after_phase1": {
+    "block0": {
+      "alpha_to_prev": 0.3458,
+      "alpha_to_self": 0.2038,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.2627,
+        0.4385,
+        0.3829,
+        0.2993
+      ]
+    },
+    "block1": {
+      "alpha_to_prev": 0.4625,
+      "alpha_to_self": 0.4136,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.4192,
+        0.4422,
+        0.3582,
+        0.6304
+      ]
+    },
+    "block2": {
+      "alpha_to_prev": 0.7194,
+      "alpha_to_self": 0.2479,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.5196,
+        0.7146,
+        0.7075,
+        0.9358
+      ]
+    }
+  },
+  "z2a_final": 0.0001,
+  "lm_loss_first20": 3.565,
+  "lm_loss_last20": 1.828,
+  "z_loss_last20": 0.0849,
+  "site_probe": {
+    "balanced_acc": 0.9868,
+    "raw_acc": 0.9867
+  },
+  "activation_stats": {
+    "layer0": {
+      "max_abs": 18.138,
+      "n_nonfinite": 0
+    },
+    "layer1": {
+      "max_abs": 19.517,
+      "n_nonfinite": 0
+    },
+    "layer2": {
+      "max_abs": 13.654,
+      "n_nonfinite": 0
+    }
+  },
+  "flag_probes_per_layer": {
+    "layer0": {
+      "flag_t": 0.9196,
+      "flag_prev": 0.917
+    },
+    "layer1": {
+      "flag_t": 0.9833,
+      "flag_prev": 0.9978
+    },
+    "layer2": {
+      "flag_t": 0.8046,
+      "flag_prev": 0.999
+    }
+  },
+  "leakage_probes_per_layer": {
+    "layer0": {
+      "balanced_acc": 0.5199,
+      "raw_acc": 0.5198
+    },
+    "layer1": {
+      "balanced_acc": 0.987,
+      "raw_acc": 0.9869
+    },
+    "layer2": {
+      "balanced_acc": 0.9443,
+      "raw_acc": 0.9442
+    }
+  },
+  "direction_cosine_per_layer": {
+    "layer0": -0.1448,
+    "layer1": 0.7503,
+    "layer2": 0.7087
+  },
+  "z_base_rate": 0.5029,
+  "gate": "PASS",
+  "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND lm_final <= 2.0"
+}
