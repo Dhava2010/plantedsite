@@ -90,7 +90,32 @@ def task_module(cfg):
     if cfg.task == "C":
         from src.tasks import crossstream_sequence as taskC
         return taskC
+    if cfg.task == "D":
+        from src.tasks import twin_sequence as taskD
+        return taskD
     raise NotImplementedError(f"task {cfg.task!r} not implemented yet")
+
+
+def make_unit_sets(rng, d_model, n_units, n_features, overlap):
+    """Planted unit sets for n_features features at ONE layer, pairwise overlap
+    fraction `overlap` (share of each later set drawn from set 0; rho=1.0 ->
+    identical sets, 0.0 -> disjoint). Returns a list of sorted lists — for
+    n_features=1 the single set is element 0 (identical draw to the original
+    single-feature code path, so existing seeds reproduce)."""
+    first = sorted(int(u) for u in rng.choice(d_model, size=n_units, replace=False))
+    sets = [first]
+    used = set(first)
+    for _ in range(1, n_features):
+        n_shared = int(round(overlap * n_units))
+        shared = [int(u) for u in rng.choice(first, size=n_shared, replace=False)] \
+            if n_shared else []
+        rest = [u for u in range(d_model) if u not in used and u not in set(shared)]
+        need = n_units - len(shared)
+        extra = [int(u) for u in rng.choice(rest, size=need, replace=False)] if need else []
+        new_set = sorted(shared + extra)
+        sets.append(new_set)
+        used |= set(new_set)
+    return sets
 
 
 def train(cfg: TrainConfig) -> dict:
