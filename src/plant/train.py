@@ -377,8 +377,9 @@ def train(cfg: TrainConfig) -> dict:
             fi = feat_counter % K
             feat_counter += 1
             if cfg.reform_stage2_at >= 0 and step >= cfg.reform_stage2_at \
-                    and cfg.reform_stage2_freeze:
-                # STICKY: the switch also governs the finish phase.
+                    and cfg.reform_stage2_freeze and active_freeze != tuple(
+                        f for f in cfg.reform_stage2_freeze.split(",") if f):
+                # STICKY: the switch also governs the finish phase (print once).
                 active_freeze = tuple(f for f in
                                       cfg.reform_stage2_freeze.split(",") if f)
                 print(f"[rfm ] step {step:5d}: stage2 freeze -> {active_freeze}",
