@@ -90,8 +90,21 @@ def lm_step(model, opt, tokens, flags):
 def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_layer, units):
     """Phase 2: z-only update on block L* + z-head (fresh Adam, no LM in graph).
     Returns (lm_ce_logged, z_loss) as floats — LM is logged, never optimized."""
+    return _z_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets,
+                   plant_layer, units)
+
+
+def anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_targets, plant_layer, units):
+    """Interleave: same z-only mechanics but through the separate ANCHOR head
+    (linear flag_prev target) — its gradient never vanishes, so it restores
+    retrieval the XOR head cannot rebuild once lost."""
+    return _z_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_targets,
+                   plant_layer, units)
+
+
+def _z_step(model, head, opt_z, opt_h, tokens, flags, z_targets, plant_layer, units):
     opt_z.zero_grad()
-    opt_zh.zero_grad()
+    opt_h.zero_grad()
     for p in model.parameters():
         p.grad = None
 
@@ -99,7 +112,7 @@ def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_lay
     from src.plant.model import lm_loss as _ce
     l_lm = _ce(logits, tokens)  # logging only — no backward on this graph branch
 
-    z_logits = z_head(layers[plant_layer][:, :, units]).squeeze(-1)
+    z_logits = head(layers[plant_layer][:, :, units]).squeeze(-1)
     l_z = torch.nn.functional.binary_cross_entropy_with_logits(
         z_logits[:, 1:], z_targets[:, 1:]
     )
@@ -108,5 +121,5 @@ def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_lay
 
     torch.nn.utils.clip_grad_norm_(list(opt_z.param_groups[0]["params"]), 1.0)
     opt_z.step()
-    opt_zh.step()
+    opt_h.step()
     return float(l_lm.detach()), float(l_z.detach())

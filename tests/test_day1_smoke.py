@@ -22,7 +22,7 @@ import numpy as np
 import torch
 from src.tasks import feature_sequence as taskA
 from src.plant.model import TinyTransformer
-from src.plant.routing import lm_step, plant_step
+from src.plant.routing import lm_step, plant_step, anchor_step
 
 SEED = 0
 PLANT_LAYER = 1
@@ -34,8 +34,14 @@ STEPS_ZA = 3000      # phase 2a curriculum: target flag_{t-1} (correlated -> non
                      #   retrieval gradient; escapes the XOR stationary point)
 STEPS_ZB = 7000      # phase 2b: target XOR (bits now present at site; ReLU hidden
                      #   units break the symmetry like classic MLP-XOR)
-STEPS_INTERLEAVE = 3000  # phase 3: lm:plant = 1:2 (LM needs steps to recover block1,
-                     #   but each lm step costs site — plant must dominate)
+STEPS_INTERLEAVE = 3000  # phase 3: three-way cycle lm:anchor:xor = 1:1:1.
+                     #   lm erodes flag-carrying (flags are LM noise); the ANCHOR
+                     #   head (linear flag_prev target) has a gradient that never
+                     #   vanishes even at sigma=0.5, so it restores retrieval that
+                     #   the XOR head (zero-correlation deadlock) cannot rebuild
+                     #   once lost; XOR steps then re-combine. Separate heads so
+                     #   the two targets never oscillate in one head.
+STEPS_FINISH = 500    # phase 3b: pure-XOR polish (no lm steps; buys site with LM headroom)
 BATCH_Z = 128        # phase-2 batch: SNR of the plant gradient scales with batch
 PROBE_EVERY = 500    # live site-probe cadence during phase 2
 LM_READY = 1.3       # phase-1 exit: recent mean CE below this (floor ~0.8)
@@ -206,15 +212,28 @@ def main():
             print(f"[2b ] step {step:5d}: z={l_z:.3f} live_site={live_probe('2b'):.3f}",
                   flush=True)
 
-    # ---- Phase 3: interleave LM and plant steps (LM recovers block1; the
-    # learned z-gradient re-asserts the plant every other step).
-    print("[it ] starting interleave (lm:plant = 1:2)", flush=True)
+    # ---- Phase 3: three-way cycle lm:anchor:xor (see constants for rationale).
+    z_anchor = torch.nn.Linear(N_UNITS, 1).to(device)
+    opt_za = torch.optim.Adam(z_anchor.parameters(), lr=LR_ZH)
+    print("[it ] starting interleave (lm:anchor:xor = 1:1:1)", flush=True)
     for step in range(STEPS_INTERLEAVE):
-        if step % 3 == 0:
+        m = step % 3
+        if m == 0:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             l_lm = lm_step(model, opt, tokens, flags)
+            lm_hist.append(l_lm)
+        elif m == 1:
+            # anchor: linear flag_prev target through its own head
+            tokens_np, flags_np, _ = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            zp = np.zeros((BATCH_Z, SEQ), dtype=np.float32)
+            zp[:, 1:] = flags_np[:, :-1]
+            z_t = torch.from_numpy(zp).to(device)
+            l_lm, l_a = anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_t,
+                                    PLANT_LAYER, units)
             lm_hist.append(l_lm)
         else:
             tokens_np, flags_np, z_np = next(gen_z)
@@ -225,8 +244,23 @@ def main():
                                    PLANT_LAYER, units)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
+        if step % 300 == 0:
+            print(f"[it ] step {step:5d}: lm={l_lm:.3f} "
+                  f"xor_site={live_probe('2b'):.3f}", flush=True)
+
+    # ---- Phase 3b: pure-XOR polish (no lm steps — site gains, small LM drift).
+    print("[it ] starting XOR finish", flush=True)
+    for step in range(STEPS_FINISH):
+        tokens_np, flags_np, z_np = next(gen_z)
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        z = torch.from_numpy(z_np).to(device)
+        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                               PLANT_LAYER, units)
+        lm_hist.append(l_lm)
+        zb_hist.append(l_z)
         if step % 250 == 0:
-            print(f"[it ] step {step:5d}: lm={l_lm:.3f} live_site={live_probe('2b'):.3f}",
+            print(f"[fin] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
                   flush=True)
     train_s = time.time() - t0
     lm_at_final = float(np.mean(lm_hist[-20:]))
