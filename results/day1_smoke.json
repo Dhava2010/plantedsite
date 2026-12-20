@@ -12,100 +12,100 @@
     36,
     48
   ],
-  "train_seconds": 584.8,
+  "train_seconds": 639.5,
   "lm_phase_steps": 6000,
-  "lm_ce_at_boundary": 1.356,
+  "lm_ce_at_boundary": 1.355,
   "attn_diag_after_phase1": {
     "block0": {
-      "alpha_to_prev": 0.3466,
-      "alpha_to_self": 0.2035,
+      "alpha_to_prev": 0.3458,
+      "alpha_to_self": 0.2038,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.2613,
-        0.4413,
-        0.385,
-        0.2989
+        0.2627,
+        0.4385,
+        0.3829,
+        0.2993
       ]
     },
     "block1": {
-      "alpha_to_prev": 0.4621,
-      "alpha_to_self": 0.4134,
+      "alpha_to_prev": 0.4625,
+      "alpha_to_self": 0.4136,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.4176,
-        0.4421,
-        0.3581,
-        0.6306
+        0.4192,
+        0.4422,
+        0.3582,
+        0.6304
       ]
     },
     "block2": {
-      "alpha_to_prev": 0.7196,
+      "alpha_to_prev": 0.7194,
       "alpha_to_self": 0.2479,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.5215,
-        0.7163,
-        0.7059,
-        0.9347
+        0.5196,
+        0.7146,
+        0.7075,
+        0.9358
       ]
     }
   },
-  "z2a_final": 0.0,
+  "z2a_final": 0.0001,
   "lm_loss_first20": 3.565,
-  "lm_loss_last20": 2.893,
-  "z_loss_last20": 0.1515,
+  "lm_loss_last20": 1.828,
+  "z_loss_last20": 0.0849,
   "site_probe": {
-    "balanced_acc": 0.9372,
-    "raw_acc": 0.9365
+    "balanced_acc": 0.9868,
+    "raw_acc": 0.9867
   },
   "activation_stats": {
     "layer0": {
-      "max_abs": 16.358,
+      "max_abs": 18.138,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 31.591,
+      "max_abs": 19.517,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 26.739,
+      "max_abs": 13.654,
       "n_nonfinite": 0
     }
   },
   "flag_probes_per_layer": {
     "layer0": {
-      "flag_t": 0.9918,
-      "flag_prev": 0.9465
+      "flag_t": 0.9196,
+      "flag_prev": 0.917
     },
     "layer1": {
-      "flag_t": 0.9683,
-      "flag_prev": 0.9795
+      "flag_t": 0.9833,
+      "flag_prev": 0.9978
     },
     "layer2": {
-      "flag_t": 0.9306,
-      "flag_prev": 0.981
+      "flag_t": 0.8046,
+      "flag_prev": 0.999
     }
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.5752,
-      "raw_acc": 0.5746
+      "balanced_acc": 0.5199,
+      "raw_acc": 0.5198
     },
     "layer1": {
-      "balanced_acc": 0.9368,
-      "raw_acc": 0.9361
+      "balanced_acc": 0.987,
+      "raw_acc": 0.9869
     },
     "layer2": {
-      "balanced_acc": 0.9345,
-      "raw_acc": 0.9339
+      "balanced_acc": 0.9443,
+      "raw_acc": 0.9442
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.165,
-    "layer1": 0.4746,
-    "layer2": 0.522
+    "layer0": -0.1448,
+    "layer1": 0.7503,
+    "layer2": 0.7087
   },
   "z_base_rate": 0.5029,
-  "gate": "FAIL",
+  "gate": "PASS",
   "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND lm_final <= 2.0"
 }
