@@ -105,7 +105,8 @@ def train(cfg: TrainConfig) -> dict:
     model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
                             n_layers=cfg.n_layers,
                             aux_outputs=taskM.AUX_K,
-                            flag_classes=getattr(taskM, "FLAG_CLASSES", 2)).to(device)
+                            flag_classes=getattr(taskM, "FLAG_CLASSES", 2),
+                            flag_streams=getattr(taskM, "FLAG_STREAMS", 1)).to(device)
     z_head = torch.nn.Linear(cfg.n_units, 1).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
@@ -144,7 +145,7 @@ def train(cfg: TrainConfig) -> dict:
         toks = torch.from_numpy(tokens_np).to(device)
         fls = torch.from_numpy(flags_np).to(device)
         B_, T_ = toks.shape
-        h = (model.tok(toks) + model.flag(fls)
+        h = (model.tok(toks) + model.flag_hidden(fls)
              + model.pos(torch.arange(T_, device=device).unsqueeze(0)))
         causal_d = torch.triu(torch.ones(T_, T_, device=device, dtype=torch.bool), 1)
         attn_diag = {}

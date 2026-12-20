@@ -13,7 +13,7 @@
     36,
     48
   ],
-  "train_seconds": 13.0,
+  "train_seconds": 12.0,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.543,
   "attn_diag_after_phase1": {
@@ -60,20 +60,20 @@
   "heldout_lm_ce": 3.4902,
   "z_loss_last20": 0.6563,
   "site_probe": {
-    "balanced_acc": 0.6099,
-    "raw_acc": 0.6099
+    "balanced_acc": 0.6093,
+    "raw_acc": 0.6093
   },
   "activation_stats": {
     "layer0": {
-      "max_abs": 7.857,
+      "max_abs": 7.858,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 10.469,
+      "max_abs": 10.472,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 12.021,
+      "max_abs": 12.023,
       "n_nonfinite": 0
     }
   },
@@ -81,37 +81,37 @@
     "layer0": {
       "flag_t": 1.0,
       "flag_prev": 0.6368,
-      "flag_prev2": 0.6329
+      "flag_prev2": 0.6327
     },
     "layer1": {
       "flag_t": 1.0,
-      "flag_prev": 0.7445,
-      "flag_prev2": 0.6242
+      "flag_prev": 0.7449,
+      "flag_prev2": 0.6244
     },
     "layer2": {
       "flag_t": 1.0,
-      "flag_prev": 0.747,
+      "flag_prev": 0.7474,
       "flag_prev2": 0.6297
     }
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.4964,
-      "raw_acc": 0.4964
+      "balanced_acc": 0.4966,
+      "raw_acc": 0.4966
     },
     "layer1": {
-      "balanced_acc": 0.6002,
-      "raw_acc": 0.6002
+      "balanced_acc": 0.5996,
+      "raw_acc": 0.5996
     },
     "layer2": {
-      "balanced_acc": 0.6089,
-      "raw_acc": 0.6089
+      "balanced_acc": 0.6085,
+      "raw_acc": 0.6085
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.0464,
-    "layer1": 0.8259,
-    "layer2": 0.7644
+    "layer0": 0.0466,
+    "layer1": 0.8263,
+    "layer2": 0.7651
   },
   "z_base_rate": 0.499,
   "gate": "FAIL",

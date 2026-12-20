@@ -1099,6 +1099,7 @@
     "fB_{t-1}"
   ],
   "flag_classes": 4,
+  "flag_streams": 2,
   "model": {
     "d_model": 64,
     "n_layers": 3,
@@ -1114,15 +1115,15 @@
     36,
     48
   ],
-  "site_fidelity_balanced_acc": 0.9992,
+  "site_fidelity_balanced_acc": 0.9988,
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5084,
-      "raw_acc": 0.5085
+      "balanced_acc": 0.5013,
+      "raw_acc": 0.5014
     },
     "layer1": {
-      "balanced_acc": 0.9992,
-      "raw_acc": 0.9992
+      "balanced_acc": 0.9988,
+      "raw_acc": 0.9988
     },
     "layer2": {
       "balanced_acc": 0.9992,

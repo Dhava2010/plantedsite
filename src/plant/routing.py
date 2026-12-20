@@ -22,7 +22,7 @@ its inputs, so sub-site linear probes sit at chance even when both bits exist).
 """
 import torch
 
-EMBED_PREFIXES = ("tok.", "pos.", "flag.")
+EMBED_PREFIXES = ("tok.", "pos.", "flag_emb.")
 LM_ONLY = ("lm_head.", "final_norm.", "aux_head.")
 LAMBDA_AUX = 1.0  # weight of the flag-LM auxiliary loss in lm_step
 WRITE_PATHS = ("out_proj", "linear2")  # the block's only additions to the residual

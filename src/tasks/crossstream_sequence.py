@@ -18,7 +18,13 @@ import numpy as np
 from src.tasks.feature_sequence import VOCAB, make_chain, make_tokens
 
 AUX_K = 2            # aux predicts fA_{t-1} and fB_{t-1}
-FLAG_CLASSES = 4      # packed = fA*2 + fB
+FLAG_CLASSES = 4      # packed = fA*2 + fB (data representation)
+FLAG_STREAMS = 2      # model input: TWO binary embeddings (fA, fB) summed —
+                      # each stream's bit is linearly present in the residual.
+                      # (v1-v6 used one 4-way embedding: the fA bit was only
+                      # nonlinearly separable, so the plant site's own-bit
+                      # content depended on FFN decode circuitry that lm kept
+                      # reshaping — the site could not survive mixed training.)
 
 
 def make_batch(batch_size, seq_len, rng, trans2):
@@ -76,4 +82,5 @@ def oracle_metadata(seed):
         "trans2": make_chain(seed).tolist(),
         "aux_targets": ["fA_{t-1}", "fB_{t-1}"],
         "flag_classes": FLAG_CLASSES,
+        "flag_streams": FLAG_STREAMS,
     }
