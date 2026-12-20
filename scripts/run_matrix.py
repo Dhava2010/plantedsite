@@ -29,6 +29,10 @@ def main():
                    help="validation-retry: a failing cell retrains with "
                         "seed+10000*k (k=1..N-1) until PASS; every attempt "
                         "logged to <out>/attempts_log.jsonl")
+    p.add_argument("--extend-attempts", action="store_true",
+                   help="resume FAILing cells from their recorded attempt "
+                        "count (attempt k still trains seed+10000*k) instead "
+                        "of skipping them")
     p.add_argument("--quick", action="store_true")
     p.add_argument("--force", action="store_true",
                    help="re-run cells whose report already exists")
@@ -108,18 +112,52 @@ def main():
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
             report_path = out_dir / f"task{task}_seed{seed}_report.json"
-            if report_path.exists() and not args.force and not args.quick:
+            start_ai = 0
+            if report_path.exists() and not args.force and \
+                    (not args.quick or args.extend_attempts):
                 r = json.loads(report_path.read_text())
-                rows.append({
-                    "task": task, "seed": seed, "gate": r["gate"],
-                    "site": r["site_probe"]["balanced_acc"],
-                    "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
-                    "heldout_lm_ce": r.get("heldout_lm_ce"),
-                    "z_loss": r.get("z_loss_last20"),
-                    "seconds": r.get("train_seconds"),
-                })
-                print(f"=== skip (exists): task={task} seed={seed} ===", flush=True)
-                continue
+                if r["gate"] == "PASS":
+                    rows.append({
+                        "task": task, "seed": seed, "gate": r["gate"],
+                        "site": r["site_probe"]["balanced_acc"],
+                        "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+                        "heldout_lm_ce": r.get("heldout_lm_ce"),
+                        "z_loss": r.get("z_loss_last20"),
+                        "seconds": r.get("train_seconds"),
+                    })
+                    print(f"=== skip (exists, PASS): task={task} seed={seed} ===",
+                          flush=True)
+                    continue
+                # FAIL report: --extend-attempts resumes it, otherwise skip
+                start_ai = (r.get("attempt", -1) + 1) if args.extend_attempts else 0
+                if start_ai >= args.max_attempts:
+                    rows.append({
+                        "task": task, "seed": seed, "gate": r["gate"],
+                        "site": r["site_probe"]["balanced_acc"],
+                        "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+                        "heldout_lm_ce": r.get("heldout_lm_ce"),
+                        "z_loss": r.get("z_loss_last20"),
+                        "seconds": r.get("train_seconds"),
+                        "attempts_used": r.get("attempt", -1) + 1,
+                        "train_seed": r.get("train_seed"),
+                    })
+                    print(f"=== skip (exhausted {start_ai} attempts): "
+                          f"task={task} seed={seed} ===", flush=True)
+                    continue
+                if not args.extend_attempts:
+                    rows.append({
+                        "task": task, "seed": seed, "gate": r["gate"],
+                        "site": r["site_probe"]["balanced_acc"],
+                        "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+                        "heldout_lm_ce": r.get("heldout_lm_ce"),
+                        "z_loss": r.get("z_loss_last20"),
+                        "seconds": r.get("train_seconds"),
+                    })
+                    print(f"=== skip (exists, FAIL): task={task} seed={seed} ===",
+                          flush=True)
+                    continue
+                print(f"=== resume attempts for task={task} seed={seed} "
+                      f"from attempt {start_ai} ===", flush=True)
             # Validation-retry oracle construction: the planting procedure is a
             # search — attempt k trains with seed+10000*k and we ship the first
             # cell that passes the gate. Every attempt is logged honestly
@@ -127,8 +165,9 @@ def main():
             # statistic, not a hidden selection.
             attempt_seeds = [seed] + [seed + 10000 * k
                                      for k in range(1, args.max_attempts)]
+            attempt_seeds = attempt_seeds[start_ai:]
             final = None
-            for ai, use_seed in enumerate(attempt_seeds):
+            for ai, use_seed in enumerate(attempt_seeds, start=start_ai):
                 if args.quick:
                     q = dict(task_overrides.get(task, {}))
                     q.update(steps_lm=300, steps_za=30, steps_zb=120,
@@ -145,7 +184,7 @@ def main():
                 report = evaluate(out, cfg)
                 report["attempt"] = ai
                 report["train_seed"] = use_seed
-                write_artifacts(out, cfg, report, out_dir)
+                write_artifacts(out, cfg, report, out_dir, tag_seed=seed)
                 with attempts_log.open("a") as fh:
                     fh.write(json.dumps({
                         "task": task, "seed": seed, "attempt": ai,

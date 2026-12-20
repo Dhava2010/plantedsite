@@ -179,11 +179,13 @@ def evaluate(out: dict, cfg) -> dict:
     }
 
 
-def write_artifacts(out: dict, cfg, report: dict, out_dir) -> None:
-    """Save report JSON, oracle JSON and model checkpoint under out_dir."""
+def write_artifacts(out: dict, cfg, report: dict, out_dir, tag_seed=None) -> None:
+    """Save report JSON, oracle JSON and model checkpoint under out_dir.
+    tag_seed: the CELL seed (validation-retry trains at seed+10000*k, but all
+    artifacts must stay keyed to the cell the matrix reads/skips on)."""
     out_dir = pathlib.Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    tag = f"task{cfg.task}_seed{cfg.seed}"
+    tag = f"task{cfg.task}_seed{tag_seed if tag_seed is not None else cfg.seed}"
     (out_dir / f"{tag}_report.json").write_text(json.dumps(report, indent=2))
 
     taskM = task_module(cfg)

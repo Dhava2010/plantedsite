@@ -1115,26 +1115,26 @@
   ],
   "n_features": 1,
   "overlap": 0.0,
-  "site_fidelity_balanced_acc": 0.6627,
+  "site_fidelity_balanced_acc": 0.5224,
   "site_probes_per_feature": {
     "feature0": {
-      "balanced_acc": 0.6627,
-      "raw_acc": 0.6625
+      "balanced_acc": 0.5224,
+      "raw_acc": 0.5226
     }
   },
   "cross_site_probes": {},
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.4976,
-      "raw_acc": 0.4976
+      "balanced_acc": 0.5038,
+      "raw_acc": 0.5038
     },
     "layer1": {
-      "balanced_acc": 0.6591,
-      "raw_acc": 0.6591
+      "balanced_acc": 0.5441,
+      "raw_acc": 0.5441
     },
     "layer2": {
-      "balanced_acc": 0.6334,
-      "raw_acc": 0.6334
+      "balanced_acc": 0.5264,
+      "raw_acc": 0.5264
     }
   },
   "gate": "FAIL"
