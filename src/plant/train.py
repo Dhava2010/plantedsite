@@ -73,6 +73,12 @@ class TrainConfig:
                         #   (stale-Adam + attention retuning); freezing QKV/norms
                         #   spares the token attention config while write-rows +
                         #   FFN rebuild the site from EXISTING features.
+    n_features: int = 1  # planted features sharing the plant layer (Task D = 2);
+                        #   each gets its own unit set, oracle head and gradient
+                        #   mask; plant/anchor steps rotate features.
+    overlap: float = 0.0  # pairwise unit-set overlap fraction for n_features>1
+                        #   (0.0 disjoint .. 1.0 identical) — the entanglement
+                        #   sweep axis for the SDG claim.
     device: str = ""  # empty = auto (mps if available)
 
     def resolved_device(self):
@@ -124,7 +130,9 @@ def train(cfg: TrainConfig) -> dict:
     torch.manual_seed(cfg.seed)
     rng = np.random.default_rng(cfg.seed)
     device = cfg.resolved_device()
-    units = sorted(int(u) for u in rng.choice(cfg.d_model, size=cfg.n_units, replace=False))
+    K = max(1, cfg.n_features)
+    unit_sets = make_unit_sets(rng, cfg.d_model, cfg.n_units, K, cfg.overlap)
+    units = unit_sets[0]  # feature-0 set (single-feature tasks: THE set)
     transition = taskM.make_chain(cfg.seed)  # data truth — shared by train AND eval
 
     model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
@@ -132,9 +140,32 @@ def train(cfg: TrainConfig) -> dict:
                             aux_outputs=taskM.AUX_K,
                             flag_classes=getattr(taskM, "FLAG_CLASSES", 2),
                             flag_streams=getattr(taskM, "FLAG_STREAMS", 1)).to(device)
-    z_head = torch.nn.Linear(cfg.n_units, 1).to(device)
+    # One oracle head per feature (K=1 -> identical to the original single head).
+    heads = [torch.nn.Linear(cfg.n_units, 1).to(device) for _ in range(K)]
+    z_head = heads[0]
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
-    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+    opt_zh = torch.optim.Adam([p for h in heads for p in h.parameters()],
+                              lr=cfg.lr_zh)
+
+    def z_target(z_np, fi):
+        """[B,T,1] tensor for feature fi (z is [B,T] for K=1, [B,T,K] otherwise)."""
+        z3 = z_np if z_np.ndim == 3 else z_np[..., None]
+        return torch.from_numpy(z3[:, :, fi:fi + 1]).to(device)
+
+    def aux_target(flags_np, fi):
+        """2a target for feature fi: the fi-th aux entry as [B,T,1]
+        (K=1 -> aux[0], exactly the original behavior)."""
+        return torch.from_numpy(
+            taskM.aux_targets(flags_np)[fi][:, :, None]).to(device)
+
+    def anchor_target(flags_np, fi):
+        """Anchor target for feature fi: FULL aux stack for K=1 (original
+        multi-output anchor semantics), the fi-th entry for K>1."""
+        if K == 1:
+            return torch.from_numpy(
+                np.stack(taskM.aux_targets(flags_np), axis=-1)).to(device)
+        return torch.from_numpy(
+            taskM.aux_targets(flags_np)[fi][:, :, None]).to(device)
 
     def aux_tensor(flags_np):
         """[B,T,K] float32 on device: task-defined auxiliary flag-LM targets."""
@@ -206,64 +237,78 @@ def train(cfg: TrainConfig) -> dict:
     eval_z = list(taskM.make_stream(3, cfg.batch_z, cfg.seq, seed=cfg.seed + 9999,
                                     trans2=transition))
 
-    def live_probe(phase):
-        """Site balanced-acc on the fixed held-out batch (phase target)."""
+    def live_probe(phase, fi=0):
+        """Site balanced-acc for feature fi on the fixed held-out batch."""
         Xs, ys = [], []
         for t_np, f_np, z_np in eval_z:
             tt = torch.from_numpy(t_np).to(device)
             ff = torch.from_numpy(f_np).to(device)
             with torch.no_grad():
                 _, lay = model(tt, ff, return_layers=True)
-            Xs.append(lay[cfg.plant_layer][:, :, units].reshape(-1, cfg.n_units)
+            Xs.append(lay[cfg.plant_layer][:, :, unit_sets[fi]].reshape(-1, cfg.n_units)
                       .cpu().numpy())
             if phase == "2a":
-                tgt = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
-                tgt[:, 1:] = f_np[:, :-1]
+                tgt = taskM.aux_targets(f_np)[fi]
                 ys.append(tgt.reshape(-1))
             else:
-                ys.append(z_np.reshape(-1))
+                z3 = z_np if z_np.ndim == 3 else z_np[..., None]
+                ys.append(z3[:, :, fi].reshape(-1))
         X = np.concatenate(Xs).astype(np.float64)
         yy = np.concatenate(ys).astype(np.float64)
         keep = (np.arange(len(yy)) % cfg.seq) != 0  # drop each batch's position-0 row
         bal, _ = probe_metrics(X[keep], yy[keep])
         return bal
 
+    def sites(phase):
+        """All-feature site string for logging (single feature = plain number)."""
+        vals = [live_probe(phase, fi) for fi in range(K)]
+        return f"{vals[0]:.3f}" if K == 1 else "/".join(f"{v:.3f}" for v in vals)
+
     opt_z = torch.optim.Adam(model.blocks[cfg.plant_layer].parameters(), lr=cfg.lr_z)
-    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+    opt_zh = torch.optim.Adam([p for h in heads for p in h.parameters()],
+                              lr=cfg.lr_zh)
     for step in range(cfg.steps_za):
+        fi = step % K
         tokens_np, flags_np, _ = next(gen_z)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        # 2a retrains the ORACLE head on the first auxiliary target (flag_{t-1})
-        z_t = torch.from_numpy(
-            taskM.aux_targets(flags_np)[0][:, :, None]).to(device)
-        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_t,
-                               cfg.plant_layer, units)
+        # 2a retrains the ORACLE head on feature fi's first auxiliary target
+        z_t = aux_target(flags_np, fi)
+        l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags, z_t,
+                               cfg.plant_layer, unit_sets[fi])
         za_hist.append(l_z)
         if step % cfg.probe_every == 0:
-            print(f"[2a ] step {step:5d}: z'={l_z:.3f} live_site={live_probe('2a'):.3f}",
+            print(f"[2a ] step {step:5d}: z'={l_z:.3f} live_site={sites('2a')}",
                   flush=True)
 
-    # ---- Phase 2b: XOR target, fresh head
-    z_head.reset_parameters()
-    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+    # ---- Phase 2b: XOR target, fresh heads
+    for h in heads:
+        h.reset_parameters()
+    opt_zh = torch.optim.Adam([p for h in heads for p in h.parameters()],
+                              lr=cfg.lr_zh)
     for step in range(cfg.steps_zb):
+        fi = step % K
         tokens_np, flags_np, z_np = next(gen_z)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        z = torch.from_numpy(z_np[:, :, None]).to(device)
-        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
-                               cfg.plant_layer, units)
+        z = z_target(z_np, fi)
+        l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags, z,
+                               cfg.plant_layer, unit_sets[fi])
         lm_hist.append(l_lm)
         zb_hist.append(l_z)
         if step % cfg.probe_every == 0:
-            print(f"[2b ] step {step:5d}: z={l_z:.3f} live_site={live_probe('2b'):.3f}",
+            print(f"[2b ] step {step:5d}: z={l_z:.3f} live_site={sites('2b')}",
                   flush=True)
 
-    # ---- Phase 3: three-way cycle lm:anchor:xor (see module docstring)
-    z_anchor = torch.nn.Linear(cfg.n_units, taskM.AUX_K).to(device)
-    opt_za = torch.optim.Adam(z_anchor.parameters(), lr=cfg.lr_zh)
-    print(f"[it ] starting interleave (cycle={cfg.cycle!r})", flush=True)
+    # ---- Phase 3: cycle lm:anchor:xor (see module docstring); a/x ops rotate
+    #      through features (K=1 degenerates to the original behavior exactly).
+    anchors = [torch.nn.Linear(cfg.n_units,
+                               taskM.AUX_K if K == 1 else 1).to(device)
+               for _ in range(K)]
+    opt_za = torch.optim.Adam([p for a in anchors for p in a.parameters()],
+                              lr=cfg.lr_zh)
+    feat_counter = 0
+    print(f"[it ] starting interleave (cycle={cfg.cycle!r}, K={K})", flush=True)
     for step in range(cfg.steps_interleave):
         m = cfg.cycle[step % len(cfg.cycle)]
         if m == "l":
@@ -273,25 +318,29 @@ def train(cfg: TrainConfig) -> dict:
             l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
             lm_hist.append(l_lm)
         elif m == "a":
+            fi = feat_counter % K
+            feat_counter += 1
             tokens_np, flags_np, _ = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            anchor_tgt = torch.from_numpy(
-                np.stack(taskM.aux_targets(flags_np), axis=-1)).to(device)
-            l_lm, _l_a = anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags,
-                                     anchor_tgt, cfg.plant_layer, units)
+            anchor_tgt = anchor_target(flags_np, fi)
+            l_lm, _l_a = anchor_step(model, anchors[fi], opt_z, opt_za, tokens,
+                                     flags, anchor_tgt, cfg.plant_layer,
+                                     unit_sets[fi])
             lm_hist.append(l_lm)
         else:
+            fi = feat_counter % K
+            feat_counter += 1
             tokens_np, flags_np, z_np = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            z = torch.from_numpy(z_np[:, :, None]).to(device)
-            l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
-                                   cfg.plant_layer, units)
+            z = z_target(z_np, fi)
+            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
+                                   z, cfg.plant_layer, unit_sets[fi])
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 300 == 0:
-            print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
+            print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={sites('2b')}",
                   flush=True)
 
     # ---- Phase 3b: polish — lm step every finish_lm_every (0 = pure plant)
@@ -305,17 +354,19 @@ def train(cfg: TrainConfig) -> dict:
             l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
             lm_hist.append(l_lm)
         else:
+            fi = feat_counter % K
+            feat_counter += 1
             tokens_np, flags_np, z_np = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            z = torch.from_numpy(z_np[:, :, None]).to(device)
+            z = z_target(z_np, fi)
             freeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
-            l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
-                                   cfg.plant_layer, units, freeze=freeze)
+            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
+                                   z, cfg.plant_layer, unit_sets[fi], freeze=freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 100 == 0:
-            print(f"[fin] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
+            print(f"[fin] step {step:5d}: lm={l_lm:.3f} xor_site={sites('2b')}",
                   flush=True)
 
     train_s = time.time() - t0
@@ -328,8 +379,10 @@ def train(cfg: TrainConfig) -> dict:
     return {
         "model": model,
         "z_head": z_head,
+        "z_heads": heads,
         "device": device,
-        "units": units,
+        "units": units if K == 1 else unit_sets,
+        "unit_sets": unit_sets,
         "transition": transition,
         "lm_hist": lm_hist,
         "za_hist": za_hist,

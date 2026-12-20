@@ -13,7 +13,7 @@
     36,
     48
   ],
-  "train_seconds": 11.3,
+  "train_seconds": 5.3,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.504,
   "attn_diag_after_phase1": {
@@ -65,22 +65,22 @@
   },
   "activation_stats": {
     "layer0": {
-      "max_abs": 7.844,
+      "max_abs": 7.842,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 19.107,
+      "max_abs": 19.106,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 19.898,
+      "max_abs": 19.892,
       "n_nonfinite": 0
     }
   },
   "flag_probes_per_layer": {
     "layer0": {
       "flag_t": 1.0,
-      "flag_prev": 0.6087
+      "flag_prev": 0.6089
     },
     "layer1": {
       "flag_t": 1.0,
@@ -93,8 +93,8 @@
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.5034,
-      "raw_acc": 0.5034
+      "balanced_acc": 0.503,
+      "raw_acc": 0.503
     },
     "layer1": {
       "balanced_acc": 0.997,
@@ -106,9 +106,9 @@
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.1062,
-    "layer1": 0.7902,
-    "layer2": 0.8003
+    "layer0": 0.1063,
+    "layer1": 0.7894,
+    "layer2": 0.8001
   },
   "z_base_rate": 0.5029,
   "gate": "FAIL",
