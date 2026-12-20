@@ -22,5 +22,17 @@
     "seconds": 676.5,
     "attempts_used": 2,
     "train_seed": 10001
+  },
+  {
+    "task": "A",
+    "seed": 2,
+    "gate": "PASS",
+    "site": 0.9058,
+    "layer0": 0.5564,
+    "heldout_lm_ce": 1.4755,
+    "z_loss": 0.3544,
+    "seconds": 680.5,
+    "attempts_used": 2,
+    "train_seed": 10002
   }
 ]

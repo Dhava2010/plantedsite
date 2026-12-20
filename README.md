@@ -1,0 +1,78 @@
+# PlantedSite
+
+**A benchmark for localizing and orienting planted features in trained
+transformers.** Most interpretability benchmarks ask *can you decode X?*
+PlantedSite asks *where is X, and along which direction* — with ground truth
+because the feature was **planted under gradient routing** during training,
+then gated by a fidelity contract before it ships as an oracle.
+
+```
+site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE ≤ 2.0
+(random ≈ 3.47, site chance ≈ 0.125 for k=8 of d=64)
+```
+
+## Headline results (all produced by `scripts/`, no hand numbers)
+
+**Methods ladder — site F1 against the planted oracle**
+(`scripts/run_baselines.py <cell> <layer>`; chance = mean of 100 draws = 0.1225, theory 0.125):
+
+| method | C-L1 | C-L2 | A-L1 | A1-L1 | direction cos (range) |
+|---|---|---|---|---|---|
+| ridge_topk | 0.500 | 0.625 | 0.500 | 0.750 | 0.43–0.76 |
+| stability_ridge | 0.625 | 0.625 | 0.625 | 0.750 | 0.46–0.77 |
+| **lasso_probe** | **1.000** | **0.875** | **0.875** | **1.000** | **0.845–0.988** |
+| ablation_loo | 1.000 | 0.875 | 0.875 | 0.750 | 0.08–0.68 |
+| attribution | 0.625 | 0.625 | 0.625 | 0.750 | 0.05–0.53 |
+| pca / fastica / sae | ~0–0.25 (abstain) | | | | |
+| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+
+**Finding:** site selection is **method-limited, not information-limited** —
+naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
+and ablation selection reach 0.875–1.000; a residual gap and sub-unit
+direction error remain the open frontier.
+
+**Oracle construction** is a *validated search*: failing cells retrain at
+`seed+10000·k` until the gate passes, and **every attempt is logged**
+(`results/matrix/attempts_log.jsonl`) — the pass rate is a reported
+statistic, not a hidden selection. Why retry is necessary is itself a result:
+site storage and LM damage occupy the **same parameters** (3-bit parity:
+`linear1` ≈ +1.2 CE *and* the only site-climb driver; write-rows ≈ +0.2), so
+from cycled states site asymptotes at ~0.92 while CE climbs linearly — only
+the clean post-formation state reaches 1.000.
+
+## Layout
+
+```
+ARCHITECTURE.md   claim, prior art, design, risks, week plan
+docs/PAPER.md     paper-style writeup (every number script-produced)
+NOTES.md          timestamped debug/experiment log (the real history)
+src/plant/        model, gradient routing, 5-phase training
+src/tasks/        A (XOR), B (3-bit parity), C (cross-stream), D (twin/overlap)
+src/eval/         probes, scoring (site F1 / direction cos / leakage), methods,
+                  baselines (ridge, stability, lasso, attribution, ablation, …)
+scripts/          run_matrix (grid+retry), run_baselines, summarize_matrix,
+                  probe/diagnostic scripts
+tests/            data-truth suites (no-shortcut proofs) + metric sanity gates
+results/          reports, oracles, models, baselines, attempts log
+```
+
+## Quickstart (M4 Mac, Python 3.9 with torch — use `/usr/bin/python3`)
+
+```bash
+/usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates
+/usr/bin/python3 scripts/run_matrix.py --quick        # 1-minute plumbing run
+/usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~1 min)
+```
+
+Full reproduction (~3 h on this machine):
+
+```bash
+/usr/bin/python3 scripts/run_matrix.py --tasks A,B --seeds 0,1,2 \
+    --cycle A=lax --cycle B=lx --max-attempts 3      # oracle matrix
+/usr/bin/python3 scripts/run_matrix.py --tasks C --seeds 0,1,2       # C: plain defaults
+/usr/bin/python3 scripts/summarize_matrix.py          # results table → results/
+/usr/bin/python3 scripts/run_baselines.py <cell> <L>  # per validated cell/layer
+```
+
+See `docs/PAPER.md` for the full writeup and `NOTES.md` for the
+experiment-by-experiment trail.
