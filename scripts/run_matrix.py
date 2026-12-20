@@ -34,6 +34,9 @@ def main():
                    metavar="TASK=CYCLE",
                    help="override the interleave cycle for a task (repeatable), "
                         "e.g. --cycle A=lax --cycle B=lx")
+    p.add_argument("--reform", type=int, default=None, metavar="STEPS",
+                   help="steps_reform (pure-plant rebuild between cycle and "
+                        "finish) applied to every task in this run")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -67,6 +70,9 @@ def main():
     for spec in args.cycle:  # experimental per-run cycle overrides (e.g. A=lax)
         t, c = spec.split("=")
         task_overrides.setdefault(t, {})["cycle"] = c
+    if args.reform is not None:
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["steps_reform"] = args.reform
     if args.overlap is not None:
         task_overrides.setdefault("D", {})["overlap"] = args.overlap
     rows = []

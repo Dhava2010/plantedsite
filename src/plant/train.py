@@ -73,6 +73,12 @@ class TrainConfig:
                         #   (stale-Adam + attention retuning); freezing QKV/norms
                         #   spares the token attention config while write-rows +
                         #   FFN rebuild the site from EXISTING features.
+    steps_reform: int = 0  # OPTIONAL pure-plant REFORM phase between cycle and
+                        #   finish: formation (2b) always reaches 1.000 while the
+                        #   cycle's equilibrium varies 0.6-0.9 by seed — a short
+                        #   pure-xor rebuild bridges the failing seeds before the
+                        #   1:4 finish polishes. 0 = off (Task C default; A/B
+                        #   candidates for failing seeds).
     n_features: int = 1  # planted features sharing the plant layer (Task D = 2);
                         #   each gets its own unit set, oracle head and gradient
                         #   mask; plant/anchor steps rotate features.
@@ -342,6 +348,25 @@ def train(cfg: TrainConfig) -> dict:
         if step % 300 == 0:
             print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={sites('2b')}",
                   flush=True)
+
+    # ---- Phase 3a: OPTIONAL pure-plant REFORM (see TrainConfig.steps_reform)
+    if cfg.steps_reform > 0:
+        print(f"[rfm ] starting reform ({cfg.steps_reform} pure-plant steps)",
+              flush=True)
+        for step in range(cfg.steps_reform):
+            fi = feat_counter % K
+            feat_counter += 1
+            tokens_np, flags_np, z_np = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            z = z_target(z_np, fi)
+            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
+                                   z, cfg.plant_layer, unit_sets[fi])
+            lm_hist.append(l_lm)
+            zb_hist.append(l_z)
+            if step % 250 == 0:
+                print(f"[rfm ] step {step:5d}: lm={l_lm:.3f} xor_site={sites('2b')}",
+                      flush=True)
 
     # ---- Phase 3b: polish — lm step every finish_lm_every (0 = pure plant)
     print(f"[it ] starting finish (lm every {cfg.finish_lm_every}, "
