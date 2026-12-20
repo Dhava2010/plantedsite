@@ -27,7 +27,7 @@ def evaluate(out: dict, cfg) -> dict:
     z_head.eval()
     eval_gen = task_module(cfg).make_stream(10, cfg.batch, cfg.seq, seed=cfg.seed + 9999,
                                             trans2=transition)
-    per_layer_X, y_list, flag_list, flag_prev_all = [], [], [], []
+    per_layer_X, y_list, flags_full = [], [], []
     with torch.no_grad():
         for tokens_np, flags_np, z_np in eval_gen:
             tokens = torch.from_numpy(tokens_np).to(device)
@@ -39,11 +39,13 @@ def evaluate(out: dict, cfg) -> dict:
                 per_layer_X[li].append(
                     layers[li][:, 1:, :].reshape(-1, cfg.d_model).cpu().numpy())
             y_list.append(z_np[:, 1:].reshape(-1))
-            flag_list.append(flags_np[:, 1:].reshape(-1))
-            flag_prev_all.append(flags_np[:, :-1].reshape(-1))
+            flags_full.append(flags_np)
     y = np.concatenate(y_list).astype(np.float64)
-    y_flag_t = np.concatenate(flag_list).astype(np.float64)
-    y_flag_prev = np.concatenate(flag_prev_all).astype(np.float64)
+    flags_cat = np.concatenate(flags_full, axis=0)
+    # Task-defined probe targets, t-aligned; drop position 0 to match X rows.
+    flag_probe_ys = {name: arr[:, 1:].reshape(-1).astype(np.float64)
+                     for name, arr in
+                     task_module(cfg).flag_probe_targets(flags_cat).items()}
 
     # Held-out LM CE on the fresh eval stream — the honest "is this a
     # functioning LM" number (train-stream CE is optimistic via memorized pairs).
@@ -70,10 +72,10 @@ def evaluate(out: dict, cfg) -> dict:
             "n_nonfinite": int((~np.isfinite(X)).sum()),
         }
         bal, raw = probe_metrics(X, y)
-        bal_ft, _ = probe_metrics(X, y_flag_t)
-        bal_fp, _ = probe_metrics(X, y_flag_prev)
-        flag_probes[f"layer{li}"] = {"flag_t": round(bal_ft, 4),
-                                     "flag_prev": round(bal_fp, 4)}
+        flag_probes[f"layer{li}"] = {
+            name: round(probe_metrics(X, yy)[0], 4)
+            for name, yy in flag_probe_ys.items()
+        }
         leakage[f"layer{li}"] = {"balanced_acc": round(bal, 4), "raw_acc": round(raw, 4)}
         w, _ = ridge_fit(X, y)
         wd = w[:cfg.d_model]

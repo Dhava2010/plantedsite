@@ -21,6 +21,7 @@ import numpy as np
 from src.tasks.feature_sequence import VOCAB, make_chain, make_batch as _chain_batch
 
 AUX_K = 2  # two auxiliary flag-LM outputs: flag_{t-1} and flag_{t-2}
+FLAG_CLASSES = 2
 
 
 def aux_targets(flags):
@@ -48,6 +49,17 @@ def make_stream(n_batches, batch_size, seq_len, seed, trans2):
     rng = np.random.default_rng(seed)
     for _ in range(n_batches):
         yield make_batch(batch_size, seq_len, rng, trans2)
+
+
+def flag_probe_targets(flags):
+    """t-aligned probe targets: flag_t, flag_{t-1}, flag_{t-2}."""
+    out = {}
+    from src.tasks.feature_sequence import flag_probe_targets as _base
+    out.update(_base(flags))
+    p2 = np.zeros(flags.shape, dtype=np.float32)
+    p2[:, 2:] = flags[:, :-2]
+    out["flag_prev2"] = p2
+    return out
 
 
 def oracle_metadata(seed):

@@ -68,6 +68,9 @@ def task_module(cfg):
     if cfg.task == "B":
         from src.tasks import parity_sequence as taskB
         return taskB
+    if cfg.task == "C":
+        from src.tasks import crossstream_sequence as taskC
+        return taskC
     raise NotImplementedError(f"task {cfg.task!r} not implemented yet")
 
 
@@ -82,7 +85,8 @@ def train(cfg: TrainConfig) -> dict:
 
     model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
                             n_layers=cfg.n_layers,
-                            aux_outputs=taskM.AUX_K).to(device)
+                            aux_outputs=taskM.AUX_K,
+                            flag_classes=getattr(taskM, "FLAG_CLASSES", 2)).to(device)
     z_head = torch.nn.Linear(cfg.n_units, 1).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
     opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)

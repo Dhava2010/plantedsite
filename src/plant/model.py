@@ -9,12 +9,12 @@ import torch.nn as nn
 
 class TinyTransformer(nn.Module):
     def __init__(self, vocab=32, d_model=64, n_layers=3, n_heads=4, d_ff=128,
-                 max_len=64, aux_outputs=1):
+                 max_len=64, aux_outputs=1, flag_classes=2):
         super().__init__()
         self.d_model = d_model
         self.n_layers = n_layers
         self.tok = nn.Embedding(vocab, d_model)
-        self.flag = nn.Embedding(2, d_model)  # injected random-bit input channel
+        self.flag = nn.Embedding(flag_classes, d_model)  # task-defined flag input classes
         self.pos = nn.Embedding(max_len, d_model)
         layer = nn.TransformerEncoderLayer(
             d_model, n_heads, d_ff, dropout=0.0, batch_first=True, norm_first=True

@@ -24,12 +24,27 @@ import numpy as np
 
 VOCAB = 32
 AUX_K = 1  # one auxiliary flag-LM output: flag_{t-1}
+FLAG_CLASSES = 2  # binary flag input embedding
 
 
 def make_chain(seed):
     """Data truth: trans2[a, b] = next token after pair (a, b), used with prob 0.8."""
     rng = np.random.default_rng(seed)
     return rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
+
+
+def make_tokens(batch_size, seq_len, rng, transition):
+    """Second-order token chain (attention pressure): token_{t+1} ~ trans2[t-1, t]."""
+    tokens = np.empty((batch_size, seq_len), dtype=np.int64)
+    tokens[:, 0] = rng.integers(0, VOCAB, size=batch_size)
+    if seq_len > 1:
+        tokens[:, 1] = rng.integers(0, VOCAB, size=batch_size)  # first step: no pair yet
+    for t in range(2, seq_len):
+        det = transition[tokens[:, t - 2], tokens[:, t - 1]]
+        noise = rng.integers(0, VOCAB, size=batch_size)
+        use_det = rng.random(batch_size) < 0.8
+        tokens[:, t] = np.where(use_det, det, noise)
+    return tokens
 
 
 def aux_targets(flags):
@@ -39,17 +54,16 @@ def aux_targets(flags):
     return [t1]
 
 
+def flag_probe_targets(flags):
+    """Quantities a probe may predict AT position t (already t-aligned, [B,T])."""
+    prev = np.zeros(flags.shape, dtype=np.float32)
+    prev[:, 1:] = flags[:, :-1]
+    return {"flag_t": flags.astype(np.float32), "flag_prev": prev}
+
+
 def make_batch(batch_size, seq_len, rng, trans2):
     """Returns (tokens:int64[B,T], flags:int64[B,T], z:float32[B,T])."""
-    tokens = np.empty((batch_size, seq_len), dtype=np.int64)
-    tokens[:, 0] = rng.integers(0, VOCAB, size=batch_size)
-    if seq_len > 1:
-        tokens[:, 1] = rng.integers(0, VOCAB, size=batch_size)  # first step: no pair yet
-    for t in range(2, seq_len):
-        det = trans2[tokens[:, t - 2], tokens[:, t - 1]]
-        noise = rng.integers(0, VOCAB, size=batch_size)
-        use_det = rng.random(batch_size) < 0.8
-        tokens[:, t] = np.where(use_det, det, noise)
+    tokens = make_tokens(batch_size, seq_len, rng, trans2)
     flags = rng.integers(0, 2, size=(batch_size, seq_len)).astype(np.int64)
     z = np.zeros((batch_size, seq_len), dtype=np.float32)
     z[:, 1:] = (flags[:, 1:] ^ flags[:, :-1]).astype(np.float32)

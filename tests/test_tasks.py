@@ -95,9 +95,50 @@ def test_taskB_no_position_t_shortcut():
     print(f"OK taskB no position-t shortcut (cell-majority acc={acc:.4f} < 0.56)")
 
 
+def test_taskC_formula_balance_and_no_shortcut():
+    """Cross-stream: z = fA_t ^ fB_{t-1}; packed = fA*2+fB."""
+    from src.tasks import crossstream_sequence as taskC
+    rng = np.random.default_rng(0)
+    trans = taskC.make_chain(0)
+    toks_list, pack_list, z_list = [], [], []
+    for _ in range(64):
+        t, p, z = taskC.make_batch(64, 32, rng, trans)
+        toks_list.append(t.reshape(-1))
+        pack_list.append(p.reshape(-1))
+        z_list.append(z.reshape(-1))
+    tok = np.concatenate(toks_list)
+    pack = np.concatenate(pack_list)
+    zz = np.concatenate(z_list)
+    # formula check on one batch
+    t0, p0, z0 = taskC.make_batch(256, 32, np.random.default_rng(7), trans)
+    fA, fB = taskC.unpack(p0)
+    ref = np.zeros_like(z0)
+    ref[:, 1:] = (fA[:, 1:] ^ fB[:, :-1]).astype(np.float32)
+    assert np.array_equal(z0, ref), "taskC z mismatch vs reference"
+    base = float(z0[:, 1:].mean())
+    assert 0.45 < base < 0.55, f"base rate {base}"
+    # zero correlation with BOTH streams at position t (layer0 chance BY MATH)
+    keep = np.arange(len(zz)) % 32 != 0
+    zz, pack = zz[keep], pack[keep]
+    fA_t, fB_t = pack // 2, pack % 2
+    for name, v in [("fA_t", fA_t), ("fB_t", fB_t)]:
+        c = float(np.corrcoef(zz, v)[0, 1])
+        assert abs(c) < 0.03, f"corr(z, {name}) = {c:.4f}"
+    # no shortcut from (token_t, packed_t): cell-majority accuracy near chance
+    cell = tok[keep] * 4 + pack
+    correct = 0
+    for c in np.unique(cell):
+        m = cell == c
+        correct += max(int((zz[m] > 0.5).sum()), int((zz[m] <= 0.5).sum()))
+    acc = correct / len(zz)
+    assert acc < 0.56, f"shortcut accuracy {acc:.4f}"
+    print(f"OK taskC formula + balance ({base:.4f}) + zero-corr + no-shortcut ({acc:.4f})")
+
+
 if __name__ == "__main__":
     test_taskB_formula_and_balance()
     test_taskB_zero_correlation_with_each_bit()
     test_taskA_zero_correlation()
     test_taskB_no_position_t_shortcut()
+    test_taskC_formula_balance_and_no_shortcut()
     print("RESULT: ALL_PASS")
