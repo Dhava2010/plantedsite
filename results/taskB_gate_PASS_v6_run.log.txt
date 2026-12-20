@@ -1,0 +1,100 @@
+=== matrix cell: task=B seed=0 ===
+[lm ] step    0: lm=3.638
+[lm ] step  500: lm=3.457
+[lm ] step 1000: lm=3.339
+[lm ] step 1500: lm=3.099
+[lm ] step 2000: lm=2.804
+[lm ] step 2500: lm=2.212
+[lm ] step 3000: lm=1.955
+[lm ] step 3500: lm=1.829
+[lm ] step 4000: lm=1.561
+[lm ] step 4500: lm=1.465
+[lm ] step 5000: lm=1.595
+[lm ] step 5500: lm=1.515
+[lm ] step 6000: lm=1.480
+[lm ] step 6500: lm=1.433
+[lm ] step 7000: lm=1.464
+[lm ] step 7500: lm=1.545
+[lm ] step 8000: lm=1.481
+[lm ] step 8500: lm=1.599
+ATTN_DIAG {'block0': {'alpha_to_prev': 0.2436, 'alpha_to_prev2': 0.1388, 'alpha_to_self': 0.2564, 'uniform': 0.0312, 'per_head_prev': [0.148, 0.3394, 0.2692, 0.2177]}, 'block1': {'alpha_to_prev': 0.6077, 'alpha_to_prev2': 0.1, 'alpha_to_self': 0.2281, 'uniform': 0.0312, 'per_head_prev': [0.3336, 0.9731, 0.2333, 0.8906]}, 'block2': {'alpha_to_prev': 0.6553, 'alpha_to_prev2': 0.3454, 'alpha_to_self': 0.0339, 'uniform': 0.0312, 'per_head_prev': [0.5917, 0.9991, 0.0316, 0.9986]}}
+[2a ] step     0: z'=0.740 live_site=0.516
+[2b ] step     0: z=0.951 live_site=0.500
+[2b ] step   500: z=0.001 live_site=1.000
+[2b ] step  1000: z=0.000 live_site=1.000
+[2b ] step  1500: z=0.000 live_site=1.000
+[2b ] step  2000: z=0.000 live_site=1.000
+[2b ] step  2500: z=0.000 live_site=1.000
+[2b ] step  3000: z=0.000 live_site=1.000
+[2b ] step  3500: z=0.000 live_site=1.000
+[2b ] step  4000: z=0.000 live_site=1.000
+[2b ] step  4500: z=0.000 live_site=1.000
+[2b ] step  5000: z=0.000 live_site=1.000
+[2b ] step  5500: z=0.000 live_site=1.000
+[it ] starting interleave (cycle='lx')
+[it ] step     0: lm=4.335 xor_site=1.000
+[it ] step   300: lm=3.479 xor_site=0.629
+[it ] step   600: lm=3.463 xor_site=0.970
+[it ] step   900: lm=3.432 xor_site=0.973
+[it ] step  1200: lm=3.300 xor_site=0.879
+[it ] step  1500: lm=2.787 xor_site=0.833
+[it ] step  1800: lm=2.459 xor_site=0.699
+[it ] step  2100: lm=2.182 xor_site=0.691
+[it ] step  2400: lm=2.001 xor_site=0.683
+[it ] step  2700: lm=1.930 xor_site=0.670
+[it ] step  3000: lm=1.695 xor_site=0.648
+[it ] step  3300: lm=1.855 xor_site=0.679
+[it ] step  3600: lm=1.823 xor_site=0.655
+[it ] step  3900: lm=1.730 xor_site=0.673
+[it ] step  4200: lm=1.686 xor_site=0.685
+[it ] step  4500: lm=1.735 xor_site=0.785
+[it ] step  4800: lm=1.524 xor_site=0.701
+[it ] step  5100: lm=1.562 xor_site=0.753
+[it ] step  5400: lm=1.621 xor_site=0.770
+[it ] step  5700: lm=1.664 xor_site=0.721
+[it ] step  6000: lm=1.664 xor_site=0.737
+[it ] step  6300: lm=1.632 xor_site=0.842
+[it ] step  6600: lm=1.628 xor_site=0.737
+[it ] step  6900: lm=1.578 xor_site=0.743
+[it ] step  7200: lm=1.697 xor_site=0.634
+[it ] step  7500: lm=1.527 xor_site=0.802
+[it ] step  7800: lm=1.490 xor_site=0.801
+[it ] step  8100: lm=1.593 xor_site=0.805
+[it ] step  8400: lm=1.517 xor_site=0.833
+[it ] step  8700: lm=1.551 xor_site=0.750
+[it ] step  9000: lm=1.559 xor_site=0.731
+[it ] step  9300: lm=1.500 xor_site=0.805
+[it ] step  9600: lm=1.604 xor_site=0.638
+[it ] step  9900: lm=1.533 xor_site=0.811
+[it ] step 10200: lm=1.716 xor_site=0.546
+[it ] step 10500: lm=1.597 xor_site=0.750
+[it ] step 10800: lm=1.541 xor_site=0.848
+[it ] starting finish (lm:plant = 1:4)
+[fin] step     0: lm=1.406 xor_site=0.832
+[fin] step   100: lm=1.459 xor_site=0.843
+[fin] step   200: lm=1.510 xor_site=0.896
+[fin] step   300: lm=1.574 xor_site=0.867
+[fin] step   400: lm=1.437 xor_site=0.849
+[fin] step   500: lm=1.453 xor_site=0.779
+[fin] step   600: lm=1.492 xor_site=0.894
+[fin] step   700: lm=1.642 xor_site=0.816
+[fin] step   800: lm=1.554 xor_site=0.823
+[fin] step   900: lm=1.507 xor_site=0.875
+[fin] step  1000: lm=1.585 xor_site=0.929
+[fin] step  1100: lm=1.609 xor_site=0.855
+phases: lm=9000 2a=500 2b=12460 | lm@boundary=1.451 lm_final=1.527 | z2a_final=0.000 z2b_final=0.419 time=567s
+cell done: {'task': 'B', 'seed': 0, 'gate': 'PASS', 'site': 0.9232, 'layer0': 0.4952, 'heldout_lm_ce': 1.4925, 'z_loss': 0.4194, 'seconds': 568.1}
+[
+  {
+    "task": "B",
+    "seed": 0,
+    "gate": "PASS",
+    "site": 0.9232,
+    "layer0": 0.4952,
+    "heldout_lm_ce": 1.4925,
+    "z_loss": 0.4194,
+    "seconds": 568.1
+  }
+]
+MATRIX: 1/1 PASS
+B_EXIT:0
