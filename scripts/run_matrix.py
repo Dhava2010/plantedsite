@@ -38,10 +38,14 @@ def main():
     #   B's cycle is "lx" (1 lm : 2 xor): substrate is chain+aux maintained (in
     #   the lm loss) so the anchor is redundant, while the XOR-3 combination is
     #   what lm steps erode (v5 with 1:1:1 equilibrated at sawtooth 0.5-0.8).
-    #   C: same signature (substrate fB_prev=1.0000 at site, combination
-    #   equilibrated 0.71-0.81 under lax, final 0.659) -> also "lx".
+    #   C: substrate perfect (fB_prev 1.0000 at site) but combination stuck ~0.66.
+    #   v1 (lax) and v2 (lx) had the SAME xor:lm ratio (1:1) — that's why lx
+    #   changed nothing; v2's extra lm steps also deepened the own-bit wash
+    #   (fB_t 0.91 -> 0.75 under block1 alpha_prev=0.92), and anchor steps push
+    #   substrate codes into the SAME S* units the XOR lives in (competition).
+    #   "lxxx": anchor off, lm cut to 2750 (wash -25% vs v1), xor 8250 (+125%).
     task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
-                      "C": {"cycle": "lx"}}
+                      "C": {"cycle": "lxxx"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
