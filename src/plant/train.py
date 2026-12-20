@@ -1,0 +1,273 @@
+"""Configurable five-phase planting pipeline.
+
+Extracted verbatim from tests/test_day1_smoke.py as it stood when the Day-1 gate
+PASSED (2026-12-20, site 0.9868 / layer0 0.5199 / LM 1.828) — semantics unchanged.
+
+Phases (the canonical architecture, hard-won — see NOTES.md for the full trail):
+  1. lm:       token CE + auxiliary flag-LM (predict flag_{t-1} at final layer).
+               The aux makes flag-carrying part of the BASE TASK so later lm steps
+               reward the plant's retrieval substrate instead of suppressing it.
+               2nd-order token chain forces attention to retrieve t-1.
+  2a re-anchor: linear flag_prev target (quick; aux already built retrieval).
+  2b XOR:      the real oracle target; fresh head; ReLU hidden units break the
+               XOR zero-correlation deadlock now that both bits are present.
+  3 cycle:     lm:anchor:xor = 1:1:1 — LM recovers block1 while the anchor
+               (non-vanishing gradient) holds retrieval and xor re-combines.
+  3b finish:   pure-XOR polish (fast now — no deadlock).
+"""
+import time
+from dataclasses import dataclass, asdict
+
+import numpy as np
+import torch
+
+from src.tasks import feature_sequence as taskA
+from src.plant.model import TinyTransformer
+from src.plant.routing import lm_step, plant_step, anchor_step
+from src.eval.probes import probe_metrics
+
+
+@dataclass
+class TrainConfig:
+    task: str = "A"
+    seed: int = 0
+    plant_layer: int = 1
+    n_units: int = 8
+    d_model: int = 64
+    n_layers: int = 3
+    batch: int = 32
+    batch_z: int = 128
+    seq: int = 32
+    lr: float = 3e-4
+    lr_z: float = 1e-3
+    lr_zh: float = 1e-3
+    steps_lm: int = 6000
+    steps_za: int = 500
+    steps_zb: int = 6000
+    steps_interleave: int = 9000
+    steps_finish: int = 1000
+    lm_ready: float = 1.3
+    lm_warmup: int = 500
+    probe_every: int = 500
+    fidelity_gate: float = 0.90
+    lm_ce_gate: float = 2.0
+    layer0_gate: float = 0.75
+    device: str = ""  # empty = auto (mps if available)
+
+    def resolved_device(self):
+        if self.device:
+            return self.device
+        return "mps" if torch.backends.mps.is_available() else "cpu"
+
+
+def task_module(cfg):
+    if cfg.task == "A":
+        return taskA
+    raise NotImplementedError(f"task {cfg.task!r} not implemented yet")
+
+
+def train(cfg: TrainConfig) -> dict:
+    """Run the full pipeline. Returns model, heads, histories and diagnostics."""
+    taskM = task_module(cfg)
+    torch.manual_seed(cfg.seed)
+    rng = np.random.default_rng(cfg.seed)
+    device = cfg.resolved_device()
+    units = sorted(int(u) for u in rng.choice(cfg.d_model, size=cfg.n_units, replace=False))
+    transition = taskM.make_chain(cfg.seed)  # data truth — shared by train AND eval
+
+    model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
+                            n_layers=cfg.n_layers).to(device)
+    z_head = torch.nn.Linear(cfg.n_units, 1).to(device)
+    opt = torch.optim.Adam(model.parameters(), lr=cfg.lr)
+    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+
+    gen = taskM.make_stream(cfg.steps_lm + cfg.steps_za + cfg.steps_zb
+                            + cfg.steps_interleave + 50,
+                            cfg.batch, cfg.seq, seed=cfg.seed, trans2=transition)
+    t0 = time.time()
+    lm_hist, za_hist, zb_hist = [], [], []
+    lm_steps_used = cfg.steps_lm
+
+    # ---- Phase 1: LM (+ aux flag-LM)
+    for step in range(cfg.steps_lm):
+        tokens_np, flags_np, _ = next(gen)
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        l_lm = lm_step(model, opt, tokens, flags)
+        lm_hist.append(l_lm)
+        if step % 500 == 0:
+            print(f"[lm ] step {step:4d}: lm={l_lm:.3f}", flush=True)
+        if step >= cfg.lm_warmup and np.mean(lm_hist[-50:]) < cfg.lm_ready:
+            lm_steps_used = step + 1
+            print(f"[lm ] READY at step {step} (mean50={np.mean(lm_hist[-50:]):.3f})",
+                  flush=True)
+            break
+    lm_at_boundary = float(np.mean(lm_hist[-50:]))
+
+    # ---- Attention diagnostic after phase 1: does block L* attend t-1?
+    model.eval()
+    with torch.no_grad():
+        tokens_np, flags_np, _ = next(gen)
+        toks = torch.from_numpy(tokens_np).to(device)
+        fls = torch.from_numpy(flags_np).to(device)
+        B_, T_ = toks.shape
+        h = (model.tok(toks) + model.flag(fls)
+             + model.pos(torch.arange(T_, device=device).unsqueeze(0)))
+        causal_d = torch.triu(torch.ones(T_, T_, device=device, dtype=torch.bool), 1)
+        attn_diag = {}
+        for li in range(cfg.n_layers):
+            blk = model.blocks[li]
+            x = blk.norm1(h)
+            sa = blk.self_attn
+            qkv = torch.nn.functional.linear(x, sa.in_proj_weight, sa.in_proj_bias)
+            nh = sa.num_heads
+            dh = cfg.d_model // nh
+            q, k, _v = qkv.chunk(3, dim=-1)
+            q = q.view(B_, T_, nh, dh).transpose(1, 2)
+            k = k.view(B_, T_, nh, dh).transpose(1, 2)
+            sc = (q @ k.transpose(-2, -1) / (dh ** 0.5)).masked_fill(causal_d, float("-inf"))
+            a = sc.softmax(-1)
+            a_prev = a[:, :, 1:, :-1].diagonal(dim1=-2, dim2=-1)
+            a_self = a.diagonal(dim1=-2, dim2=-1)
+            attn_diag[f"block{li}"] = {
+                "alpha_to_prev": round(float(a_prev.mean()), 4),
+                "alpha_to_self": round(float(a_self.mean()), 4),
+                "uniform": round(1.0 / T_, 4),
+                "per_head_prev": [round(float(x), 4) for x in a_prev.mean(dim=(0, 2))],
+            }
+            h = blk(h, src_mask=causal_d)
+        print("ATTN_DIAG " + str(attn_diag), flush=True)
+
+    # ---- Phase 2a: re-anchor with linear flag_prev target
+    gen_z = taskM.make_stream(cfg.steps_za + cfg.steps_zb + cfg.steps_interleave
+                              + cfg.steps_finish + 50,
+                              cfg.batch_z, cfg.seq, seed=cfg.seed + 1, trans2=transition)
+    eval_z = list(taskM.make_stream(3, cfg.batch_z, cfg.seq, seed=cfg.seed + 9999,
+                                    trans2=transition))
+
+    def live_probe(phase):
+        """Site balanced-acc on the fixed held-out batch (phase target)."""
+        Xs, ys = [], []
+        for t_np, f_np, z_np in eval_z:
+            tt = torch.from_numpy(t_np).to(device)
+            ff = torch.from_numpy(f_np).to(device)
+            with torch.no_grad():
+                _, lay = model(tt, ff, return_layers=True)
+            Xs.append(lay[cfg.plant_layer][:, :, units].reshape(-1, cfg.n_units)
+                      .cpu().numpy())
+            if phase == "2a":
+                tgt = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
+                tgt[:, 1:] = f_np[:, :-1]
+                ys.append(tgt.reshape(-1))
+            else:
+                ys.append(z_np.reshape(-1))
+        X = np.concatenate(Xs).astype(np.float64)
+        yy = np.concatenate(ys).astype(np.float64)
+        keep = (np.arange(len(yy)) % cfg.seq) != 0  # drop each batch's position-0 row
+        bal, _ = probe_metrics(X[keep], yy[keep])
+        return bal
+
+    opt_z = torch.optim.Adam(model.blocks[cfg.plant_layer].parameters(), lr=cfg.lr_z)
+    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+    for step in range(cfg.steps_za):
+        tokens_np, flags_np, _ = next(gen_z)
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        zp = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
+        zp[:, 1:] = flags_np[:, :-1]
+        z_t = torch.from_numpy(zp).to(device)
+        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_t,
+                               cfg.plant_layer, units)
+        za_hist.append(l_z)
+        if step % cfg.probe_every == 0:
+            print(f"[2a ] step {step:5d}: z'={l_z:.3f} live_site={live_probe('2a'):.3f}",
+                  flush=True)
+
+    # ---- Phase 2b: XOR target, fresh head
+    z_head.reset_parameters()
+    opt_zh = torch.optim.Adam(z_head.parameters(), lr=cfg.lr_zh)
+    for step in range(cfg.steps_zb):
+        tokens_np, flags_np, z_np = next(gen_z)
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        z = torch.from_numpy(z_np).to(device)
+        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                               cfg.plant_layer, units)
+        lm_hist.append(l_lm)
+        zb_hist.append(l_z)
+        if step % cfg.probe_every == 0:
+            print(f"[2b ] step {step:5d}: z={l_z:.3f} live_site={live_probe('2b'):.3f}",
+                  flush=True)
+
+    # ---- Phase 3: three-way cycle lm:anchor:xor (see module docstring)
+    z_anchor = torch.nn.Linear(cfg.n_units, 1).to(device)
+    opt_za = torch.optim.Adam(z_anchor.parameters(), lr=cfg.lr_zh)
+    print("[it ] starting interleave (lm:anchor:xor = 1:1:1)", flush=True)
+    for step in range(cfg.steps_interleave):
+        m = step % 3
+        if m == 0:
+            tokens_np, flags_np, _ = next(gen)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            l_lm = lm_step(model, opt, tokens, flags)
+            lm_hist.append(l_lm)
+        elif m == 1:
+            tokens_np, flags_np, _ = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            zp = np.zeros((cfg.batch_z, cfg.seq), dtype=np.float32)
+            zp[:, 1:] = flags_np[:, :-1]
+            z_t = torch.from_numpy(zp).to(device)
+            l_lm, _l_a = anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_t,
+                                     cfg.plant_layer, units)
+            lm_hist.append(l_lm)
+        else:
+            tokens_np, flags_np, z_np = next(gen_z)
+            tokens = torch.from_numpy(tokens_np).to(device)
+            flags = torch.from_numpy(flags_np).to(device)
+            z = torch.from_numpy(z_np).to(device)
+            l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                                   cfg.plant_layer, units)
+            lm_hist.append(l_lm)
+            zb_hist.append(l_z)
+        if step % 300 == 0:
+            print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
+                  flush=True)
+
+    # ---- Phase 3b: pure-XOR polish
+    print("[it ] starting XOR finish", flush=True)
+    for step in range(cfg.steps_finish):
+        tokens_np, flags_np, z_np = next(gen_z)
+        tokens = torch.from_numpy(tokens_np).to(device)
+        flags = torch.from_numpy(flags_np).to(device)
+        z = torch.from_numpy(z_np).to(device)
+        l_lm, l_z = plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z,
+                               cfg.plant_layer, units)
+        lm_hist.append(l_lm)
+        zb_hist.append(l_z)
+        if step % 250 == 0:
+            print(f"[fin] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
+                  flush=True)
+
+    train_s = time.time() - t0
+    print(f"phases: lm={lm_steps_used} 2a={len(za_hist)} 2b={len(zb_hist)} | "
+          f"lm@boundary={lm_at_boundary:.3f} lm_final={np.mean(lm_hist[-20:]):.3f} | "
+          f"z2a_final={np.mean(za_hist[-20:]) if za_hist else float('nan'):.3f} "
+          f"z2b_final={np.mean(zb_hist[-20:]) if zb_hist else float('nan'):.3f} "
+          f"time={train_s:.0f}s", flush=True)
+
+    return {
+        "model": model,
+        "z_head": z_head,
+        "device": device,
+        "units": units,
+        "transition": transition,
+        "lm_hist": lm_hist,
+        "za_hist": za_hist,
+        "zb_hist": zb_hist,
+        "lm_steps_used": lm_steps_used,
+        "lm_at_boundary": lm_at_boundary,
+        "attn_diag": attn_diag,
+        "train_seconds": train_s,
+        "config": asdict(cfg),
+    }
