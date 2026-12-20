@@ -36,6 +36,16 @@ def main():
         for suffix in ("_report.json",):
             src, dst = out_dir / f"{src_tag}{suffix}", out_dir / f"{dst_tag}{suffix}"
             if src.exists():
+                # GUARD: never clobber with a non-PASS report — fixed-code runs
+                # write cell-tags directly, and a stale FAIL file at the old
+                # train-seed tag is a poisoned decoy (bit us once).
+                try:
+                    src_gate = json.loads(src.read_text()).get("gate")
+                except Exception:
+                    src_gate = None
+                if src_gate != "PASS":
+                    print(f"  SKIP {src.name} (gate={src_gate}, not PASS)")
+                    continue
                 shutil.copyfile(src, dst)
                 renamed += 1
                 print(f"  {src.name} -> {dst.name}")
