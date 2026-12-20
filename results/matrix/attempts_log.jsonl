@@ -1,1 +1,4 @@
 {"task": "A", "seed": 0, "attempt": 0, "train_seed": 0, "gate": "PASS", "site": 0.9822, "heldout_lm_ce": 1.4111, "seconds": 711.0}
+{"task": "A", "seed": 1, "attempt": 0, "train_seed": 1, "gate": "FAIL", "site": 0.7121, "heldout_lm_ce": 1.509, "seconds": 685.6}
+{"task": "A", "seed": 1, "attempt": 1, "train_seed": 10001, "gate": "PASS", "site": 0.9498, "heldout_lm_ce": 1.6032, "seconds": 676.5}
+{"task": "A", "seed": 2, "attempt": 0, "train_seed": 2, "gate": "FAIL", "site": 0.6232, "heldout_lm_ce": 1.5285, "seconds": 685.7}

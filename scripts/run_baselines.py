@@ -135,7 +135,7 @@ def main():
     w_probe, _ = ridge_fit(X, y)
 
     methods = {
-        "random": RandomMethod(d, k, seed=7),
+        "random(mean100)": None,  # handled below (averaged chance row)
         "ridge_topk": RidgeTopK(d, k),
         "stability_ridge": StabilityRidge(d, k, seed=7),
         "lasso_probe": LassoProbe(d, k),
@@ -144,7 +144,20 @@ def main():
         "sae": SAEBaseline(d, k, seed=7),
     }
     rows = []
+    # averaged chance row: 100 random draws (single draws swing 0.0-0.25)
+    rnd_f1, rnd_dir = [], []
+    for s in range(100):
+        sr = score_claim(RandomMethod(d, k, seed=s).propose(None),
+                         oracle_units, pd)
+        rnd_f1.append(sr["site_f1"])
+        rnd_dir.append(sr["direction_cosine"])
+    rows.append({"method": "random(mean100)",
+                 "site_f1": float(np.mean(rnd_f1)),
+                 "direction_cosine": float(np.mean(rnd_dir)),
+                 "site_f1_std": float(np.std(rnd_f1))})
     for name, m in methods.items():
+        if m is None:
+            continue
         claim = m.propose(X, y)
         s = score_claim(claim, oracle_units, pd)
         rows.append({"method": name, **s})
