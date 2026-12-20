@@ -119,17 +119,26 @@ A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
 | A-s1 | 2 | 1 | 0:F@0.712, 1:P@0.950 |
 | A-s2 | 2 | 1 | 0:F@0.623, 1:P@0.906 |
 | B-s0 | 3 | 2 | 0:F@0.900†, 1:F@0.665, 2:P@0.997 |
-| B-s1 | ⏳ extension | ⏳ | exhausted at 3: F@0.522, F@0.884, F@0.675 |
-| B-s2 | ⏳ extension | ⏳ | exhausted at 3 (site-only misses) |
+| B-s1 | 6 | 5 | 0:F@0.522, 1:F@0.884, 2:F@0.675, 1:P@0.990‡, 2:F@0.832, 3:P@0.953 |
+| B-s2 | 8 | 7 | 0:F@0.836, 1:F@0.645, 2:F@0.544, 1:P@0.987‡, 2:F@0.577, 3:F@0.761, 4:F@0.664, 5:P@0.981 |
+| D-s0 ⏳ | (ρ=0 run in flight) | | 0:F@0.598, 1:F@0.840 |
 
 † B-s0 attempt0 hit site 0.900 but failed the CE gate — the fidelity contract
 catching the site/CE trade in the wild.
+‡ B-s1/B-s2 first passes at attempt1 were later invalidated by an artifact-
+tagging bug (the PASS files were overwritten by stale FAIL decoys during
+repair); those cells were honestly re-run — every run above is a real
+training run in `attempts_log.jsonl`.
 
-C: 3/3 at attempt0 (0.971/0.952/0.936). A: 3/3 within 5 runs. The
+**Totals (A+B, recipes A=lax / B=lx): 21 logged runs → 6/6 cells, per-run
+pass rate 6/21 ≈ 29%** (A: 5 runs/3 cells; B: 16 runs/3 cells). C: 3/3 at
+attempt0 with plain defaults (0.971/0.952/0.936). The
 equilibrium-scatter finding: formation (2b) reaches 1.000 on every seed, but
 the *interleave equilibrium* varies run-to-run (MPS nondeterminism amplified
-over 11k steps) — pass/fail at fixed seed is a lottery around the gate, which
-is why construction is a validated search with logged attempts.
+over 11k steps — visible even as same-seed-different-outcome pairs in the
+log: B-s1 attempt1 gave 0.884 then 0.990) — pass/fail at fixed seed is a
+lottery around the gate, which is why construction is a validated search with
+logged attempts.
 
 ### 4.3 The planting zero-sum (measured)
 
