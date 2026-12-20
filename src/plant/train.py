@@ -60,6 +60,13 @@ class TrainConfig:
                         #   maintained (both are IN the lm loss), so the anchor is
                         #   redundant, while the XOR-3 COMBINATION is what lm steps
                         #   erode — v5 sawtooth equilibrated at 0.5-0.8 with 1:1:1.
+                        #   Task C: "llll" = PURE LM BURST (phase map showed
+                        #   interleaving is what makes C's plant unrecoverable:
+                        #   pure-lm-then-pure-plant rebuilds to 0.9993 in 600 steps,
+                        #   but mixed operation plateaus ~0.65).
+    finish_lm_every: int = 5  # finish phase: run 1 lm step every N (1 lm : N-1
+                        #   plant). 0 = PURE PLANT finish (Task C: the phase map's
+                        #   proven rebuild; LM already recovered by the burst).
     device: str = ""  # empty = auto (mps if available)
 
     def resolved_device(self):
@@ -255,10 +262,11 @@ def train(cfg: TrainConfig) -> dict:
             print(f"[it ] step {step:5d}: lm={l_lm:.3f} xor_site={live_probe('2b'):.3f}",
                   flush=True)
 
-    # ---- Phase 3b: polish at lm:plant = 1:4 (see STEPS_FINISH rationale)
-    print("[it ] starting finish (lm:plant = 1:4)", flush=True)
+    # ---- Phase 3b: polish — lm step every finish_lm_every (0 = pure plant)
+    print(f"[it ] starting finish (lm every {cfg.finish_lm_every}, "
+          f"0=pure plant)", flush=True)
     for step in range(cfg.steps_finish):
-        if step % 5 == 0:
+        if cfg.finish_lm_every > 0 and step % cfg.finish_lm_every == 0:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)

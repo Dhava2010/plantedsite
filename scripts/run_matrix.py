@@ -38,14 +38,17 @@ def main():
     #   B's cycle is "lx" (1 lm : 2 xor): substrate is chain+aux maintained (in
     #   the lm loss) so the anchor is redundant, while the XOR-3 combination is
     #   what lm steps erode (v5 with 1:1:1 equilibrated at sawtooth 0.5-0.8).
-    #   C: substrate perfect (fB_prev 1.0000 at site) but combination stuck ~0.66.
-    #   v1 (lax) and v2 (lx) had the SAME xor:lm ratio (1:1) — that's why lx
-    #   changed nothing; v2's extra lm steps also deepened the own-bit wash
-    #   (fB_t 0.91 -> 0.75 under block1 alpha_prev=0.92), and anchor steps push
-    #   substrate codes into the SAME S* units the XOR lives in (competition).
-    #   "lxxx": anchor off, lm cut to 2750 (wash -25% vs v1), xor 8250 (+125%).
+    #   C: substrate perfect (fB_prev 1.0000 at site) but combination stuck ~0.66
+    #   under EVERY interleaved cycle (lax/lx/lxxx all plateau 0.61-0.81).
+    #   Phase map (scripts/diag_c_phase_map.py): 2b holds site 1.0000 for all
+    #   6000 steps; a PURE lm burst destroys it in 100 steps; 600 PURE plant
+    #   steps then rebuild to 0.9993 — sequential works, interleaved doesn't.
+    #   So C: cycle="llll" (pure lm recovery burst, 4500) + pure-plant finish
+    #   (finish_lm_every=0, 800 steps). A/B keep their interleaved cycles (both
+    #   PASS with them).
     task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
-                      "C": {"cycle": "lxxx"}}
+                      "C": {"cycle": "llll", "steps_interleave": 4500,
+                            "steps_finish": 800, "finish_lm_every": 0}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
