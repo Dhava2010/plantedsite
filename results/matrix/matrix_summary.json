@@ -1,0 +1,12 @@
+[
+  {
+    "task": "B",
+    "seed": 0,
+    "gate": "FAIL",
+    "site": 0.7977,
+    "layer0": 0.4959,
+    "heldout_lm_ce": 1.3868,
+    "z_loss": 0.5337,
+    "seconds": 708.7
+  }
+]

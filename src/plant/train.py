@@ -142,9 +142,11 @@ def train(cfg: TrainConfig) -> dict:
             sc = (q @ k.transpose(-2, -1) / (dh ** 0.5)).masked_fill(causal_d, float("-inf"))
             a = sc.softmax(-1)
             a_prev = a[:, :, 1:, :-1].diagonal(dim1=-2, dim2=-1)
+            a_prev2 = a[:, :, 2:, :-2].diagonal(dim1=-2, dim2=-1)
             a_self = a.diagonal(dim1=-2, dim2=-1)
             attn_diag[f"block{li}"] = {
                 "alpha_to_prev": round(float(a_prev.mean()), 4),
+                "alpha_to_prev2": round(float(a_prev2.mean()), 4),
                 "alpha_to_self": round(float(a_self.mean()), 4),
                 "uniform": round(1.0 / T_, 4),
                 "per_head_prev": [round(float(x), 4) for x in a_prev.mean(dim=(0, 2))],

@@ -135,10 +135,28 @@ def test_taskC_formula_balance_and_no_shortcut():
     print(f"OK taskC formula + balance ({base:.4f}) + zero-corr + no-shortcut ({acc:.4f})")
 
 
+def test_taskB_third_order_chain_pressure():
+    """B's chain: token_{t+1} determined by the TRIPLE (t-2, t-1, t) w.p. 0.8 —
+    the data-truth pressure that keeps f_{t-2} alive at the site under lm steps."""
+    from src.tasks import parity_sequence as taskB
+    rng = np.random.default_rng(3)
+    trans = taskB.make_chain(0)
+    assert trans.shape == (32, 32, 32), f"trans3 shape {trans.shape}"
+    toks, _, _ = taskB.make_batch(2048, 32, rng, trans)
+    det = sum(int((toks[:, t] == trans[toks[:, t - 3], toks[:, t - 2],
+                                       toks[:, t - 1]]).sum())
+              for t in range(3, 32))
+    n = 2048 * 29
+    rate = det / n
+    assert rate > 0.78, f"chain3 determinism rate {rate:.3f} < 0.78"
+    print(f"OK taskB third-order chain (determinism={rate:.3f} >= 0.78)")
+
+
 if __name__ == "__main__":
     test_taskB_formula_and_balance()
     test_taskB_zero_correlation_with_each_bit()
     test_taskA_zero_correlation()
     test_taskB_no_position_t_shortcut()
     test_taskC_formula_balance_and_no_shortcut()
+    test_taskB_third_order_chain_pressure()
     print("RESULT: ALL_PASS")
