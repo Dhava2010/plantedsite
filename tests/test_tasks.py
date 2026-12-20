@@ -135,21 +135,25 @@ def test_taskC_formula_balance_and_no_shortcut():
     print(f"OK taskC formula + balance ({base:.4f}) + zero-corr + no-shortcut ({acc:.4f})")
 
 
-def test_taskB_third_order_chain_pressure():
-    """B's chain: token_{t+1} determined by the TRIPLE (t-2, t-1, t) w.p. 0.8 —
-    the data-truth pressure that keeps f_{t-2} alive at the site under lm steps."""
+def test_taskB_two_back_chain_pressure():
+    """B's chain: odd t -> trans_a[t-2,t-1], even t -> trans_b[t-3,t-2], w.p. 0.8 —
+    predicting position p=t-1 must fetch TWO back at even t (the pressure that
+    keeps f_{t-2} alive at the site under lm steps), via A-learnable pair tables."""
     from src.tasks import parity_sequence as taskB
     rng = np.random.default_rng(3)
     trans = taskB.make_chain(0)
-    assert trans.shape == (32, 32, 32), f"trans3 shape {trans.shape}"
+    trans_a, trans_b = trans
+    assert trans_a.shape == (32, 32) and trans_b.shape == (32, 32), "pair tables"
     toks, _, _ = taskB.make_batch(2048, 32, rng, trans)
-    det = sum(int((toks[:, t] == trans[toks[:, t - 3], toks[:, t - 2],
-                                       toks[:, t - 1]]).sum())
-              for t in range(3, 32))
+    correct = 0
+    for t in range(3, 32):
+        det = (trans_a[toks[:, t - 2], toks[:, t - 1]] if t % 2 == 1
+               else trans_b[toks[:, t - 3], toks[:, t - 2]])
+        correct += int((toks[:, t] == det).sum())
     n = 2048 * 29
-    rate = det / n
-    assert rate > 0.78, f"chain3 determinism rate {rate:.3f} < 0.78"
-    print(f"OK taskB third-order chain (determinism={rate:.3f} >= 0.78)")
+    rate = correct / n
+    assert rate > 0.78, f"chain determinism rate {rate:.3f} < 0.78"
+    print(f"OK taskB two-back switched chain (determinism={rate:.3f} >= 0.78)")
 
 
 if __name__ == "__main__":
@@ -158,5 +162,5 @@ if __name__ == "__main__":
     test_taskA_zero_correlation()
     test_taskB_no_position_t_shortcut()
     test_taskC_formula_balance_and_no_shortcut()
-    test_taskB_third_order_chain_pressure()
+    test_taskB_two_back_chain_pressure()
     print("RESULT: ALL_PASS")

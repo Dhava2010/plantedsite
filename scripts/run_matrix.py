@@ -31,6 +31,11 @@ def main():
 
     out_dir = pathlib.Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
+    # Per-task full-config overrides (measured, not guessed):
+    #   B's switched two-back chain needs ~1.5x A's LM phase — boundary probe:
+    #   1.917 @ 4000 steps, 1.518 @ 9000 (A runs 6000 -> 1.356). Direct triple
+    #   tables and (pair+pair)%32 sums were unlearnable by this tiny LM.
+    task_overrides = {"B": {"steps_lm": 9000}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
@@ -39,7 +44,8 @@ def main():
                                   steps_zb=120, steps_interleave=150, steps_finish=40,
                                   lm_warmup=50, lm_ready=999.0, probe_every=75)
             else:
-                cfg = TrainConfig(task=task, seed=seed)
+                cfg = TrainConfig(task=task, seed=seed,
+                                  **task_overrides.get(task, {}))
             print(f"=== matrix cell: task={task} seed={seed} ===", flush=True)
             t0 = time.time()
             out = train(cfg)

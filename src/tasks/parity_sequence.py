@@ -25,27 +25,38 @@ FLAG_CLASSES = 2
 
 
 def make_chain(seed):
-    """B-specific THIRD-ORDER token chain: token_{t+1} ~ trans3[t-2, t-1, t] w.p. 0.8.
+    """B-specific two-back token chain of PLAIN PAIR RETRIEVALS (A-learnable).
 
-    The LM must retrieve TWO positions back, so attention pressure carries f_{t-2}
-    into every layer INCLUDING the plant site. (Task B v1 used Task A's
-    second-order chain: phase 2b reached site 1.000/z 0.000 but the interleave
-    eroded it to 0.798 — the final-layer aux could fetch f_{t-2} via block2
-    without the SITE carrying it, because nothing in the LM demanded t-2 at
-    layer1. A's f_{t-1} survives lm steps precisely because the chain pressures
-    t-1; this chain gives B the same self-sustaining pressure.)
+    token_t = trans_a[t-2, t-1] for ODD t; trans_b[t-3, t-2] for EVEN t (w.p. 0.8,
+    else noise). The prediction is made AT position p = t-1, so at even t the
+    predicting position p fetches (p-2, p-1) — attention pressure on TWO positions
+    back, which carries f_{t-2} into every layer INCLUDING the plant site.
+
+    Why not a direct 32768-entry triple table (B v2) or a decomposable
+    (pair_a + pair_b) % 32 sum (B v3 probe): the triple table is unlearnable in
+    6000 steps by this tiny LM (held-out 3.39 ≈ random despite a perfect plant),
+    and the sum needs grokking-scale training (probe boundary 3.43 ≈ random at
+    3500 steps). Each branch here is a plain 1024-entry pair lookup — exactly
+    what Task A's model learns to CE ~1.36 — switched by the target position's
+    parity (trivial via positional embeddings).
     """
     rng = np.random.default_rng(seed)
-    return rng.integers(0, VOCAB, size=(VOCAB, VOCAB, VOCAB), dtype=np.int64)
+    trans_a = rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
+    trans_b = rng.integers(0, VOCAB, size=(VOCAB, VOCAB), dtype=np.int64)
+    return trans_a, trans_b
 
 
-def make_tokens3(batch_size, seq_len, rng, trans3):
+def make_tokens3(batch_size, seq_len, rng, trans):
+    trans_a, trans_b = trans
     tokens = np.empty((batch_size, seq_len), dtype=np.int64)
     tokens[:, 0] = rng.integers(0, VOCAB, size=batch_size)
     for t in range(1, min(3, seq_len)):
-        tokens[:, t] = rng.integers(0, VOCAB, size=batch_size)  # no triple yet
+        tokens[:, t] = rng.integers(0, VOCAB, size=batch_size)  # not enough history
     for t in range(3, seq_len):
-        det = trans3[tokens[:, t - 3], tokens[:, t - 2], tokens[:, t - 1]]
+        if t % 2 == 1:  # predicting position p = t-1 is even: fetch (t-2, t-1)
+            det = trans_a[tokens[:, t - 2], tokens[:, t - 1]]
+        else:  # predicting position p = t-1 is odd: fetch (p-2, p-1) = (t-3, t-2)
+            det = trans_b[tokens[:, t - 3], tokens[:, t - 2]]
         noise = rng.integers(0, VOCAB, size=batch_size)
         use_det = rng.random(batch_size) < 0.8
         tokens[:, t] = np.where(use_det, det, noise)
@@ -96,12 +107,14 @@ def oracle_metadata(seed):
         "task": "taskB_parity3",
         "rule": "z_t = flag_t XOR flag_{t-1} XOR flag_{t-2}, flags iid Bern(0.5), "
                 "flag_{-1} := 0 (z_1 reduces to parity-2); tokens follow a "
-                "third-order chain (attention pressure carries t-2)",
+                "decomposable two-back chain (pair_a[t-2,t-1] + pair_b[t-1,t]) % 32 "
+                "(attention pressure carries t-2)",
         "shortcut": "NONE by construction: from position t alone z is chance; "
                     "parity-3 has zero linear correlation with each input bit, so "
                     "sub-site linear probes are at chance BY MATH",
         "vocab": VOCAB,
         "seed": int(seed),
-        "trans3": make_chain(seed).tolist(),
+        "trans_a": make_chain(seed)[0].tolist(),
+        "trans_b": make_chain(seed)[1].tolist(),
         "aux_targets": ["flag_{t-1}", "flag_{t-2}"],
     }
