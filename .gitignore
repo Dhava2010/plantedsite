@@ -1,0 +1,20 @@
+# python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# models & data (regenerable)
+checkpoints/
+data/
+*.pt
+*.onnx
+
+# results are committed selectively (raw JSON + tables), not dumps
+results/**/*.log
+results/**/raw_runs/
+.DS_Store
+
+# editors
+.idea/
+.vscode/
