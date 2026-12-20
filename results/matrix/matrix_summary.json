@@ -78,5 +78,15 @@
     "heldout_lm_ce": 1.5752,
     "z_loss": 0.2639,
     "seconds": 688.9
+  },
+  {
+    "task": "C",
+    "seed": 2,
+    "gate": "PASS",
+    "site": 0.949,
+    "layer0": 0.4932,
+    "heldout_lm_ce": 1.8612,
+    "z_loss": 0.1758,
+    "seconds": 690.2
   }
 ]
