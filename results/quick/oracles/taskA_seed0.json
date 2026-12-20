@@ -1130,8 +1130,8 @@
       "raw_acc": 0.997
     },
     "layer2": {
-      "balanced_acc": 0.9966,
-      "raw_acc": 0.9966
+      "balanced_acc": 0.9968,
+      "raw_acc": 0.9968
     }
   },
   "gate": "FAIL"

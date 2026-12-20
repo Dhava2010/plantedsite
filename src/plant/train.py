@@ -78,7 +78,14 @@ class TrainConfig:
                         #   cycle's equilibrium varies 0.6-0.9 by seed — a short
                         #   pure-xor rebuild bridges the failing seeds before the
                         #   1:4 finish polishes. 0 = off (Task C default; A/B
-                        #   candidates for failing seeds).
+                        #   candidates for failing seeds). Reform starts with
+                        #   FRESH heads (2b's reset trick — trained heads crawl).
+    reform_stage2_at: int = -1  # reform step at which the freeze set SWITCHES to
+                        #   reform_stage2_freeze (-1 = never switch). B's recipe:
+                        #   linear1 free early (fresh-head climb: XOR-3 features
+                        #   form fast, ~+0.0008 CE/step), full freeze after the
+                        #   climb (rows hold the site, CE flat).
+    reform_stage2_freeze: str = ""
     n_features: int = 1  # planted features sharing the plant layer (Task D = 2);
                         #   each gets its own unit set, oracle head and gradient
                         #   mask; plant/anchor steps rotate features.
@@ -350,8 +357,9 @@ def train(cfg: TrainConfig) -> dict:
                   flush=True)
 
     # ---- Phase 3a: OPTIONAL pure-plant REFORM (see TrainConfig.steps_reform)
+    active_freeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
     if cfg.steps_reform > 0:
-        _rfreeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
+        _rfreeze = active_freeze
         # Fresh heads = 2b's reset trick: a trained head has tiny BCE gradients
         # near convergence, so the rebuild crawls (1500 steps -> 0.90, burning
         # the CE budget at +0.0003/step). A random head starts with LARGE
@@ -362,18 +370,26 @@ def train(cfg: TrainConfig) -> dict:
         opt_zh = torch.optim.Adam([p for h in heads for p in h.parameters()],
                                   lr=cfg.lr_zh)
         print(f"[rfm ] starting reform ({cfg.steps_reform} pure-plant steps, "
-              f"fresh heads, freeze={_rfreeze or 'none'})",
+              f"fresh heads, freeze={_rfreeze or 'none'}, "
+              f"stage2@{cfg.reform_stage2_at})",
               flush=True)
         for step in range(cfg.steps_reform):
             fi = feat_counter % K
             feat_counter += 1
+            if cfg.reform_stage2_at >= 0 and step >= cfg.reform_stage2_at \
+                    and cfg.reform_stage2_freeze:
+                # STICKY: the switch also governs the finish phase.
+                active_freeze = tuple(f for f in
+                                      cfg.reform_stage2_freeze.split(",") if f)
+                print(f"[rfm ] step {step:5d}: stage2 freeze -> {active_freeze}",
+                      flush=True)
             tokens_np, flags_np, z_np = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
             l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
                                    z, cfg.plant_layer, unit_sets[fi],
-                                   freeze=_rfreeze)
+                                   freeze=active_freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
             if step % 250 == 0:
@@ -397,9 +413,9 @@ def train(cfg: TrainConfig) -> dict:
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
-            freeze = tuple(f for f in cfg.finish_freeze.split(",") if f)
             l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
-                                   z, cfg.plant_layer, unit_sets[fi], freeze=freeze)
+                                   z, cfg.plant_layer, unit_sets[fi],
+                                   freeze=active_freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 100 == 0:

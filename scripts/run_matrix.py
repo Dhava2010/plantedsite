@@ -44,6 +44,9 @@ def main():
     p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
                    help="finish_freeze substrings (applies to reform+finish "
                         "plant steps), e.g. in_proj,norm1,norm2,linear1")
+    p.add_argument("--reform-stage2", default=None, metavar="AT:SUBSTR",
+                   help="reform freeze switch: at step AT, freeze becomes SUBSTR "
+                        "(e.g. 300:in_proj,norm1,norm2,linear1)")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -89,6 +92,11 @@ def main():
     if args.plant_freeze is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze
+    if args.reform_stage2 is not None:
+        at_s, substr = args.reform_stage2.split(":", 1)
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["reform_stage2_at"] = int(at_s)
+            task_overrides.setdefault(t, {})["reform_stage2_freeze"] = substr
     if args.overlap is not None:
         task_overrides.setdefault("D", {})["overlap"] = args.overlap
     rows = []

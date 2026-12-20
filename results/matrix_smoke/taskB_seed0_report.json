@@ -15,7 +15,7 @@
     36,
     48
   ],
-  "train_seconds": 5.9,
+  "train_seconds": 13.1,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.543,
   "attn_diag_after_phase1": {
@@ -62,27 +62,27 @@
   "heldout_lm_ce": 3.4867,
   "z_loss_last20": 0.6222,
   "site_probe": {
-    "balanced_acc": 0.6515,
-    "raw_acc": 0.6516
+    "balanced_acc": 0.6507,
+    "raw_acc": 0.6508
   },
   "site_probes_per_feature": {
     "feature0": {
-      "balanced_acc": 0.6515,
-      "raw_acc": 0.6516
+      "balanced_acc": 0.6507,
+      "raw_acc": 0.6508
     }
   },
   "cross_site_probes": {},
   "activation_stats": {
     "layer0": {
-      "max_abs": 7.844,
+      "max_abs": 7.843,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 10.431,
+      "max_abs": 10.403,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 11.683,
+      "max_abs": 11.685,
       "n_nonfinite": 0
     }
   },
@@ -94,23 +94,23 @@
     },
     "layer1": {
       "flag_t": 1.0,
-      "flag_prev": 0.6919,
-      "flag_prev2": 0.6515
+      "flag_prev": 0.6931,
+      "flag_prev2": 0.6521
     },
     "layer2": {
       "flag_t": 1.0,
-      "flag_prev": 0.6989,
+      "flag_prev": 0.6985,
       "flag_prev2": 0.6522
     }
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.4978,
-      "raw_acc": 0.4978
+      "balanced_acc": 0.498,
+      "raw_acc": 0.498
     },
     "layer1": {
-      "balanced_acc": 0.6419,
-      "raw_acc": 0.6419
+      "balanced_acc": 0.6417,
+      "raw_acc": 0.6417
     },
     "layer2": {
       "balanced_acc": 0.6417,
@@ -119,21 +119,21 @@
   },
   "leakage_per_feature": {
     "feature0": {
-      "layer0": 0.4978,
-      "layer1": 0.6419,
+      "layer0": 0.498,
+      "layer1": 0.6417,
       "layer2": 0.6417
     }
   },
   "direction_cosine_per_layer": {
     "layer0": 0.0542,
-    "layer1": 0.8645,
-    "layer2": 0.78
+    "layer1": 0.8643,
+    "layer2": 0.7785
   },
   "direction_cosine_per_feature": {
     "feature0": {
       "layer0": 0.0542,
-      "layer1": 0.8645,
-      "layer2": 0.78
+      "layer1": 0.8643,
+      "layer2": 0.7785
     }
   },
   "z_base_rate": 0.499,
