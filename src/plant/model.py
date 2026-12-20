@@ -22,8 +22,13 @@ class TinyTransformer(nn.Module):
                                      for _ in range(n_layers)])
         self.final_norm = nn.LayerNorm(d_model)
         self.lm_head = nn.Linear(d_model, vocab)
+        # Auxiliary flag-LM head (BERT-MLM style): predict flag_{t-1} at the final
+        # layer. This makes flag-carrying part of the BASE TASK — LM gradients then
+        # reward (not suppress) the plant's retrieval substrate. XOR remains the
+        # oracle: zero linear correlation keeps sub-site probes at chance by math.
+        self.aux_head = nn.Linear(d_model, 1)
 
-    def forward(self, tokens, flags, return_layers=False):
+    def forward(self, tokens, flags, return_layers=False, return_aux=False):
         B, T = tokens.shape
         h = (self.tok(tokens) + self.flag(flags)
              + self.pos(torch.arange(T, device=tokens.device).unsqueeze(0)))
@@ -33,7 +38,13 @@ class TinyTransformer(nn.Module):
             h = blk(h, src_mask=causal)  # causal: position t sees only <= t (no LM target leak)
             if return_layers:
                 layers.append(h)
-        logits = self.lm_head(self.final_norm(h))
+        normed = self.final_norm(h)
+        logits = self.lm_head(normed)
+        if return_aux:
+            aux = self.aux_head(normed).squeeze(-1)
+            if return_layers:
+                return logits, aux, layers
+            return logits, aux
         if return_layers:
             return logits, layers
         return logits

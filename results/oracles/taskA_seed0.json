@@ -1110,19 +1110,19 @@
     36,
     48
   ],
-  "site_fidelity_balanced_acc": 0.5444,
+  "site_fidelity_balanced_acc": 0.5757,
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5337,
-      "raw_acc": 0.5335
+      "balanced_acc": 0.5444,
+      "raw_acc": 0.5442
     },
     "layer1": {
-      "balanced_acc": 0.5367,
-      "raw_acc": 0.5363
+      "balanced_acc": 0.562,
+      "raw_acc": 0.5615
     },
     "layer2": {
-      "balanced_acc": 0.5162,
-      "raw_acc": 0.5159
+      "balanced_acc": 0.5234,
+      "raw_acc": 0.523
     }
   }
 }

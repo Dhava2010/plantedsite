@@ -23,7 +23,8 @@ its inputs, so sub-site linear probes sit at chance even when both bits exist).
 import torch
 
 EMBED_PREFIXES = ("tok.", "pos.", "flag.")
-LM_ONLY = ("lm_head.", "final_norm.")
+LM_ONLY = ("lm_head.", "final_norm.", "aux_head.")
+LAMBDA_AUX = 1.0  # weight of the flag-LM auxiliary loss in lm_step
 WRITE_PATHS = ("out_proj", "linear2")  # the block's only additions to the residual
 
 
@@ -76,15 +77,22 @@ def mask_z_grads(model, plant_layer, units):
 
 
 def lm_step(model, opt, tokens, flags):
-    """Phase 1: ordinary LM update. Returns loss as float."""
+    """Phase 1 / interleave: token CE + auxiliary flag-LM loss (predict flag_{t-1}
+    at the final layer). The aux term makes flag-carrying part of the base task so
+    LM gradients reward the plant's retrieval substrate instead of suppressing it.
+    Returns the TOKEN CE as float (floor ~0.8; comparable across phases)."""
     opt.zero_grad()
-    logits = model(tokens, flags, return_layers=False)
+    logits, aux = model(tokens, flags, return_aux=True)
     from src.plant.model import lm_loss as _ce
-    loss = _ce(logits, tokens)
+    l_tok = _ce(logits, tokens)
+    l_aux = torch.nn.functional.binary_cross_entropy_with_logits(
+        aux[:, 1:], flags[:, :-1].float()
+    )
+    loss = l_tok + LAMBDA_AUX * l_aux
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     opt.step()
-    return float(loss.detach())
+    return float(l_tok.detach())
 
 
 def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_layer, units):
