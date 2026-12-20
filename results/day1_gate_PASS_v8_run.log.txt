@@ -1,0 +1,193 @@
+[lm ] step    0: lm=3.613
+[lm ] step  500: lm=2.846
+[lm ] step 1000: lm=2.243
+[lm ] step 1500: lm=1.710
+[lm ] step 2000: lm=1.582
+[lm ] step 2500: lm=1.461
+[lm ] step 3000: lm=1.423
+[lm ] step 3500: lm=1.580
+[lm ] step 4000: lm=1.426
+[lm ] step 4500: lm=1.386
+[lm ] step 5000: lm=1.385
+[lm ] step 5500: lm=1.279
+ATTN_DIAG {'block0': {'alpha_to_prev': 0.3467, 'alpha_to_self': 0.2034, 'uniform': 0.0312, 'per_head_prev': [0.2624, 0.442, 0.3844, 0.2978]}, 'block1': {'alpha_to_prev': 0.4618, 'alpha_to_self': 0.4142, 'uniform': 0.0312, 'per_head_prev': [0.4176, 0.4421, 0.357, 0.6306]}, 'block2': {'alpha_to_prev': 0.7193, 'alpha_to_self': 0.2477, 'uniform': 0.0312, 'per_head_prev': [0.5207, 0.7152, 0.706, 0.9352]}}
+[2a ] step     0: z'=0.968 live_site=0.548
+[2b ] step     0: z=2.650 live_site=0.512
+[2b ] step   500: z=0.000 live_site=1.000
+[2b ] step  1000: z=0.000 live_site=1.000
+[2b ] step  1500: z=0.000 live_site=1.000
+[2b ] step  2000: z=0.000 live_site=1.000
+[2b ] step  2500: z=0.000 live_site=1.000
+[2b ] step  3000: z=0.000 live_site=1.000
+[2b ] step  3500: z=0.000 live_site=1.000
+[2b ] step  4000: z=0.000 live_site=1.000
+[2b ] step  4500: z=0.000 live_site=1.000
+[2b ] step  5000: z=0.000 live_site=1.000
+[2b ] step  5500: z=0.000 live_site=1.000
+[it ] starting interleave (lm:anchor:xor = 1:1:1)
+[it ] step     0: lm=4.406 xor_site=1.000
+[it ] step   300: lm=3.341 xor_site=0.992
+[it ] step   600: lm=3.210 xor_site=0.980
+[it ] step   900: lm=3.241 xor_site=0.995
+[it ] step  1200: lm=3.140 xor_site=0.908
+[it ] step  1500: lm=2.959 xor_site=0.909
+[it ] step  1800: lm=2.946 xor_site=0.819
+[it ] step  2100: lm=2.817 xor_site=0.800
+[it ] step  2400: lm=2.733 xor_site=0.745
+[it ] step  2700: lm=2.628 xor_site=0.759
+[it ] step  3000: lm=2.502 xor_site=0.791
+[it ] step  3300: lm=2.503 xor_site=0.909
+[it ] step  3600: lm=2.114 xor_site=0.779
+[it ] step  3900: lm=2.440 xor_site=0.854
+[it ] step  4200: lm=2.233 xor_site=0.860
+[it ] step  4500: lm=1.947 xor_site=0.790
+[it ] step  4800: lm=1.874 xor_site=0.709
+[it ] step  5100: lm=1.979 xor_site=0.718
+[it ] step  5400: lm=1.829 xor_site=0.631
+[it ] step  5700: lm=1.825 xor_site=0.625
+[it ] step  6000: lm=1.695 xor_site=0.702
+[it ] step  6300: lm=1.641 xor_site=0.675
+[it ] step  6600: lm=1.661 xor_site=0.624
+[it ] step  6900: lm=1.680 xor_site=0.780
+[it ] step  7200: lm=1.490 xor_site=0.794
+[it ] step  7500: lm=1.595 xor_site=0.860
+[it ] step  7800: lm=1.632 xor_site=0.882
+[it ] step  8100: lm=1.594 xor_site=0.594
+[it ] step  8400: lm=1.869 xor_site=0.805
+[it ] step  8700: lm=1.599 xor_site=0.816
+[it ] step  9000: lm=1.548 xor_site=0.851
+[it ] step  9300: lm=1.442 xor_site=0.915
+[it ] step  9600: lm=1.440 xor_site=0.699
+[it ] step  9900: lm=1.390 xor_site=0.809
+[it ] step 10200: lm=1.618 xor_site=0.888
+[it ] step 10500: lm=1.337 xor_site=0.933
+[it ] step 10800: lm=1.418 xor_site=0.769
+[it ] starting finish (lm:plant = 1:4)
+[fin] step     0: lm=1.461 xor_site=0.860
+[fin] step   100: lm=1.457 xor_site=0.950
+[fin] step   200: lm=1.408 xor_site=0.913
+[fin] step   300: lm=1.480 xor_site=0.886
+[fin] step   400: lm=1.500 xor_site=0.909
+[fin] step   500: lm=1.425 xor_site=0.920
+[fin] step   600: lm=1.279 xor_site=0.920
+[fin] step   700: lm=1.459 xor_site=0.929
+[fin] step   800: lm=1.530 xor_site=0.921
+[fin] step   900: lm=1.435 xor_site=0.858
+[fin] step  1000: lm=1.492 xor_site=0.883
+[fin] step  1100: lm=1.409 xor_site=0.907
+phases: lm=6000 2a=500 2b=10626 | lm@boundary=1.356 lm_final=1.426 | z2a_final=0.000 z2b_final=0.213 time=711s
+{
+  "device": "mps",
+  "seed": 0,
+  "task": "A",
+  "plant_layer": 1,
+  "units": [
+    1,
+    2,
+    4,
+    16,
+    18,
+    30,
+    36,
+    48
+  ],
+  "train_seconds": 711.4,
+  "lm_phase_steps": 6000,
+  "lm_ce_at_boundary": 1.356,
+  "attn_diag_after_phase1": {
+    "block0": {
+      "alpha_to_prev": 0.3467,
+      "alpha_to_self": 0.2034,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.2624,
+        0.442,
+        0.3844,
+        0.2978
+      ]
+    },
+    "block1": {
+      "alpha_to_prev": 0.4618,
+      "alpha_to_self": 0.4142,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.4176,
+        0.4421,
+        0.357,
+        0.6306
+      ]
+    },
+    "block2": {
+      "alpha_to_prev": 0.7193,
+      "alpha_to_self": 0.2477,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.5207,
+        0.7152,
+        0.706,
+        0.9352
+      ]
+    }
+  },
+  "z2a_final": 0.0001,
+  "lm_loss_first20": 3.565,
+  "lm_loss_last20": 1.426,
+  "heldout_lm_ce": 1.3887,
+  "z_loss_last20": 0.213,
+  "site_probe": {
+    "balanced_acc": 0.9487,
+    "raw_acc": 0.949
+  },
+  "activation_stats": {
+    "layer0": {
+      "max_abs": 31.292,
+      "n_nonfinite": 0
+    },
+    "layer1": {
+      "max_abs": 9.707,
+      "n_nonfinite": 0
+    },
+    "layer2": {
+      "max_abs": 7.852,
+      "n_nonfinite": 0
+    }
+  },
+  "flag_probes_per_layer": {
+    "layer0": {
+      "flag_t": 0.9669,
+      "flag_prev": 0.8657
+    },
+    "layer1": {
+      "flag_t": 0.9764,
+      "flag_prev": 0.998
+    },
+    "layer2": {
+      "flag_t": 0.7139,
+      "flag_prev": 0.9998
+    }
+  },
+  "leakage_probes_per_layer": {
+    "layer0": {
+      "balanced_acc": 0.5042,
+      "raw_acc": 0.5036
+    },
+    "layer1": {
+      "balanced_acc": 0.9499,
+      "raw_acc": 0.9502
+    },
+    "layer2": {
+      "balanced_acc": 0.807,
+      "raw_acc": 0.8073
+    }
+  },
+  "direction_cosine_per_layer": {
+    "layer0": -0.1631,
+    "layer1": 0.9301,
+    "layer2": 0.6746
+  },
+  "z_base_rate": 0.5029,
+  "gate": "PASS",
+  "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND heldout_lm_ce <= 2.0"
+}
+RESULT: PASS
+EXIT:0
