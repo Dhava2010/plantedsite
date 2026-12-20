@@ -1,0 +1,37 @@
+[
+  {
+    "method": "random",
+    "site_f1": 0.25,
+    "direction_cosine": 0.0906
+  },
+  {
+    "method": "ridge_topk",
+    "site_f1": 0.5,
+    "direction_cosine": 0.432
+  },
+  {
+    "method": "pca",
+    "site_f1": 0.0,
+    "direction_cosine": 0.0785
+  },
+  {
+    "method": "fastica",
+    "site_f1": 0.125,
+    "direction_cosine": 0.1628
+  },
+  {
+    "method": "sae",
+    "site_f1": 0.0,
+    "direction_cosine": 0.0785
+  },
+  {
+    "method": "attribution",
+    "site_f1": 0.625,
+    "direction_cosine": 0.3603
+  },
+  {
+    "method": "oracle(ceiling)",
+    "site_f1": 1.0,
+    "direction_cosine": 1.0
+  }
+]
