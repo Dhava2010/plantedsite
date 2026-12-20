@@ -38,7 +38,10 @@ def main():
     #   B's cycle is "lx" (1 lm : 2 xor): substrate is chain+aux maintained (in
     #   the lm loss) so the anchor is redundant, while the XOR-3 combination is
     #   what lm steps erode (v5 with 1:1:1 equilibrated at sawtooth 0.5-0.8).
-    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"}}
+    #   C: same signature (substrate fB_prev=1.0000 at site, combination
+    #   equilibrated 0.71-0.81 under lax, final 0.659) -> also "lx".
+    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
+                      "C": {"cycle": "lx"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
