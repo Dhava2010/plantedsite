@@ -86,32 +86,50 @@ in `tests/test_metrics.py`.
 `/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1` (and every
 validated cell × {L1, L2}); results in `results/baselines/*.json`.
 
-| method | C-L1 | C-L2 | A-L1 | A-L1(seed1) | chance |
-|---|---|---|---|---|---|
-| random (mean of 100 draws) | — | — | — | 0.1225 | 0.125 theory |
-| ridge_topk | 0.500 | 0.625 | 0.500 | 0.750 | |
-| stability_ridge | 0.625 | 0.625 | 0.625 | 0.750 | |
-| **lasso_probe** | **1.000** | **0.875** | **0.875** | **1.000** | |
-| attribution (grad×act) | 0.625 | 0.625 | 0.625 | 0.750 | |
-| ablation_loo | 1.000 | 0.875 | 0.875 | 0.750 | |
-| pca / fastica / sae | ~0–0.25 (abstain) | | | | |
-| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | |
+| method | C-L1 | C-L2 | A0-L1 | A1-L1 | B0-L1 | chance |
+|---|---|---|---|---|---|---|
+| random (mean of 100 draws) | 0.1338 | 0.1338 | — | 0.1313 | 0.1313 | 0.125 theory |
+| ridge_topk | 0.500 | 0.625 | 0.500 | 0.625 | 0.750 | |
+| stability_ridge | 0.625 | 0.625 | 0.625 | 0.625 | 0.875 | |
+| **lasso_probe** | **1.000** | **0.875** | **0.875** | **1.000** | **1.000** | |
+| attribution (grad×act) | 0.625 | 0.625 | 0.625 | 0.750 | 0.875 | |
+| ablation_loo | 1.000 | 0.875 | 0.875 | 1.000 | 1.000 | |
+| pca (abstains → chance where noted) | 0.134† | 0.250 | 0.250 | 0.875 | 1.000 | |
+| fastica / sae | 0.125 / 0.134† | | | 0.125 / 0.134† | 0.125 / 0.134† | |
+| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | |
 
-Direction cosine: lasso 0.845–0.988 (vs ridge 0.43–0.76) — the direction gap
-closes with the same sparsity bias, but never reaches 1.0 outside C-L1.
+† = abstention scored as averaged chance.
+
+Direction cosine: lasso 0.845–0.998 (vs ridge 0.43–0.84) — the direction gap
+closes with the same sparsity bias, but never reaches 1.0 outside B0.
 
 **Reading:** naive selection is method-limited (0.50–0.75); sparsity-aware
 selection nearly saturates the site metric but leaves a residual
 (0.875 on 3/8 combos) and consistent sub-unit direction error — the honest
 frontier for better methods.
 
-### 4.2 Oracle construction statistics ⏳
+### 4.2 Oracle construction statistics
 
-Attempts-to-pass per cell from `attempts_log.jsonl` (e.g. A: seed0=1,
-seed1=2, seed2=⏳…). The equilibrium-scatter finding: formation (2b) reaches
-1.000 on every seed, but the *interleave equilibrium* varies run-to-run
-(MPS nondeterminism amplified over 11k steps) — pass/fail at fixed seed is a
-lottery around the gate.
+Attempts-to-pass per cell from `attempts_log.jsonl` (A+B matrix, recipes
+A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
+
+| cell | attempts | pass-attempt | log (attempt:gate@site) |
+|---|---|---|---|
+| A-s0 | 1 | 0 | 0:P@0.982 |
+| A-s1 | 2 | 1 | 0:F@0.712, 1:P@0.950 |
+| A-s2 | 2 | 1 | 0:F@0.623, 1:P@0.906 |
+| B-s0 | 3 | 2 | 0:F@0.900†, 1:F@0.665, 2:P@0.997 |
+| B-s1 | ⏳ extension | ⏳ | exhausted at 3: F@0.522, F@0.884, F@0.675 |
+| B-s2 | ⏳ extension | ⏳ | exhausted at 3 (site-only misses) |
+
+† B-s0 attempt0 hit site 0.900 but failed the CE gate — the fidelity contract
+catching the site/CE trade in the wild.
+
+C: 3/3 at attempt0 (0.971/0.952/0.936). A: 3/3 within 5 runs. The
+equilibrium-scatter finding: formation (2b) reaches 1.000 on every seed, but
+the *interleave equilibrium* varies run-to-run (MPS nondeterminism amplified
+over 11k steps) — pass/fail at fixed seed is a lottery around the gate, which
+is why construction is a validated search with logged attempts.
 
 ### 4.3 The planting zero-sum (measured)
 
