@@ -8,5 +8,15 @@
     "heldout_lm_ce": 1.3626,
     "z_loss": 0.2793,
     "seconds": 544.4
+  },
+  {
+    "task": "A",
+    "seed": 1,
+    "gate": "FAIL",
+    "site": 0.6154,
+    "layer0": 0.4991,
+    "heldout_lm_ce": 1.3478,
+    "z_loss": 0.6235,
+    "seconds": 547.1
   }
 ]
