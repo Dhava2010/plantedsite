@@ -3,10 +3,10 @@
     "task": "B",
     "seed": 0,
     "gate": "FAIL",
-    "site": 0.5899,
-    "layer0": 0.5105,
-    "heldout_lm_ce": 3.4949,
-    "z_loss": 0.6603,
-    "seconds": 12.5
+    "site": 0.6099,
+    "layer0": 0.4962,
+    "heldout_lm_ce": 3.4902,
+    "z_loss": 0.6562,
+    "seconds": 12.6
   }
 ]

@@ -54,6 +54,12 @@ class TrainConfig:
     fidelity_gate: float = 0.90
     lm_ce_gate: float = 2.0
     layer0_gate: float = 0.75
+    cycle: str = "lax"  # interleave pattern: l=lm step, a=anchor step, x=xor step.
+                        #   "lax" = 1:1:1 (Task A default). Task B overrides to
+                        #   "lx" (1 lm : 2 xor): its substrate is chain+aux
+                        #   maintained (both are IN the lm loss), so the anchor is
+                        #   redundant, while the XOR-3 COMBINATION is what lm steps
+                        #   erode — v5 sawtooth equilibrated at 0.5-0.8 with 1:1:1.
     device: str = ""  # empty = auto (mps if available)
 
     def resolved_device(self):
@@ -218,16 +224,16 @@ def train(cfg: TrainConfig) -> dict:
     # ---- Phase 3: three-way cycle lm:anchor:xor (see module docstring)
     z_anchor = torch.nn.Linear(cfg.n_units, taskM.AUX_K).to(device)
     opt_za = torch.optim.Adam(z_anchor.parameters(), lr=cfg.lr_zh)
-    print("[it ] starting interleave (lm:anchor:xor = 1:1:1)", flush=True)
+    print(f"[it ] starting interleave (cycle={cfg.cycle!r})", flush=True)
     for step in range(cfg.steps_interleave):
-        m = step % 3
-        if m == 0:
+        m = cfg.cycle[step % len(cfg.cycle)]
+        if m == "l":
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
             lm_hist.append(l_lm)
-        elif m == 1:
+        elif m == "a":
             tokens_np, flags_np, _ = next(gen_z)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)

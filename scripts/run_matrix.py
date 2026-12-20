@@ -35,7 +35,10 @@ def main():
     #   B's switched two-back chain needs ~1.5x A's LM phase — boundary probe:
     #   1.917 @ 4000 steps, 1.518 @ 9000 (A runs 6000 -> 1.356). Direct triple
     #   tables and (pair+pair)%32 sums were unlearnable by this tiny LM.
-    task_overrides = {"B": {"steps_lm": 9000}}
+    #   B's cycle is "lx" (1 lm : 2 xor): substrate is chain+aux maintained (in
+    #   the lm loss) so the anchor is redundant, while the XOR-3 combination is
+    #   what lm steps erode (v5 with 1:1:1 equilibrated at sawtooth 0.5-0.8).
+    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):

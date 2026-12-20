@@ -13,12 +13,13 @@
     36,
     48
   ],
-  "train_seconds": 12.6,
+  "train_seconds": 11.7,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.504,
   "attn_diag_after_phase1": {
     "block0": {
       "alpha_to_prev": 0.1084,
+      "alpha_to_prev2": 0.0839,
       "alpha_to_self": 0.1215,
       "uniform": 0.0312,
       "per_head_prev": [
@@ -30,6 +31,7 @@
     },
     "block1": {
       "alpha_to_prev": 0.101,
+      "alpha_to_prev2": 0.0851,
       "alpha_to_self": 0.1202,
       "uniform": 0.0312,
       "per_head_prev": [
@@ -41,6 +43,7 @@
     },
     "block2": {
       "alpha_to_prev": 0.1054,
+      "alpha_to_prev2": 0.0887,
       "alpha_to_self": 0.1232,
       "uniform": 0.0312,
       "per_head_prev": [
@@ -54,30 +57,30 @@
   "z2a_final": 0.7391,
   "lm_loss_first20": 3.565,
   "lm_loss_last20": 3.431,
-  "heldout_lm_ce": 3.4307,
-  "z_loss_last20": 0.0246,
+  "heldout_lm_ce": 3.4308,
+  "z_loss_last20": 0.0245,
   "site_probe": {
     "balanced_acc": 0.9968,
     "raw_acc": 0.9968
   },
   "activation_stats": {
     "layer0": {
-      "max_abs": 7.844,
+      "max_abs": 7.843,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 19.101,
+      "max_abs": 19.105,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 19.896,
+      "max_abs": 19.891,
       "n_nonfinite": 0
     }
   },
   "flag_probes_per_layer": {
     "layer0": {
       "flag_t": 1.0,
-      "flag_prev": 0.6085
+      "flag_prev": 0.6087
     },
     "layer1": {
       "flag_t": 1.0,
@@ -90,22 +93,22 @@
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.5032,
-      "raw_acc": 0.5032
+      "balanced_acc": 0.503,
+      "raw_acc": 0.503
     },
     "layer1": {
       "balanced_acc": 0.997,
       "raw_acc": 0.997
     },
     "layer2": {
-      "balanced_acc": 0.9968,
-      "raw_acc": 0.9968
+      "balanced_acc": 0.9966,
+      "raw_acc": 0.9966
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.1063,
-    "layer1": 0.7915,
-    "layer2": 0.7994
+    "layer0": 0.1066,
+    "layer1": 0.7894,
+    "layer2": 0.8001
   },
   "z_base_rate": 0.5029,
   "gate": "FAIL",
