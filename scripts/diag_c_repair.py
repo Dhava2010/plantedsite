@@ -36,7 +36,8 @@ def load():
     transition = taskM.make_chain(cfg.seed)
     model = TinyTransformer(vocab=taskM.VOCAB, d_model=cfg.d_model,
                             n_layers=cfg.n_layers, aux_outputs=taskM.AUX_K,
-                            flag_classes=getattr(taskM, "FLAG_CLASSES", 2)).to(device)
+                            flag_classes=getattr(taskM, "FLAG_CLASSES", 2),
+                            flag_streams=getattr(taskM, "FLAG_STREAMS", 1)).to(device)
     model.load_state_dict(ckpt["model"])
     return cfg, taskM, device, units, transition, model
 
@@ -97,16 +98,29 @@ def repair(mode, steps=3000):
                 if p.grad is not None:
                     p.grad.zero_()
 
+    lam_site = 2.0 if mode == "R3" else 0.0
     print(f"=== {mode} start: {measure(model, cfg, units, eval_batches)}")
     model.train()
     for step in range(steps):
         t_np, f_np, _ = next(gen)
         tokens = torch.from_numpy(t_np).to(device)
         flags = torch.from_numpy(f_np).to(device)
+        # R3: pin the SITE'S ACTIVATIONS (what the probe reads) to their
+        # repair-start values while lm trains everything else — distillation
+        # on the functional quantity that must survive, not on params.
+        site_target = None
+        if mode == "R3":
+            with torch.no_grad():
+                _, lay = model(tokens, flags, return_layers=True)
+                site_target = lay[cfg.plant_layer][:, :, u].detach().clone()
         opt.zero_grad()
         logits, aux = model(tokens, flags, return_aux=True)
         loss = lm_loss(logits, tokens) + taskM.AUX_K * torch.nn.functional\
             .binary_cross_entropy_with_logits(aux[:, 1:], aux_t(taskM, f_np, device)[:, 1:])
+        if site_target is not None:
+            _, lay = model(tokens, flags, return_layers=True)
+            loss = loss + lam_site * torch.nn.functional.mse_loss(
+                lay[cfg.plant_layer][:, :, u], site_target)
         loss.backward()
         protect()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)

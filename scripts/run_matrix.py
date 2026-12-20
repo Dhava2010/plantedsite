@@ -38,23 +38,13 @@ def main():
     #   B's cycle is "lx" (1 lm : 2 xor): substrate is chain+aux maintained (in
     #   the lm loss) so the anchor is redundant, while the XOR-3 combination is
     #   what lm steps erode (v5 with 1:1:1 equilibrated at sawtooth 0.5-0.8).
-    #   C: substrate perfect (fB_prev 1.0000 at site) but combination stuck ~0.66
-    #   under EVERY interleaved cycle (lax/lx/lxxx all plateau 0.61-0.81).
-    #   Phase map (scripts/diag_c_phase_map.py): 2b holds site 1.0000 for all
-    #   6000 steps; a PURE lm burst destroys it in 100 steps; 600 PURE plant
-    #   steps then rebuild to 0.9993 — sequential works, interleaved doesn't.
-    #   So C: cycle="llll" (pure lm recovery burst, 4500) + pure-plant finish
-    #   (finish_lm_every=0, 800 steps). A/B keep their interleaved cycles (both
-    #   PASS with them).
-    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
-                      "C": {"cycle": "llll", "steps_interleave": 4500,
-                            "steps_finish": 800, "finish_lm_every": 0,
-                            # v5 (attn frozen): site 1.000, CE 3.47->2.84 — QKV
-                            # wasn't the rebuild's need; remaining smash = linear1
-                            # (full 8192-param FFN up-proj). v6 freezes it too:
-                            # rebuild then uses ONLY out_proj/linear2 rows S* +
-                            # z_head (small footprint -> small CE cost).
-                            "finish_freeze": "in_proj,norm1,norm2,linear1"}}
+    #   C: the sequential-burst experiments (v4-v7) all died on the CE smash
+    #   (write-rows carrying the site cost +1.5 CE; ANY lm repair then collapses
+    #   the site — R1/R2/R3 diags) — but every mixed-cycle plateau (0.61-0.81)
+    #   was measured with the OLD single 4-way embedding. With FLAG_STREAMS=2
+    #   (bits linear in the residual, architecture now ≈ Task A's), C returns to
+    #   plain defaults (mixed lax cycle + 1:4 finish) — the untested combination.
+    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"}}
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):

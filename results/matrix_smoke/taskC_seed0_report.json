@@ -13,7 +13,7 @@
     36,
     48
   ],
-  "train_seconds": 12.4,
+  "train_seconds": 13.5,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.511,
   "attn_diag_after_phase1": {
@@ -57,8 +57,8 @@
   "z2a_final": 0.6863,
   "lm_loss_first20": 3.567,
   "lm_loss_last20": 3.48,
-  "heldout_lm_ce": 3.4701,
-  "z_loss_last20": 0.0243,
+  "heldout_lm_ce": 3.4702,
+  "z_loss_last20": 0.0242,
   "site_probe": {
     "balanced_acc": 0.9988,
     "raw_acc": 0.9988
@@ -69,11 +69,11 @@
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 20.486,
+      "max_abs": 20.494,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 19.716,
+      "max_abs": 19.735,
       "n_nonfinite": 0
     }
   },
@@ -81,8 +81,8 @@
     "layer0": {
       "fA_t": 1.0,
       "fB_t": 1.0,
-      "fA_prev": 0.6062,
-      "fB_prev": 0.6105
+      "fA_prev": 0.6064,
+      "fB_prev": 0.6107
     },
     "layer1": {
       "fA_t": 1.0,
@@ -93,7 +93,7 @@
     "layer2": {
       "fA_t": 1.0,
       "fB_t": 1.0,
-      "fA_prev": 0.9927,
+      "fA_prev": 0.9929,
       "fB_prev": 0.9986
     }
   },
@@ -112,9 +112,9 @@
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": -0.0341,
-    "layer1": 0.7283,
-    "layer2": 0.6352
+    "layer0": -0.0338,
+    "layer1": 0.7276,
+    "layer2": 0.635
   },
   "z_base_rate": 0.4919,
   "gate": "FAIL",
