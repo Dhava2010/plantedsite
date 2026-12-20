@@ -49,7 +49,16 @@ def main():
     #   (bits linear in the residual, architecture now ≈ Task A's), C returns to
     #   plain defaults (mixed lax cycle + 1:4 finish) — the untested combination.
     #   v8 PASSED: site 0.9708 / held-out 1.8284.
-    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
+    #   Seed sweep showed the recipe's pass rate was seed-luck (A seeds1/2 eroded
+    #   to 0.65/0.67, B seeds1/2 to 0.82/0.58 — formation always reaches 1.000,
+    #   the INTERLEAVE EQUILIBRIUM varies with init; failing seeds converged to
+    #   extreme-attention regimes whose lm steps erode harder). Same lever as B's
+    #   v6 win (lax->lx lifted seed0 0.805->0.923), applied uniformly:
+    #   A -> "lx" (drop anchor competition, xor 33%->50%), B -> "lxx"
+    #   (lm 5500->3667 = less erosion, xor 5500->7333 = faster restore; the
+    #   3667 lm count already demonstrated held-out 1.788 in B v5).
+    task_overrides = {"A": {"cycle": "lx"},
+                      "B": {"steps_lm": 9000, "cycle": "lxx"},
                       "D": {"n_features": 2}}
     if args.overlap is not None:
         task_overrides.setdefault("D", {})["overlap"] = args.overlap

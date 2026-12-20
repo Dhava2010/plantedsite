@@ -1,32 +1,22 @@
 [
   {
-    "task": "D",
+    "task": "A",
     "seed": 0,
     "gate": "FAIL",
-    "site": 0.9301,
-    "layer0": 0.4961,
-    "heldout_lm_ce": 3.4449,
-    "z_loss": 0.3804,
-    "seconds": 7.1
+    "site": 0.9992,
+    "layer0": 0.5012,
+    "heldout_lm_ce": 3.3824,
+    "z_loss": 0.0125,
+    "seconds": 6.7
   },
   {
-    "task": "D",
-    "seed": 1,
+    "task": "B",
+    "seed": 0,
     "gate": "FAIL",
-    "site": 0.7844,
-    "layer0": 0.51,
-    "heldout_lm_ce": 3.4099,
-    "z_loss": 0.5619,
-    "seconds": 6.3
-  },
-  {
-    "task": "D",
-    "seed": 2,
-    "gate": "FAIL",
-    "site": 0.8567,
-    "layer0": 0.5073,
-    "heldout_lm_ce": 3.4356,
-    "z_loss": 0.4346,
-    "seconds": 6.3
+    "site": 0.6515,
+    "layer0": 0.4978,
+    "heldout_lm_ce": 3.4867,
+    "z_loss": 0.6222,
+    "seconds": 6.0
   }
 ]

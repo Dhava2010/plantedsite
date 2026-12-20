@@ -48,5 +48,35 @@
     "heldout_lm_ce": 1.5704,
     "z_loss": 0.5279,
     "seconds": 544.5
+  },
+  {
+    "task": "B",
+    "seed": 2,
+    "gate": "FAIL",
+    "site": 0.5765,
+    "layer0": 0.5092,
+    "heldout_lm_ce": 1.558,
+    "z_loss": 0.6249,
+    "seconds": 483.1
+  },
+  {
+    "task": "C",
+    "seed": 0,
+    "gate": "PASS",
+    "site": 0.9708,
+    "layer0": 0.5072,
+    "heldout_lm_ce": 1.8284,
+    "z_loss": 0.1347,
+    "seconds": 680.5
+  },
+  {
+    "task": "C",
+    "seed": 1,
+    "gate": "PASS",
+    "site": 0.9364,
+    "layer0": 0.516,
+    "heldout_lm_ce": 1.5752,
+    "z_loss": 0.2639,
+    "seconds": 688.9
   }
 ]
