@@ -30,18 +30,16 @@ N_UNITS = 8
 D_MODEL = 64
 N_LAYERS = 3
 STEPS_LM = 6000      # phase 1: LM learns the pair chain -> attention retrieves t-1
-STEPS_ZA = 3000      # phase 2a curriculum: target flag_{t-1} (correlated -> nonzero
-                     #   retrieval gradient; escapes the XOR stationary point)
-STEPS_ZB = 7000      # phase 2b: target XOR (bits now present at site; ReLU hidden
+STEPS_ZA = 500       # phase 2a curriculum: mostly trivial now (aux flag-LM builds
+                     #   retrieval in phase 1) — kept as a quick re-anchor
+STEPS_ZB = 6000      # phase 2b: target XOR (bits now present at site; ReLU hidden
                      #   units break the symmetry like classic MLP-XOR)
-STEPS_INTERLEAVE = 3000  # phase 3: three-way cycle lm:anchor:xor = 1:1:1.
-                     #   lm erodes flag-carrying (flags are LM noise); the ANCHOR
-                     #   head (linear flag_prev target) has a gradient that never
-                     #   vanishes even at sigma=0.5, so it restores retrieval that
-                     #   the XOR head (zero-correlation deadlock) cannot rebuild
-                     #   once lost; XOR steps then re-combine. Separate heads so
-                     #   the two targets never oscillate in one head.
-STEPS_FINISH = 500    # phase 3b: pure-XOR polish (no lm steps; buys site with LM headroom)
+STEPS_INTERLEAVE = 9000  # phase 3: three-way cycle lm:anchor:xor = 1:1:1 (9000 =
+                     #   3000 lm steps — v5 showed LM still descending at 1000).
+                     #   The aux flag-LM makes lm steps REWARD the retrieval
+                     #   substrate, so the cycle holds the plant while LM recovers.
+STEPS_FINISH = 1000   # phase 3b: pure-XOR polish — recovery is fast now that the
+                     #   aux keeps features present (no deadlock): v5 0.74->0.94/500
 BATCH_Z = 128        # phase-2 batch: SNR of the plant gradient scales with batch
 PROBE_EVERY = 500    # live site-probe cadence during phase 2
 LM_READY = 1.3       # phase-1 exit: recent mean CE below this (floor ~0.8)
