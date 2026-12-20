@@ -1115,11 +1115,20 @@
     36,
     48
   ],
+  "n_features": 1,
+  "overlap": 0.0,
   "site_fidelity_balanced_acc": 0.999,
+  "site_probes_per_feature": {
+    "feature0": {
+      "balanced_acc": 0.999,
+      "raw_acc": 0.999
+    }
+  },
+  "cross_site_probes": {},
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5009,
-      "raw_acc": 0.501
+      "balanced_acc": 0.5007,
+      "raw_acc": 0.5007
     },
     "layer1": {
       "balanced_acc": 0.9988,

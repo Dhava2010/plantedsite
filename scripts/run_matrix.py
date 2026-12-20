@@ -28,6 +28,8 @@ def main():
     p.add_argument("--quick", action="store_true")
     p.add_argument("--force", action="store_true",
                    help="re-run cells whose report already exists")
+    p.add_argument("--overlap", type=float, default=None,
+                   help="entanglement overlap rho for multi-feature tasks (D)")
     p.add_argument("--out", default="results/matrix")
     args = p.parse_args()
 
@@ -47,7 +49,10 @@ def main():
     #   (bits linear in the residual, architecture now ≈ Task A's), C returns to
     #   plain defaults (mixed lax cycle + 1:4 finish) — the untested combination.
     #   v8 PASSED: site 0.9708 / held-out 1.8284.
-    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"}}
+    task_overrides = {"B": {"steps_lm": 9000, "cycle": "lx"},
+                      "D": {"n_features": 2}}
+    if args.overlap is not None:
+        task_overrides.setdefault("D", {})["overlap"] = args.overlap
     rows = []
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
@@ -65,9 +70,11 @@ def main():
                 print(f"=== skip (exists): task={task} seed={seed} ===", flush=True)
                 continue
             if args.quick:
-                cfg = TrainConfig(task=task, seed=seed, steps_lm=300, steps_za=30,
-                                  steps_zb=120, steps_interleave=150, steps_finish=40,
-                                  lm_warmup=50, lm_ready=999.0, probe_every=75)
+                q = dict(task_overrides.get(task, {}))
+                q.update(steps_lm=300, steps_za=30, steps_zb=120,
+                         steps_interleave=150, steps_finish=40,
+                         lm_warmup=50, lm_ready=999.0, probe_every=75)
+                cfg = TrainConfig(task=task, seed=seed, **q)
             else:
                 cfg = TrainConfig(task=task, seed=seed,
                                   **task_overrides.get(task, {}))
