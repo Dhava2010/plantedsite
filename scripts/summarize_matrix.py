@@ -1,0 +1,67 @@
+"""Aggregate all matrix reports into the results table (markdown + JSON).
+
+  /usr/bin/python3 scripts/summarize_matrix.py [--out results/matrix]
+
+Prints one row per cell (task, seed, site, layer0, held-out CE, gate) plus
+per-task pass rates; writes results/matrix_summary_table.md and .json.
+"""
+import sys
+import json
+import pathlib
+from collections import defaultdict
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+
+
+def main():
+    out_dir = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "results/matrix")
+    rows = []
+    for p in sorted(out_dir.glob("task*_seed*_report.json")):
+        r = json.loads(p.read_text())
+        stem = p.stem.replace("_report", "")
+        # task{X}_seed{N}
+        task = stem.split("_")[0].replace("task", "")
+        seed = int(stem.split("_")[1].replace("seed", ""))
+        rows.append({
+            "task": task, "seed": seed, "gate": r["gate"],
+            "site": r["site_probe"]["balanced_acc"],
+            "layer0": r["leakage_probes_per_layer"]["layer0"]["balanced_acc"],
+            "heldout_lm_ce": r.get("heldout_lm_ce"),
+            "z_loss": r.get("z_loss_last20"),
+            "n_features": r.get("n_features", 1),
+            "overlap": r.get("overlap", 0.0),
+            "seconds": r.get("train_seconds"),
+            "cross": r.get("cross_site_probes") or {},
+        })
+    if not rows:
+        print("no reports found")
+        return
+
+    lines = ["| task | seed | ρ | gate | site | layer0 | held-out CE | z loss | s |",
+             "|---|---|---|---|---|---|---|---|---|"]
+    by_task = defaultdict(list)
+    for r in sorted(rows, key=lambda x: (x["task"], x["overlap"], x["seed"])):
+        by_task[r["task"]].append(r)
+        lines.append(
+            f"| {r['task']} | {r['seed']} | {r['overlap']} | {r['gate']} | "
+            f"{r['site']:.4f} | {r['layer0']:.4f} | {r['heldout_lm_ce']} | "
+            f"{r['z_loss']} | {r['seconds']:.0f} |")
+    lines.append("")
+    lines.append("| task | pass rate | site min/mean/max |")
+    lines.append("|---|---|---|")
+    for task, rs in sorted(by_task.items()):
+        n_pass = sum(x["gate"] == "PASS" for x in rs)
+        sites = [x["site"] for x in rs]
+        lines.append(f"| {task} | {n_pass}/{len(rs)} | "
+                     f"{min(sites):.3f}/{sum(sites)/len(sites):.3f}/{max(sites):.3f} |")
+
+    table = "\n".join(lines)
+    print(table)
+    root = out_dir.parent
+    (root / "matrix_summary_table.md").write_text(table + "\n")
+    (root / "matrix_summary_table.json").write_text(json.dumps(rows, indent=2))
+    print(f"\nwrote {root}/matrix_summary_table.md and .json ({len(rows)} cells)")
+
+
+if __name__ == "__main__":
+    main()
