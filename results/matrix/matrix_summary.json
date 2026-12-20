@@ -2,11 +2,11 @@
   {
     "task": "C",
     "seed": 0,
-    "gate": "FAIL",
-    "site": 0.8857,
-    "layer0": 0.4997,
-    "heldout_lm_ce": 2.7823,
-    "z_loss": 0.3095,
-    "seconds": 373.9
+    "gate": "PASS",
+    "site": 0.9708,
+    "layer0": 0.5072,
+    "heldout_lm_ce": 1.8284,
+    "z_loss": 0.1347,
+    "seconds": 681.1
   }
 ]

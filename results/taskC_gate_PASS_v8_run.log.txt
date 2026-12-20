@@ -1,0 +1,94 @@
+=== matrix cell: task=C seed=0 ===
+[lm ] step    0: lm=3.658
+[lm ] step  500: lm=3.029
+[lm ] step 1000: lm=2.410
+[lm ] step 1500: lm=1.817
+[lm ] step 2000: lm=1.599
+[lm ] step 2500: lm=1.610
+[lm ] step 3000: lm=1.544
+[lm ] step 3500: lm=1.464
+[lm ] step 4000: lm=1.400
+[lm ] step 4500: lm=1.404
+[lm ] step 5000: lm=1.271
+[lm ] step 5500: lm=1.318
+ATTN_DIAG {'block0': {'alpha_to_prev': 0.1628, 'alpha_to_prev2': 0.1113, 'alpha_to_self': 0.1993, 'uniform': 0.0312, 'per_head_prev': [0.1435, 0.2028, 0.1567, 0.1481]}, 'block1': {'alpha_to_prev': 0.8971, 'alpha_to_prev2': 0.0196, 'alpha_to_self': 0.0792, 'uniform': 0.0312, 'per_head_prev': [0.9711, 0.7142, 0.935, 0.9679]}, 'block2': {'alpha_to_prev': 0.5087, 'alpha_to_prev2': 0.0649, 'alpha_to_self': 0.4023, 'uniform': 0.0312, 'per_head_prev': [0.4436, 0.5844, 0.5249, 0.4816]}}
+[2a ] step     0: z'=0.773 live_site=0.528
+[2b ] step     0: z=1.092 live_site=0.496
+[2b ] step   500: z=0.000 live_site=1.000
+[2b ] step  1000: z=0.000 live_site=1.000
+[2b ] step  1500: z=0.000 live_site=1.000
+[2b ] step  2000: z=0.000 live_site=1.000
+[2b ] step  2500: z=0.000 live_site=1.000
+[2b ] step  3000: z=0.000 live_site=1.000
+[2b ] step  3500: z=0.000 live_site=1.000
+[2b ] step  4000: z=0.000 live_site=1.000
+[2b ] step  4500: z=0.000 live_site=1.000
+[2b ] step  5000: z=0.000 live_site=1.000
+[2b ] step  5500: z=0.000 live_site=1.000
+[it ] starting interleave (cycle='lax')
+[it ] step     0: lm=4.291 xor_site=1.000
+[it ] step   300: lm=3.276 xor_site=0.941
+[it ] step   600: lm=3.238 xor_site=0.991
+[it ] step   900: lm=3.230 xor_site=0.961
+[it ] step  1200: lm=3.194 xor_site=0.992
+[it ] step  1500: lm=3.107 xor_site=0.988
+[it ] step  1800: lm=3.119 xor_site=0.992
+[it ] step  2100: lm=3.111 xor_site=0.998
+[it ] step  2400: lm=3.053 xor_site=0.999
+[it ] step  2700: lm=3.144 xor_site=0.998
+[it ] step  3000: lm=2.995 xor_site=0.996
+[it ] step  3300: lm=3.068 xor_site=0.975
+[it ] step  3600: lm=2.867 xor_site=0.976
+[it ] step  3900: lm=3.062 xor_site=0.988
+[it ] step  4200: lm=2.961 xor_site=0.951
+[it ] step  4500: lm=2.980 xor_site=0.982
+[it ] step  4800: lm=2.818 xor_site=0.991
+[it ] step  5100: lm=2.833 xor_site=0.988
+[it ] step  5400: lm=2.750 xor_site=0.994
+[it ] step  5700: lm=2.760 xor_site=0.931
+[it ] step  6000: lm=2.811 xor_site=0.925
+[it ] step  6300: lm=2.600 xor_site=0.900
+[it ] step  6600: lm=2.646 xor_site=0.916
+[it ] step  6900: lm=2.596 xor_site=0.901
+[it ] step  7200: lm=2.773 xor_site=0.895
+[it ] step  7500: lm=2.592 xor_site=0.840
+[it ] step  7800: lm=2.533 xor_site=0.918
+[it ] step  8100: lm=2.440 xor_site=0.902
+[it ] step  8400: lm=2.487 xor_site=0.971
+[it ] step  8700: lm=2.349 xor_site=0.901
+[it ] step  9000: lm=2.402 xor_site=0.891
+[it ] step  9300: lm=2.353 xor_site=0.841
+[it ] step  9600: lm=2.481 xor_site=0.981
+[it ] step  9900: lm=2.436 xor_site=0.954
+[it ] step 10200: lm=2.376 xor_site=0.919
+[it ] step 10500: lm=2.215 xor_site=0.933
+[it ] step 10800: lm=2.310 xor_site=0.907
+[it ] starting finish (lm every 5, 0=pure plant)
+[fin] step     0: lm=2.169 xor_site=0.909
+[fin] step   100: lm=2.162 xor_site=0.983
+[fin] step   200: lm=2.169 xor_site=0.971
+[fin] step   300: lm=2.118 xor_site=0.973
+[fin] step   400: lm=2.024 xor_site=0.967
+[fin] step   500: lm=1.960 xor_site=0.962
+[fin] step   600: lm=1.840 xor_site=0.972
+[fin] step   700: lm=2.022 xor_site=0.974
+[fin] step   800: lm=2.005 xor_site=0.974
+[fin] step   900: lm=1.981 xor_site=0.963
+[fin] step  1000: lm=1.836 xor_site=0.967
+[fin] step  1100: lm=1.813 xor_site=0.959
+phases: lm=6000 2a=500 2b=10626 | lm@boundary=1.350 lm_final=1.892 | z2a_final=0.000 z2b_final=0.135 time=681s
+cell done: {'task': 'C', 'seed': 0, 'gate': 'PASS', 'site': 0.9708, 'layer0': 0.5072, 'heldout_lm_ce': 1.8284, 'z_loss': 0.1347, 'seconds': 681.1}
+[
+  {
+    "task": "C",
+    "seed": 0,
+    "gate": "PASS",
+    "site": 0.9708,
+    "layer0": 0.5072,
+    "heldout_lm_ce": 1.8284,
+    "z_loss": 0.1347,
+    "seconds": 681.1
+  }
+]
+MATRIX: 1/1 PASS
+C_EXIT:0

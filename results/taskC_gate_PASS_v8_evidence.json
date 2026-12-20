@@ -1,0 +1,122 @@
+{
+  "device": "mps",
+  "seed": 0,
+  "task": "C",
+  "plant_layer": 1,
+  "units": [
+    1,
+    2,
+    4,
+    16,
+    18,
+    30,
+    36,
+    48
+  ],
+  "train_seconds": 680.5,
+  "lm_phase_steps": 6000,
+  "lm_ce_at_boundary": 1.35,
+  "attn_diag_after_phase1": {
+    "block0": {
+      "alpha_to_prev": 0.1628,
+      "alpha_to_prev2": 0.1113,
+      "alpha_to_self": 0.1993,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.1435,
+        0.2028,
+        0.1567,
+        0.1481
+      ]
+    },
+    "block1": {
+      "alpha_to_prev": 0.8971,
+      "alpha_to_prev2": 0.0196,
+      "alpha_to_self": 0.0792,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.9711,
+        0.7142,
+        0.935,
+        0.9679
+      ]
+    },
+    "block2": {
+      "alpha_to_prev": 0.5087,
+      "alpha_to_prev2": 0.0649,
+      "alpha_to_self": 0.4023,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.4436,
+        0.5844,
+        0.5249,
+        0.4816
+      ]
+    }
+  },
+  "z2a_final": 0.0001,
+  "lm_loss_first20": 3.567,
+  "lm_loss_last20": 1.892,
+  "heldout_lm_ce": 1.8284,
+  "z_loss_last20": 0.1347,
+  "site_probe": {
+    "balanced_acc": 0.9708,
+    "raw_acc": 0.971
+  },
+  "activation_stats": {
+    "layer0": {
+      "max_abs": 18.406,
+      "n_nonfinite": 0
+    },
+    "layer1": {
+      "max_abs": 22.329,
+      "n_nonfinite": 0
+    },
+    "layer2": {
+      "max_abs": 11.412,
+      "n_nonfinite": 0
+    }
+  },
+  "flag_probes_per_layer": {
+    "layer0": {
+      "fA_t": 0.9553,
+      "fB_t": 0.9996,
+      "fA_prev": 0.823,
+      "fB_prev": 0.7439
+    },
+    "layer1": {
+      "fA_t": 0.9575,
+      "fB_t": 0.9659,
+      "fA_prev": 0.9988,
+      "fB_prev": 1.0
+    },
+    "layer2": {
+      "fA_t": 0.7893,
+      "fB_t": 0.8141,
+      "fA_prev": 0.9994,
+      "fB_prev": 0.9998
+    }
+  },
+  "leakage_probes_per_layer": {
+    "layer0": {
+      "balanced_acc": 0.5072,
+      "raw_acc": 0.5075
+    },
+    "layer1": {
+      "balanced_acc": 0.9739,
+      "raw_acc": 0.974
+    },
+    "layer2": {
+      "balanced_acc": 0.9459,
+      "raw_acc": 0.946
+    }
+  },
+  "direction_cosine_per_layer": {
+    "layer0": 0.1104,
+    "layer1": 0.4522,
+    "layer2": 0.5713
+  },
+  "z_base_rate": 0.4919,
+  "gate": "PASS",
+  "gate_rule": "site balanced_acc >= 0.9 AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND heldout_lm_ce <= 2.0"
+}
