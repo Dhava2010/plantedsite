@@ -14,6 +14,19 @@ Headline hypotheses (pre-registered):
 
 Both can fail. If H1 fails, that is a finding (the gap does not exist on these models — reported with the full matrix). If H2 fails, the benchmark + metric + negative result still ship.
 
+> **Day-2 empirical status (2026-12-20, see NOTES + docs/PAPER.md):** H1's
+> original form is *partially rejected and reframed*: the naive gap exists
+> (ridge_topk site F1 0.50–0.75 with direction 0.43–0.89) but is
+> **method-limited, not information-limited** — L1-probe selection reaches
+> site 0.875–1.000 / direction 0.845–0.998 and ablation reaches 0.875–1.000.
+> The honest frontier is the residual (0–0.125 site, sub-unit direction) plus
+> entanglement confusability (ρ=0.5 cells dip lasso below 1.0). H2's target
+> bar is therefore re-registered as **beating lasso_probe on site F1 ×
+> direction cosine jointly across cells** (never the stale ≥15pts-over-SAE).
+> Also measured: planting itself is a zero-sum (site storage ≡ CE damage in
+> `linear1`/write-rows), so oracle construction ships as validation-retry with
+> a logged attempt ledger (per-run pass ≈ 29% A+B, 100% C).
+
 ## 2. Why this is novel (prior-art scan, 2026-12-19/20)
 
 | Work | What it has | What it lacks vs us |
