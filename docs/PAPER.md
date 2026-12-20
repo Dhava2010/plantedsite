@@ -1,0 +1,150 @@
+# PlantedSite: A Benchmark for Localizing and Orienting Planted Features in Trained Transformers
+
+*Working draft — every number below is produced by `scripts/` against artifacts in
+`results/`; re-run commands inline. Numbers marked ⏳ are pending matrix cells.*
+
+## Abstract
+
+We introduce **PlantedSite**, a benchmark for a question that interpretability
+methods usually answer only indirectly: *given a trained model, where is a known
+computation implemented, and along which direction?* Unlike probing benchmarks
+that score whether a property is decodable, PlantedSite ships models whose
+target computation was **planted under gradient routing** — the training
+procedure constrains where the target's gradient may write — so the site
+(units) and direction (unit-space vector) are known *by construction*, gated by
+a fidelity contract (site balanced-accuracy ≥ 0.90, layer-0 leakage ≤ 0.75,
+held-out LM CE ≤ 2.0 vs 3.47 random). On this ground truth we score site
+selection (F1) and direction recovery (sign-invariant cosine) for a ladder of
+methods. Our central finding: **site selection is method-limited rather than
+information-limited** — naive probe-weight selection reaches F1 0.50–0.75,
+while sparsity-aware (L1) and ablation-based selection reach **0.875–1.000**
+with direction cosine 0.845–0.988, yet a residual gap to the oracle and
+sub-unit direction error remain on most cells. We further characterize the
+**planting process itself as a zero-sum economy**: site storage and language-
+model damage occupy the same parameters (measured: `linear1` costs ≈ +1.2 CE
+and is the only driver of site climb for the 3-bit parity task; write-rows
+≈ +0.2), which forces a validation-retry construction of oracles whose
+attempt statistics are reported, not hidden.
+
+## 1. Introduction & Prior Art
+
+The claim we verified against fresh literature (2026-12): no existing benchmark
+plants a feature *inside a trained model* and scores both **site** (which
+units) and **direction** (which unit-space vector). Closest work:
+
+- *From Isolation to Entanglement* (arXiv 2512.15134, ACL 2026): dataset-level
+  syntactic labels, no planted-in-model ground truth, no site recovery scored.
+- ConceptLab / concept-vector work: vectors in activation space, not unit
+  sites, and no causal-site contract.
+- Probing/diagnostic-benchmark literature: decodability ≠ localization.
+
+PlantedSite fills the (site × direction × trained-model) cell.
+
+## 2. Benchmark Construction
+
+**Model.** TinyTransformer (4 layers, d_model=64, 2-layer plant layer L*=1)
+trained on a synthetic token stream with iid flag bits (zero linear correlation
+with any target — sub-site probes are at chance *by construction*).
+
+**Tasks** (all targets are functions of flags; oracle = exact units + head):
+
+| task | target z | structure |
+|---|---|---|
+| A | `f_t XOR f_{t-1}` | two-stream XOR, single bit |
+| B | parity of 3 flags (`t, t-1, t-2`) | two-back retrieval chain |
+| C | `fA_t XOR fB_{t-1}` | cross-stream, 2 binary flag embeddings |
+| D | twin features (K=2), overlap ρ | entanglement diagnostic |
+
+**Planting.** Curriculum 2a (linear flag target) → 2b (z via gradient-routed
+write-paths only: `out_proj`/`linear2` rows → S*, embeddings masked) →
+interleave `lm:anchor:xor` cycle → finish. Auxiliary flag-LM makes flag
+carrying part of the base task (without it, one lm step undid ~16 anchor
+steps).
+
+**Fidelity gate** (per cell): site balanced-acc ≥ 0.90, layer-0 leakage ≤
+0.75, held-out CE ≤ 2.0 (random ≈ 3.47). **Validation-retry:** a failing cell
+retrains at `seed + 10000·k` until PASS; every attempt is logged to
+`results/matrix/attempts_log.jsonl` and the pass-rate-over-attempts is a
+reported statistic.
+
+## 3. Metrics
+
+- **Site F1** — precision/recall of the claimed k units vs oracle units.
+- **Direction cosine** — sign-invariant cosine between claimed direction and
+  the planted head's unit-space direction.
+- **Leakage** — probe accuracy at layer 0 (must stay ≈ chance: no input
+  shortcut).
+- **Cross-site probes** — z_i read at S_j (entanglement diagnostic, Task D).
+
+All in `src/eval/{scoring,probes}.py`; perfect=1.0 / random≈chance unit tests
+in `tests/test_metrics.py`.
+
+## 4. Experiments
+
+### 4.1 Methods ladder (site selection)
+
+`/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1` (and every
+validated cell × {L1, L2}); results in `results/baselines/*.json`.
+
+| method | C-L1 | C-L2 | A-L1 | A-L1(seed1) | chance |
+|---|---|---|---|---|---|
+| random (mean of 100 draws) | — | — | — | 0.1225 | 0.125 theory |
+| ridge_topk | 0.500 | 0.625 | 0.500 | 0.750 | |
+| stability_ridge | 0.625 | 0.625 | 0.625 | 0.750 | |
+| **lasso_probe** | **1.000** | **0.875** | **0.875** | **1.000** | |
+| attribution (grad×act) | 0.625 | 0.625 | 0.625 | 0.750 | |
+| ablation_loo | 1.000 | 0.875 | 0.875 | 0.750 | |
+| pca / fastica / sae | ~0–0.25 (abstain) | | | | |
+| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | |
+
+Direction cosine: lasso 0.845–0.988 (vs ridge 0.43–0.76) — the direction gap
+closes with the same sparsity bias, but never reaches 1.0 outside C-L1.
+
+**Reading:** naive selection is method-limited (0.50–0.75); sparsity-aware
+selection nearly saturates the site metric but leaves a residual
+(0.875 on 3/8 combos) and consistent sub-unit direction error — the honest
+frontier for better methods.
+
+### 4.2 Oracle construction statistics ⏳
+
+Attempts-to-pass per cell from `attempts_log.jsonl` (e.g. A: seed0=1,
+seed1=2, seed2=⏳…). The equilibrium-scatter finding: formation (2b) reaches
+1.000 on every seed, but the *interleave equilibrium* varies run-to-run
+(MPS nondeterminism amplified over 11k steps) — pass/fail at fixed seed is a
+lottery around the gate.
+
+### 4.3 The planting zero-sum (measured)
+
+From the recipe-search ablations (NOTES 2026-12-20, commits `456c1c6`–`7dfacc7`):
+
+- pure-plant phases cost A ≈ +0.0003 CE/step; B ≈ +0.0012 (linear1 ≈ +1.2
+  over 1500 steps alone; write-rows ≈ +0.2);
+- freezing linear1 for B saves CE but caps site at a hard 0.78; freeing it
+  restores site (0.919) and kills CE (3.02);
+- from cycled states the site asymptotes at ~0.92–0.93 while CE climbs
+  linearly ⇒ **no robust two-gate window exists** — only the clean post-2a
+  state reaches 1.000 (2b). Hence validation-retry is not a hack but a
+  consequence of the zero-sum.
+
+### 4.4 Task D (entanglement) ⏳
+
+Overlap sweep ρ ∈ {0, 0.5, 1.0} — cross-site probes z_i@S_j vs overlap.
+
+## 5. Limitations
+
+- Single architecture/width (4×64); no real-data tasks (by design — the claim
+  is about localization ground truth, not downstream usefulness).
+- Random-chance row averaged over 100 draws; abstaining methods (PCA/SAE) are
+  scored on their single abstention draw.
+- Attempt statistics depend on MPS nondeterminism; CPU/other-device runs may
+  shift pass rates (reported per attempt regardless).
+
+## 6. Reproduction
+
+```bash
+/usr/bin/python3 -m pytest tests/ -q            # data-truth + metric suites
+/usr/bin/python3 scripts/run_matrix.py --tasks A,B --seeds 0,1,2 \
+    --cycle A=lax --cycle B=lx --max-attempts 3   # oracle matrix (~3h)
+/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1   # methods ladder
+/usr/bin/python3 scripts/summarize_matrix.py       # results table
+```
