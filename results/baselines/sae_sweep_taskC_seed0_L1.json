@@ -1,0 +1,27 @@
+[
+  {
+    "n_latents": 32,
+    "l1": 0.005,
+    "abstained": true
+  },
+  {
+    "n_latents": 64,
+    "l1": 0.01,
+    "abstained": true
+  },
+  {
+    "n_latents": 128,
+    "l1": 0.01,
+    "abstained": true
+  },
+  {
+    "n_latents": 128,
+    "l1": 0.03,
+    "abstained": true
+  },
+  {
+    "n_latents": 256,
+    "l1": 0.02,
+    "abstained": true
+  }
+]
