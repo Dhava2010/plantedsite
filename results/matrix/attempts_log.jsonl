@@ -53,3 +53,5 @@
 {"task": "D", "seed": 2, "attempt": 0, "train_seed": 2, "gate": "FAIL", "overlap": 0.5, "site": 0.6349, "heldout_lm_ce": 1.528, "seconds": 983.9}
 {"task": "D", "seed": 2, "attempt": 1, "train_seed": 10002, "gate": "FAIL", "overlap": 0.5, "site": 0.8767, "heldout_lm_ce": 1.4897, "seconds": 973.9}
 {"task": "D", "seed": 2, "attempt": 2, "train_seed": 20002, "gate": "FAIL", "overlap": 0.5, "site": 0.8275, "heldout_lm_ce": 1.4655, "seconds": 959.5}
+{"task": "D", "seed": 1, "attempt": 0, "train_seed": 1, "gate": "FAIL", "overlap": 0.5, "site": 0.7216, "heldout_lm_ce": 1.5164, "seconds": 918.2}
+{"task": "D", "seed": 1, "attempt": 1, "train_seed": 10001, "gate": "FAIL", "overlap": 0.5, "site": 0.5954, "heldout_lm_ce": 1.5186, "seconds": 932.8}

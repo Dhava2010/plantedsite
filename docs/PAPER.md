@@ -248,6 +248,19 @@ probes z_i read at S_j are the entanglement diagnostic.
 | 0.5 | rotation +50% | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
 | 1.0 | rotation +100% | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
 
+**Per-ρ construction rule (multi-seed replication):** the recipe that works
+depends on what the unit sets share — **joint plant steps (all features per
+step, unit-union mask) for ρ=0** where every unit is private and rotation
+halves each feature's pressure (9 rotation attempts + 2.2× inflation could
+not pass it; joint passed attempt 0), and **rotation for ρ>0** where shared
+units receive double pressure under rotation and act as anchors, while
+joint's simultaneous gradients on shared rows conflict (both ρ=0.5
+multi-seed cells exhausted under joint at 0.58–0.85; rotation passed
+seed0). Seeds differ markedly in difficulty (seed0 passes every ρ;
+seed1 is a hard draw at every ρ so far) — the honest per-seed outcome is
+in `attempts_log.jsonl`, and replication cells extend via
+`--extend-attempts`.
+
 **Reading:** cross-readout is monotone in overlap and hits exactly the right
 landmarks — ρ=0 at chance on a *passing* model (no crosstalk is a real
 claim, not a broken model), ρ=1.0's z0@S1 ≡ own-site (same units by
