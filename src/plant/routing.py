@@ -112,6 +112,39 @@ def plant_step(model, z_head, opt_z, opt_zh, tokens, flags, z_targets, plant_lay
                    plant_layer, units, freeze)
 
 
+def plant_step_joint(model, heads, opt_z, opt_zh, tokens, flags, z_list,
+                     plant_layer, units_list, freeze=()):
+    """K>1 JOINT plant step: one forward, per-feature heads on their own unit
+    slices, summed z-loss, ONE backward, write-rows masked to the UNION of the
+    sites. Rotation halved each feature's pressure on its PRIVATE units (the
+    rho=0 failure: both features equilibrated 0.57-0.73 while formation was
+    1.000/1.000); joint steps give every unit full K=1-level pressure. Each
+    loss's gradient only reaches its own site's rows anyway (heads read their
+    own slices), so no cross-contamination. Returns (lm_logged, z_total)."""
+    opt_z.zero_grad()
+    opt_zh.zero_grad()
+    for p in model.parameters():
+        p.grad = None
+
+    logits, layers = model(tokens, flags, return_layers=True)
+    from src.plant.model import lm_loss as _ce
+    l_lm = _ce(logits, tokens)
+    h = layers[plant_layer]
+    total = None
+    for head, zt, u in zip(heads, z_list, units_list):
+        z_logits = head(h[:, :, u])
+        l_f = torch.nn.functional.binary_cross_entropy_with_logits(
+            z_logits[:, 1:], zt[:, 1:])
+        total = l_f if total is None else total + l_f
+    total.backward()
+    union = sorted(set().union(*[set(int(x) for x in u) for u in units_list]))
+    mask_z_grads(model, plant_layer, union, freeze)
+    torch.nn.utils.clip_grad_norm_(list(opt_z.param_groups[0]["params"]), 1.0)
+    opt_z.step()
+    opt_zh.step()
+    return float(l_lm.detach()), float(total.detach())
+
+
 def anchor_step(model, z_anchor, opt_z, opt_za, tokens, flags, z_targets, plant_layer, units):
     """Interleave: same z-only mechanics but through the separate ANCHOR head
     (linear flag_prev target) — its gradient never vanishes, so it restores

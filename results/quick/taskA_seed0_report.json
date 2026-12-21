@@ -15,7 +15,7 @@
     36,
     48
   ],
-  "train_seconds": 12.2,
+  "train_seconds": 6.0,
   "lm_phase_steps": 51,
   "lm_ce_at_boundary": 3.504,
   "attn_diag_after_phase1": {
@@ -122,15 +122,15 @@
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.1061,
-    "layer1": 0.7905,
-    "layer2": 0.8003
+    "layer0": 0.1062,
+    "layer1": 0.7901,
+    "layer2": 0.8004
   },
   "direction_cosine_per_feature": {
     "feature0": {
-      "layer0": 0.1061,
-      "layer1": 0.7905,
-      "layer2": 0.8003
+      "layer0": 0.1062,
+      "layer1": 0.7901,
+      "layer2": 0.8004
     }
   },
   "z_base_rate": 0.5029,

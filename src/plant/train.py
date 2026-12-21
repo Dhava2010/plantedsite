@@ -23,7 +23,7 @@ import torch
 
 from src.tasks import feature_sequence as taskA
 from src.plant.model import TinyTransformer
-from src.plant.routing import lm_step, plant_step, anchor_step
+from src.plant.routing import lm_step, plant_step, anchor_step, plant_step_joint
 from src.eval.probes import probe_metrics
 
 
@@ -87,6 +87,12 @@ class TrainConfig:
                         #   climb (rows hold the site, CE flat).
     reform_stage2_freeze: str = ""
     n_features: int = 1  # planted features sharing the plant layer (Task D = 2);
+    joint_xor: bool = True  # K>1: train ALL features per plant step (one fwd,
+                        # summed losses, write-rows masked to the unit UNION).
+                        # Rotation halves each feature's pressure on PRIVATE
+                        # units — rho=0 (no shared anchors) equilibrated both
+                        # features at 0.57-0.73 despite formation 1.000/1.000.
+                        # K=1 is unaffected (guard in plant_one).
                         #   each gets its own unit set, oracle head and gradient
                         #   mask; plant/anchor steps rotate features.
     overlap: float = 0.0  # pairwise unit-set overlap fraction for n_features>1
@@ -183,6 +189,19 @@ def train(cfg: TrainConfig) -> dict:
     def aux_tensor(flags_np):
         """[B,T,K] float32 on device: task-defined auxiliary flag-LM targets."""
         return torch.from_numpy(np.stack(taskM.aux_targets(flags_np), axis=-1)).to(device)
+
+    def plant_one(tokens, flags, z_np, fi, freeze=()):
+        """Plant step for feature fi; K>1 + joint_xor trains ALL features in
+        one step (full pressure per unit — rotation halved private-unit
+        pressure). K=1 path is byte-identical to the original single-feature
+        step."""
+        if K > 1 and cfg.joint_xor:
+            z_list = [z_target(z_np, k) for k in range(K)]
+            return plant_step_joint(model, heads, opt_z, opt_zh, tokens, flags,
+                                    z_list, cfg.plant_layer, unit_sets, freeze)
+        z = z_target(z_np, fi)
+        return plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags, z,
+                          cfg.plant_layer, unit_sets[fi], freeze)
 
     gen = taskM.make_stream(cfg.steps_lm + cfg.steps_za + cfg.steps_zb
                             + cfg.steps_interleave + 50,
@@ -305,8 +324,7 @@ def train(cfg: TrainConfig) -> dict:
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
         z = z_target(z_np, fi)
-        l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags, z,
-                               cfg.plant_layer, unit_sets[fi])
+        l_lm, l_z = plant_one(tokens, flags, z_np, fi)
         lm_hist.append(l_lm)
         zb_hist.append(l_z)
         if step % cfg.probe_every == 0:
@@ -348,8 +366,7 @@ def train(cfg: TrainConfig) -> dict:
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
-            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
-                                   z, cfg.plant_layer, unit_sets[fi])
+            l_lm, l_z = plant_one(tokens, flags, z_np, fi)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 300 == 0:
@@ -388,9 +405,7 @@ def train(cfg: TrainConfig) -> dict:
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
-            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
-                                   z, cfg.plant_layer, unit_sets[fi],
-                                   freeze=active_freeze)
+            l_lm, l_z = plant_one(tokens, flags, z_np, fi, freeze=active_freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
             if step % 250 == 0:
@@ -414,9 +429,7 @@ def train(cfg: TrainConfig) -> dict:
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
             z = z_target(z_np, fi)
-            l_lm, l_z = plant_step(model, heads[fi], opt_z, opt_zh, tokens, flags,
-                                   z, cfg.plant_layer, unit_sets[fi],
-                                   freeze=active_freeze)
+            l_lm, l_z = plant_one(tokens, flags, z_np, fi, freeze=active_freeze)
             lm_hist.append(l_lm)
             zb_hist.append(l_z)
         if step % 100 == 0:
