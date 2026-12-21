@@ -51,6 +51,11 @@ def main():
                    help="finish phase length")
     p.add_argument("--interleave", type=int, default=None, metavar="N",
                    help="steps_interleave (the lm:anchor:xor cycle length)")
+    p.add_argument("--joint", choices=["on", "off"], default=None,
+                   help="K>1 joint plant steps (default on). off = rotation: "
+                        "better for rho>0 (shared units need temporal "
+                        "separation), joint better for rho=0 (private units "
+                        "need simultaneous pressure)")
     p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
                    help="finish_freeze substrings (applies to reform+finish "
                         "plant steps), e.g. in_proj,norm1,norm2,linear1")
@@ -107,6 +112,8 @@ def main():
     if args.interleave is not None:
         for t in ("A", "B", "C", "D"):
             task_overrides.setdefault(t, {})["steps_interleave"] = args.interleave
+    if args.joint is not None:
+        task_overrides.setdefault("D", {})["joint_xor"] = (args.joint == "on")
     if args.plant_freeze is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze
