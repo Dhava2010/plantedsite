@@ -134,6 +134,38 @@
   },
   {
     "task": "D",
+    "seed": 1,
+    "gate": "PASS",
+    "site": 0.9351,
+    "layer0": 0.5133,
+    "heldout_lm_ce": 1.4742,
+    "z_loss": 0.4771,
+    "n_features": 2,
+    "overlap": 0.0,
+    "seconds": 973.5,
+    "cross": {
+      "z0_at_S1": 0.5098,
+      "z1_at_S0": 0.5014
+    }
+  },
+  {
+    "task": "D",
+    "seed": 2,
+    "gate": "PASS",
+    "site": 0.9568,
+    "layer0": 0.5055,
+    "heldout_lm_ce": 1.4823,
+    "z_loss": 0.2645,
+    "n_features": 2,
+    "overlap": 0.0,
+    "seconds": 970.0,
+    "cross": {
+      "z0_at_S1": 0.5061,
+      "z1_at_S0": 0.5202
+    }
+  },
+  {
+    "task": "D",
     "seed": 0,
     "gate": "PASS",
     "site": 0.9148,
@@ -150,6 +182,38 @@
   },
   {
     "task": "D",
+    "seed": 1,
+    "gate": "FAIL",
+    "site": 0.5696,
+    "layer0": 0.5081,
+    "heldout_lm_ce": 1.435,
+    "z_loss": 0.6707,
+    "n_features": 2,
+    "overlap": 0.5,
+    "seconds": 923.7,
+    "cross": {
+      "z0_at_S1": 0.5136,
+      "z1_at_S0": 0.5363
+    }
+  },
+  {
+    "task": "D",
+    "seed": 2,
+    "gate": "FAIL",
+    "site": 0.5375,
+    "layer0": 0.5092,
+    "heldout_lm_ce": 1.494,
+    "z_loss": 0.6778,
+    "n_features": 2,
+    "overlap": 0.5,
+    "seconds": 906.1,
+    "cross": {
+      "z0_at_S1": 0.5343,
+      "z1_at_S0": 0.5226
+    }
+  },
+  {
+    "task": "D",
     "seed": 0,
     "gate": "PASS",
     "site": 0.9169,
@@ -162,6 +226,38 @@
     "cross": {
       "z0_at_S1": 0.9169,
       "z1_at_S0": 0.9878
+    }
+  },
+  {
+    "task": "D",
+    "seed": 1,
+    "gate": "FAIL",
+    "site": 0.5587,
+    "layer0": 0.5139,
+    "heldout_lm_ce": 1.4511,
+    "z_loss": 0.6588,
+    "n_features": 2,
+    "overlap": 1.0,
+    "seconds": 928.7,
+    "cross": {
+      "z0_at_S1": 0.6264,
+      "z1_at_S0": 0.5587
+    }
+  },
+  {
+    "task": "D",
+    "seed": 2,
+    "gate": "FAIL",
+    "site": 0.5726,
+    "layer0": 0.534,
+    "heldout_lm_ce": 1.4663,
+    "z_loss": 0.6305,
+    "n_features": 2,
+    "overlap": 1.0,
+    "seconds": 925.7,
+    "cross": {
+      "z0_at_S1": 0.723,
+      "z1_at_S0": 0.5726
     }
   }
 ]

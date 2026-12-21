@@ -73,7 +73,7 @@ linearly. Formation always reaches 1.000; the interleave equilibrium is a per-ru
 (lasso) and ablation selection reach 0.875–1.000 across 13 cell-layer combos —
 <b>the gap is method-limited, not information-limited.</b></p>
 
-<h3>Composite Causal-Recovery F1 (24 combos, bootstrap 95% CIs)</h3>
+<h3>Composite Causal-Recovery F1 (26 combos, bootstrap 95% CIs)</h3>
 <div class="card">
 <table>
 <tr><th>method</th><th class="num">mean</th><th class="num">95% CI</th></tr>
@@ -96,11 +96,13 @@ constraint</b> from 0.85 → 1.0.</p>
 
 <h2>4. Entanglement (Task D)</h2>
 <img src="../figures/entanglement.png" alt="entanglement">
-<p class="mut">Cross-site readout tracks overlap exactly: ρ=0 at <b>chance on a passing
-model</b> (0.49/0.53 — no crosstalk, proven), ρ=0.5 partial (0.84/0.91),
-ρ=1.0 identity (0.917 ≡ own-site). Constructing ρ=0 exposed that feature
-<b>rotation halves private-unit pressure</b> — joint plant steps passed it on attempt 0
-where 9 rotation attempts + 2.2× step inflation could not.</p>
+<p class="mut">Cross-site readout tracks overlap exactly: ρ=0 sits at <b>chance on
+three independently-built passing models</b> (mean 0.503/0.517, own-site
+0.936 — no crosstalk is a construction property, not one lucky model),
+ρ=0.5 partial (0.84/0.91), ρ=1.0 identity (0.917 ≡ own-site). Constructing
+ρ=0 exposed that feature <b>rotation halves private-unit pressure</b> —
+joint plant steps passed all three seeds where rotation could not, while
+shared-unit cells (ρ&gt;0) prefer rotation (the per-ρ construction rule).</p>
 
 <h2>5. The validation-retry ledger</h2>
 <img src="../figures/attempts.png" alt="attempt ledger">
