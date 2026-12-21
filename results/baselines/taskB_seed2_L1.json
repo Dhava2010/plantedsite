@@ -8,27 +8,38 @@
   {
     "method": "ridge_topk",
     "site_f1": 0.75,
-    "direction_cosine": 0.8405
+    "direction_cosine": 0.8405,
+    "composite_causal_f1": 0.6304
   },
   {
     "method": "stability_ridge",
     "site_f1": 0.875,
-    "direction_cosine": 0.834
+    "direction_cosine": 0.834,
+    "composite_causal_f1": 0.7298
   },
   {
     "method": "lasso_probe",
     "site_f1": 1.0,
-    "direction_cosine": 0.9921
+    "direction_cosine": 0.9921,
+    "composite_causal_f1": 0.9921
+  },
+  {
+    "method": "postselect_ridge",
+    "site_f1": 1.0,
+    "direction_cosine": 0.993,
+    "composite_causal_f1": 0.993
   },
   {
     "method": "pca",
     "site_f1": 1.0,
-    "direction_cosine": 0.9393
+    "direction_cosine": 0.9393,
+    "composite_causal_f1": 0.9393
   },
   {
     "method": "fastica",
     "site_f1": 0.125,
-    "direction_cosine": 0.1635
+    "direction_cosine": 0.1635,
+    "composite_causal_f1": 0.0204
   },
   {
     "method": "sae(abstain)",
@@ -39,16 +50,19 @@
   {
     "method": "attribution",
     "site_f1": 0.875,
-    "direction_cosine": 0.0916
+    "direction_cosine": 0.0916,
+    "composite_causal_f1": 0.0802
   },
   {
     "method": "ablation_loo",
     "site_f1": 1.0,
-    "direction_cosine": 0.0877
+    "direction_cosine": 0.0877,
+    "composite_causal_f1": 0.0877
   },
   {
     "method": "oracle(ceiling)",
     "site_f1": 1.0,
-    "direction_cosine": 1.0
+    "direction_cosine": 1.0,
+    "composite_causal_f1": 1.0
   }
 ]

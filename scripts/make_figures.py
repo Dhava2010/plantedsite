@@ -132,7 +132,36 @@ def entanglement():
     print(f"wrote figures/entanglement.png ({len(pts)} validated cells)")
 
 
+def composite_table():
+    """Mean composite_causal_f1 per method across all cell-layer combos
+    (Day-4 headline) — printed + saved to results/composite_table.md."""
+    per = {}
+    for p in sorted((ROOT / "results/baselines").glob("*.json")):
+        for row in json.loads(p.read_text()):
+            m = row["method"].replace("(abstain)", "")
+            if "composite_causal_f1" not in row:
+                continue
+            if m in ("random(mean100)", "oracle(ceiling)"):
+                per.setdefault(m, []).append(
+                    row.get("site_f1", 0) * max(0.0, row.get("direction_cosine", 0))
+                    if m == "random(mean100)" else 1.0)
+                continue
+            per.setdefault(m, []).append(row["composite_causal_f1"])
+    lines = ["| method | composite Causal-Recovery F1 (mean over combos) | n |",
+             "|---|---|---|"]
+    rows = []
+    for m, v in sorted(per.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+        mean = sum(v) / len(v)
+        rows.append((m, mean, len(v)))
+        lines.append(f"| {m} | {mean:.4f} | {len(v)} |")
+    table = "\n".join(lines)
+    print(table)
+    (ROOT / "results/composite_table.md").write_text(table + "\n")
+    print(f"\nwrote results/composite_table.md ({len(rows)} methods)")
+
+
 if __name__ == "__main__":
     ladder()
     attempts()
     entanglement()
+    composite_table()
