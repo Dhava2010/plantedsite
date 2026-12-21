@@ -6,9 +6,9 @@ Project skill: `plantedsite-grind`. Claim + design: ARCHITECTURE.md.
 ## Day-by-day plan
 
 - [x] **Day 1** — prior-art re-verification of the SDG/planting gap ✓; scaffold ✓; task generators + training loop ✓; gradient-routing planting with fidelity gate ≥ 90% ✓ **GATE PASSED 02:5x: site 0.9868 / layer0 0.5199 / LM 1.828 / XOR BCE 0.085 (commit ed53349)**
-- [ ] **Day 2** — full training matrix (3 tasks × 3 entanglement angles × 3 seeds); oracle JSON; unit tests (perfect method = 1.0, random ≈ 0). IN PROGRESS: pipeline extracted to src/plant/train.py + src/eval/{probes,scoring}.py (commit 186114b, quick-verified); v7 fixes running.
-- [ ] **Day 3** — baselines: ridge probe, TopK/ReLU SAE (L0 sweep), whitening+FastICA, PCA, attribution patching; Hungarian scoring; first baseline table.
-- [ ] **Day 4** — SDG metric + composite Causal Recovery F1 formalized; data-level control benchmark agreement check.
+- [x] **Day 2** — full training matrix + oracle JSON + entanglement: **12/12 cells validated** (A 3/3 @ attempts 0/1/1, B 3/3 @ 2/5/7, C 3/3 @ attempt0, D 3/3 across ρ — joint for ρ0, +50%/+100% pressure for ρ0.5/ρ1.0); attempts ledger (44 runs, pass-rate reported); entanglement table complete & claim-valid (cross 0.49/0.53 → 0.84/0.91 → 0.917≡own); zero-sum + validation-retry findings; unit tests 14/14 green.
+- [x] **Day 3** — baselines: ridge_topk, stability_ridge, lasso_probe, postselect_ridge, SAE (L0 fixed), FastICA, PCA, attribution, **ablation LOO** (Hungarian matching adapted: binary z → sign-invariant cosine + F1, no assignment needed); averaged-chance row (100 draws); first full table across **13 cell-layer combos** + 3 paper figures (ladder/attempts/entanglement, vision-verified). Headline: naive selection 0.50–0.75 vs lasso/ablation 0.875–1.000 → gap is method-limited.
+- [ ] **Day 4** — SDG metric + composite Causal Recovery F1 formalized (site F1 + direction cos exist in src/eval; composite + data-level control-benchmark agreement check pending); bootstrap CIs begin here.
 - [ ] **Day 5** — intervention-anchored dictionary learning (SAE + counterfactual consistency); loss on/off ablation; full matrix.
 - [ ] **Day 6** — stats: seeds, bootstrap CIs, significance, honest failure cases; `make benchmark` green.
 - [ ] **Day 7** — package: clean repo, one-command reproduction, paper-style writeup, README headline numbers, demo recording.
