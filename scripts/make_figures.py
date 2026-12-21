@@ -134,7 +134,9 @@ def entanglement():
 
 def composite_table():
     """Mean composite_causal_f1 per method across all cell-layer combos
-    (Day-4 headline) — printed + saved to results/composite_table.md."""
+    (Day-4 headline) + bootstrap 95% CIs (Day-6 stats, B=2000, seed=0) —
+    printed + saved to results/composite_table.md."""
+    import numpy as np
     per = {}
     for p in sorted((ROOT / "results/baselines").glob("*.json")):
         for row in json.loads(p.read_text()):
@@ -147,15 +149,31 @@ def composite_table():
                     if m == "random(mean100)" else 1.0)
                 continue
             per.setdefault(m, []).append(row["composite_causal_f1"])
-    lines = ["| method | composite Causal-Recovery F1 (mean over combos) | n |",
-             "|---|---|---|"]
+    rng = np.random.default_rng(0)
+    lines = ["| method | composite mean | 95% bootstrap CI (B=2000) | n |",
+             "|---|---|---|---|"]
     rows = []
     for m, v in sorted(per.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
-        mean = sum(v) / len(v)
-        rows.append((m, mean, len(v)))
-        lines.append(f"| {m} | {mean:.4f} | {len(v)} |")
+        arr = np.asarray(v, dtype=float)
+        means = [float(np.mean(rng.choice(arr, size=len(arr), replace=True)))
+                 for _ in range(2000)]
+        lo, hi = np.percentile(means, [2.5, 97.5])
+        rows.append((m, float(arr.mean()), lo, hi, len(arr)))
+        lines.append(f"| {m} | {arr.mean():.4f} | [{lo:.4f}, {hi:.4f}] "
+                     f"| {len(arr)} |")
     table = "\n".join(lines)
     print(table)
+    # pairwise: is anyone statistically above lasso?
+    if "lasso_probe" in per:
+        lasso = np.asarray(per["lasso_probe"], dtype=float)
+        print("\npaired-vs-lasso (combos where method > lasso, sign test-ish):")
+        for m, v in sorted(per.items(), key=lambda kv: -sum(kv[1]) / len(kv[1])):
+            if m in ("lasso_probe", "oracle(ceiling)") or len(v) != len(lasso):
+                continue
+            arr = np.asarray(v, dtype=float)
+            wins = int(np.sum(arr > lasso + 1e-9))
+            print(f"  {m:24s} beats lasso on {wins}/{len(arr)} combos "
+                  f"(mean delta {arr.mean() - lasso.mean():+.4f})")
     (ROOT / "results/composite_table.md").write_text(table + "\n")
     print(f"\nwrote results/composite_table.md ({len(rows)} methods)")
 
