@@ -24,7 +24,8 @@ from src.eval.baselines import (RidgeTopK, PCABaseline, FastICABaseline,
                                 StabilityRidge, LassoProbe, AblationLOO,
                                 PostSelectRidge, PostSelectOLS,
                                 ElasticStability, PostSelectLogit,
-                                InterventionAnchoredLasso)
+                                InterventionAnchoredLasso,
+                                DictionaryIntervention)
 from src.eval.probes import probe_metrics
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -155,6 +156,7 @@ def main():
         "elastic_stability": ElasticStability(d, k),
         "postselect_logit": PostSelectLogit(d, k),
         "intervention_anchored": InterventionAnchoredLasso(d, k, drops),
+        "dict_intervention": DictionaryIntervention(d, k),
         "pca": PCABaseline(d, k),
         "fastica": FastICABaseline(d, k, seed=7),
         "sae": SAEBaseline(d, k, seed=7),

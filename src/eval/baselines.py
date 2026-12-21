@@ -380,6 +380,74 @@ class InterventionAnchoredLasso:
         return {"site_units": [int(u) for u in order], "direction": w}
 
 
+class DictionaryIntervention:
+    """ARCHITECTURE's original H2 shape, at the DICTIONARY level: train an
+    SAE, then counterfactually zero each latent (decode -> probe margin
+    drop) — causal latents' decoder loadings ARE directions in unit space
+    (dense, unlike ablation's magnitude-only scores). Site = top-k units by
+    |pooled causal loading|; direction = the pooled loading vector."""
+
+    def __init__(self, d_model, k, n_latents=128, steps=500, l1=0.01, seed=0):
+        self.d, self.k = d_model, k
+        self.n_latents, self.steps, self.l1, self.seed = n_latents, steps, l1, seed
+
+    def propose(self, X, y, z_head_direction=None):
+        from src.eval.probes import ridge_fit
+        rng = np.random.default_rng(self.seed)
+        n, d = X.shape
+        m = self.n_latents
+        W = rng.normal(size=(m, d)) / np.sqrt(d)
+        Dec = rng.normal(size=(d, m)) / np.sqrt(m)
+        bd = np.zeros(d)
+        b = np.zeros(m)
+        lr = 0.01
+        Xs = X[:min(n, 4096)]
+        for _ in range(self.steps):
+            idx = rng.choice(len(Xs), size=min(512, len(Xs)), replace=False)
+            xb = Xs[idx]
+            lat = np.maximum(xb @ W.T + b, 0)
+            rec = lat @ Dec.T + bd
+            err = np.clip(rec - xb, -5.0, 5.0)  # bounded updates: no NaN drift
+            Dec -= lr * (err.T @ lat / len(xb))
+            bd -= lr * err.mean(axis=0)
+            delta = np.clip((err @ Dec), -5.0, 5.0) * (lat > 0)
+            W -= lr * (delta.T @ xb / len(xb) + self.l1 * np.sign(W) / m)
+            b -= lr * delta.mean(axis=0)
+        lat = np.maximum(X @ W.T + b, 0)
+        rec = lat @ Dec.T + bd
+        if not np.isfinite(rec).all():
+            return RandomMethod(self.d, self.k, seed=99).propose(None) | {
+                "abstained": True}
+        # counterfactual margin drops per latent (through the decoder):
+        # probe fit on the RECONSTRUCTION (the method judges its own
+        # representation — fitting on raw X gives a margin the SAE never
+        # preserves, so every drop is noise)
+        lat = np.maximum(X @ W.T + b, 0)
+        rec = lat @ Dec.T + bd
+        w, _ = ridge_fit(rec, y)
+        w = w[:d]  # slope part only (ridge_fit appends the intercept)
+        margin_clean = float(np.mean((rec @ w) * (2 * y - 1)))
+        drops = np.zeros(m)
+        for i in range(m):
+            rec_i = rec - np.outer(lat[:, i], Dec[:, i])
+            drops[i] = margin_clean - float(
+                np.mean((rec_i @ w) * (2 * y - 1)))
+        # causal latents: positive drops, pooled decoder loadings
+        causal = [i for i in range(m) if drops[i] > 0]
+        if not causal:
+            return RandomMethod(self.d, self.k, seed=99).propose(None) | {
+                "abstained": True}
+        order = sorted(causal, key=lambda i: -drops[i])[: max(self.k, 8)]
+        direction = np.zeros(self.d)
+        for i in order:
+            direction += max(drops[i], 0) * Dec[:, i]
+        if np.linalg.norm(direction) < 1e-12:
+            return RandomMethod(self.d, self.k, seed=99).propose(None) | {
+                "abstained": True}
+        site = [int(u) for u in np.argsort(-np.abs(direction))[:self.k]]
+        return {"site_units": site, "direction": direction}
+
+
 class AblationLOO:
     """Leave-one-out ablation importance (model-driven; the harness computes
     per-unit probe-margin drops and calls propose_from_attr)."""
