@@ -262,10 +262,17 @@ not pass it; joint passed attempt 0), and **rotation for ρ>0** where shared
 units receive double pressure under rotation and act as anchors, while
 joint's simultaneous gradients on shared rows conflict (both ρ=0.5
 multi-seed cells exhausted under joint at 0.58–0.85; rotation passed
-seed0). Seeds differ markedly in difficulty (seed0 passes every ρ;
-seed1 is a hard draw at every ρ so far) — the honest per-seed outcome is
-in `attempts_log.jsonl`, and replication cells extend via
-`--extend-attempts`.
+seed0).
+
+**What predicts difficulty — measured, not guessed** (`scripts/unit_geometry.py`,
+14 complete-ledger cells): unit-set *geometry* does **not** —
+Spearman(consecutive-unit-pairs, runs-to-pass) = **+0.015**, vs best-site
+**−0.248** (if anything, weakly the wrong way). The predictor is **overlap
+itself: ρ=0 validated 3/3 seeds; ρ>0 validated only 2/6** (seed0 only).
+An earlier NOTES claim that "seed2's clustered units made its cells harder"
+is therefore **retracted** — seed2-ρ0.0 passed at attempt1 (0.957); the
+four exhausted cells are all ρ>0 shared-unit cells regardless of geometry.
+Per-cell geometry metrics: `results/unit_geometry.json`.
 
 **Reading:** cross-readout is monotone in overlap and hits exactly the right
 landmarks — ρ=0 at chance on a *passing* model (no crosstalk is a real
