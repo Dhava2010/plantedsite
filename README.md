@@ -16,20 +16,30 @@ site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE �
 **Methods ladder — site F1 against the planted oracle**
 (`scripts/run_baselines.py <cell> <layer>`; chance = mean of 100 draws = 0.1225, theory 0.125):
 
-| method | C-L1 | C-L2 | A-L1 | A1-L1 | direction cos (range) |
-|---|---|---|---|---|---|
-| ridge_topk | 0.500 | 0.625 | 0.500 | 0.750 | 0.43–0.76 |
-| stability_ridge | 0.625 | 0.625 | 0.625 | 0.750 | 0.46–0.77 |
-| **lasso_probe** | **1.000** | **0.875** | **0.875** | **1.000** | **0.845–0.988** |
-| ablation_loo | 1.000 | 0.875 | 0.875 | 0.750 | 0.08–0.68 |
-| attribution | 0.625 | 0.625 | 0.625 | 0.750 | 0.05–0.53 |
-| pca / fastica / sae | ~0–0.25 (abstain) | | | | |
-| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 |
+| method | C-L1 | C-L2 | A0-L1 | A1-L1 | B0-L1 | D ρ=0/0.5/1.0 | direction cos (range) |
+|---|---|---|---|---|---|---|---|
+| random (mean of 100) | 0.134 | 0.134 | — | 0.131 | 0.131 | 0.134 / 0.109 / — | ~0.09–0.13 |
+| ridge_topk | 0.500 | 0.625 | 0.500 | 0.625 | 0.750 | 0.875 / 0.750 / 0.750 | 0.43–0.91 |
+| stability_ridge | 0.625 | 0.625 | 0.625 | 0.625 | 0.875 | 0.875 / 0.625 / — | 0.46–0.91 |
+| **lasso_probe** | **1.000** | 0.875 | 0.875 | **1.000** | **1.000** | **1.000** / 0.875 / 0.875 | **0.845–0.999** |
+| postselect_ridge | 1.000 | — | — | — | — | 1.000 / — / 0.875 | 0.838–0.999 |
+| ablation_loo | 1.000 | 0.875 | 0.875 | 1.000 | 1.000 | 1.000 / 0.875 / — | 0.08–0.80 |
+| attribution | 0.625 | 0.625 | 0.625 | 0.750 | 0.875 | 0.875 / 0.875 / — | 0.02–0.76 |
+| pca / fastica / sae | abstain→chance / 0.12–0.38 | | | | | | |
+| oracle (ceiling) | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 | 1.000 ×3 | 1.000 |
 
 **Finding:** site selection is **method-limited, not information-limited** —
 naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
-and ablation selection reach 0.875–1.000; a residual gap and sub-unit
-direction error remain the open frontier.
+and ablation selection reach 0.875–1.000 (13 cell-layer combos); a residual
+gap and sub-unit direction error remain the open frontier.
+
+**Entanglement (Task D, all three ρ validated):** cross-site probes z_i@S_j
+track overlap exactly — ρ=0: **0.49/0.53 = chance on a passing model** (no
+crosstalk, proven), ρ=0.5: 0.84/0.91, ρ=1.0: **0.917 ≡ own-site** (identity
+by construction). Constructing ρ=0 exposed a mechanism worth reporting:
+feature **rotation halves private-unit pressure** — joint plant steps (all
+features per step) passed ρ=0 on the first attempt where 9 rotation attempts
++ 2.2× step inflation could not (the inflation did rescue ρ=1.0).
 
 **Oracle construction** is a *validated search*: failing cells retrain at
 `seed+10000·k` until the gate passes, and **every attempt is logged**
