@@ -106,8 +106,10 @@ def entanglement():
         if rho is None:
             continue
         cross = r.get("cross_site_probes") or {}
-        pts.append((rho, r["site_probe"]["balanced_acc"],
-                    cross.get("z0@S1"), cross.get("z1@S0")))
+        c01 = cross.get("z0@S1", cross.get("z0_at_S1"))
+        c10 = cross.get("z1@S0", cross.get("z1_at_SS0",
+                                            cross.get("z1_at_S0")))
+        pts.append((rho, r["site_probe"]["balanced_acc"], c01, c10))
     pts.sort()
     if not pts:
         print("no validated D cells for entanglement figure")
