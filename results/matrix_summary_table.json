@@ -119,17 +119,49 @@
   {
     "task": "D",
     "seed": 0,
-    "gate": "FAIL",
-    "site": 0.5981,
-    "layer0": 0.5525,
-    "heldout_lm_ce": 1.7129,
-    "z_loss": 0.4734,
+    "gate": "PASS",
+    "site": 0.9145,
+    "layer0": 0.5553,
+    "heldout_lm_ce": 1.4826,
+    "z_loss": 0.3818,
     "n_features": 2,
     "overlap": 0.0,
-    "seconds": 382.3,
+    "seconds": 988.6,
     "cross": {
-      "z0_at_S1": 0.4989,
-      "z1_at_S0": 0.5277
+      "z0_at_S1": 0.4924,
+      "z1_at_S0": 0.528
+    }
+  },
+  {
+    "task": "D",
+    "seed": 0,
+    "gate": "PASS",
+    "site": 0.9148,
+    "layer0": 0.4963,
+    "heldout_lm_ce": 1.7025,
+    "z_loss": 0.1878,
+    "n_features": 2,
+    "overlap": 0.5,
+    "seconds": 920.7,
+    "cross": {
+      "z0_at_S1": 0.8378,
+      "z1_at_S0": 0.9088
+    }
+  },
+  {
+    "task": "D",
+    "seed": 0,
+    "gate": "PASS",
+    "site": 0.9169,
+    "layer0": 0.5513,
+    "heldout_lm_ce": 1.3619,
+    "z_loss": 0.4942,
+    "n_features": 2,
+    "overlap": 1.0,
+    "seconds": 1346.6,
+    "cross": {
+      "z0_at_S1": 0.9169,
+      "z1_at_S0": 0.9878
     }
   }
 ]

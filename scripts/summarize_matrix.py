@@ -16,12 +16,18 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 def main():
     out_dir = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "results/matrix")
     rows = []
+    import re
     for p in sorted(out_dir.glob("task*_seed*_report.json")):
+        if p.name.startswith("legacy_"):
+            continue
         r = json.loads(p.read_text())
-        stem = p.stem.replace("_report", "")
-        # task{X}_seed{N}
-        task = stem.split("_")[0].replace("task", "")
-        seed = int(stem.split("_")[1].replace("seed", ""))
+        m = re.match(r"(task[A-Z]+?)(?:_o([0-9.]+))?_seed(\d+)_report",
+                     p.stem)
+        if not m:
+            continue
+        task = m.group(1).replace("task", "")
+        rho = float(m.group(2)) if m.group(2) else None
+        seed = int(m.group(3))
         rows.append({
             "task": task, "seed": seed, "gate": r["gate"],
             "site": r["site_probe"]["balanced_acc"],

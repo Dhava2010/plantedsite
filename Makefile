@@ -1,0 +1,49 @@
+# PlantedSite — one-command reproduction.
+# ALWAYS /usr/bin/python3 (PATH python3 may be homebrew without torch).
+PYTHON ?= /usr/bin/python3
+
+.PHONY: test quick benchmark figures control summary baselines full help
+
+help:
+	@echo "make test       - unit tests (data-truth + metrics, 15 tests)"
+	@echo "make quick      - 1-minute plumbing run of the full pipeline"
+	@echo "make benchmark  - CPU verification: tests + control agreement +"
+	@echo "                  summaries + figures (no training, ~1 min)"
+	@echo "make baselines  - re-run all cell/layer baseline tables (~4 min GPU)"
+	@echo "make full       - full oracle matrix with validation-retry (~3 h GPU)"
+
+test:
+	$(PYTHON) -m pytest tests/ -q
+
+quick:
+	$(PYTHON) scripts/run_matrix.py --quick --tasks A --seeds 99 --out results/matrix_smoke
+	$(PYTHON) tests/test_day1_smoke.py --quick
+
+control:
+	$(PYTHON) scripts/check_control_agreement.py
+
+summary:
+	$(PYTHON) scripts/summarize_matrix.py
+	$(PYTHON) scripts/summarize_entanglement.py
+
+figures:
+	$(PYTHON) scripts/make_figures.py
+
+baselines:
+	@for T in taskA_seed0 taskA_seed1 taskA_seed2 taskB_seed0 taskB_seed1 \
+	          taskB_seed2 taskC_seed0 taskC_seed1 taskC_seed2 \
+	          taskD_o0.0_seed0 taskD_o0.5_seed0 taskD_o1.0_seed0; do \
+	  for L in 1 2; do \
+	    $(PYTHON) scripts/run_baselines.py $$T $$L > /dev/null 2>&1 || \
+	      echo "baseline FAIL $$T L$$L"; \
+	  done; \
+	done
+	$(PYTHON) scripts/make_figures.py
+
+benchmark: test control summary figures
+	@echo "BENCHMARK GREEN: tests + control agreement + summaries + figures"
+
+full:
+	$(PYTHON) scripts/run_matrix.py --tasks A,B --seeds 0,1,2 --force \
+	  --cycle A=lax --cycle B=lx --max-attempts 3 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks C --seeds 0,1,2 --out results/matrix
