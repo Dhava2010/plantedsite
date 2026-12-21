@@ -122,13 +122,17 @@ selection nearly saturates the site metric but leaves a residual
 frontier for better methods.
 
 **Composite Causal-Recovery F1** (`results/composite_table.md`, 24 combos =
-12 cells × 2 layers) reorders the ladder by making direction count:
+12 cells × 2 layers, 13 methods):
 
 | method | composite (mean) |
 |---|---|
 | oracle | 1.0000 |
 | **lasso_probe** | **0.8502** |
+| postselect_logit | 0.8386 |
 | postselect_ridge | 0.8323 |
+| intervention_anchored | 0.8084 |
+| elastic_stability | 0.6885 |
+| postselect_ols | 0.5670 |
 | stability_ridge | 0.4924 |
 | ridge_topk | 0.4749 |
 | pca (non-abstain) | 0.3196 |
@@ -136,9 +140,22 @@ frontier for better methods.
 | attribution | 0.1985 |
 | fastica | 0.0367 |
 
-The composite exposes what site-F1 hid: **ablation's direction is too weak
-for causal recovery (0.315 despite 0.875–1.0 site)**, and lasso sets the
-bar to beat at **0.85** with a 0.15 gap to the oracle.
+**H2 verdict (honest negative with structure):** five principled improve-
+ments over lasso were tried and none beat its 0.8502 mean —
+(1) ridge-on-support refit, (2) OLS-on-support (0.567: collinear support
+makes support-restricted fits unstable), (3) elastic-net + bootstrap
+stability (0.689: fixed-α loses to lasso's per-cell grid), (4)
+**intervention-anchored support repair** (0.808: ablation drops too noisy —
+it *broke* C's correct support 1.0→0.75), (5) **postselect_logit**
+(0.8386, closest): unpenalized logistic MLE on the lasso support — the
+estimator structurally matched to z = σ(h·w) — **wins direction on 3/4 L1
+cells (0.9929 vs 0.9375 on C, +0.055) but loses at L2**, where support
+errors make the unpenalized MLE overfit while lasso's L1 shrinkage stays
+stable. The bias-variance structure the metric exposes *is* the finding:
+**a tuned L1 probe is an unusually strong causal-recovery baseline**, and
+the σ-structured MLE is the right direction estimator *conditional on a
+correct support* — support selection, not direction estimation, is now the
+binding constraint at 0.85 → 1.0.
 
 ### 4.2 Oracle construction statistics
 

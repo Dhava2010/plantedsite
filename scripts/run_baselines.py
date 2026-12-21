@@ -22,7 +22,9 @@ from src.eval.methods import score_claim, RandomMethod, OracleMethod
 from src.eval.baselines import (RidgeTopK, PCABaseline, FastICABaseline,
                                 SAEBaseline, AttributionBaseline,
                                 StabilityRidge, LassoProbe, AblationLOO,
-                                PostSelectRidge)
+                                PostSelectRidge, PostSelectOLS,
+                                ElasticStability, PostSelectLogit,
+                                InterventionAnchoredLasso)
 from src.eval.probes import probe_metrics
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -82,14 +84,10 @@ def attribution_claim(cfg, taskM, device, model, transition, layer, k, probe_w):
     return {"site_units": [int(i) for i in order], "direction": attr}
 
 
-def ablation_claim(cfg, taskM, device, model, transition, layer, k, probe_w,
-                   X, y):
-    """Leave-one-out: zero unit u's activation everywhere, measure the drop in
-    the probe's signed margin on fresh data. 64 forwards on one batch (seconds).
-    Importance = margin_clean - margin_ablated (positive = unit was helping)."""
-    from src.eval.probes import ridge_fit
+def ablation_drops(cfg, taskM, device, model, transition, layer, probe_w):
+    """Leave-one-out ablation importance array (float[d_model]): zero unit u
+    everywhere, measure the drop in the probe's signed margin on fresh data."""
     w = torch.tensor(probe_w, dtype=torch.float32, device=device)
-    signed = torch.tensor((2.0 * y - 1.0), dtype=torch.float32, device=device)
     gen = taskM.make_stream(2, cfg.batch, cfg.seq, seed=cfg.seed + 515151,
                             trans2=transition)
     Xs, ys = [], []
@@ -110,6 +108,13 @@ def ablation_claim(cfg, taskM, device, model, transition, layer, k, probe_w,
             Ha = H.clone()
             Ha[:, u] = 0.0
             drops[u] = margin_clean - float((Ha @ w * signed).mean())
+    return drops
+
+
+def ablation_claim(cfg, taskM, device, model, transition, layer, k, probe_w,
+                   X=None, y=None):
+    """AblationLOO claim from precomputed drops (see ablation_drops)."""
+    drops = ablation_drops(cfg, taskM, device, model, transition, layer, probe_w)
     return AblationLOO(cfg.d_model, k).propose_from_attr(drops)
 
 
@@ -135,12 +140,21 @@ def main():
     from src.eval.probes import ridge_fit
     w_probe, _ = ridge_fit(X, y)
 
+    # counterfactual drops computed ONCE, shared by ablation_loo and the
+    # intervention-anchored H2 method
+    drops = ablation_drops(cfg, taskM, device, model, transition, layer,
+                           w_probe[:d])
+
     methods = {
         "random(mean100)": None,  # handled below (averaged chance row)
         "ridge_topk": RidgeTopK(d, k),
         "stability_ridge": StabilityRidge(d, k, seed=7),
         "lasso_probe": LassoProbe(d, k),
         "postselect_ridge": PostSelectRidge(d, k),
+        "postselect_ols": PostSelectOLS(d, k),
+        "elastic_stability": ElasticStability(d, k),
+        "postselect_logit": PostSelectLogit(d, k),
+        "intervention_anchored": InterventionAnchoredLasso(d, k, drops),
         "pca": PCABaseline(d, k),
         "fastica": FastICABaseline(d, k, seed=7),
         "sae": SAEBaseline(d, k, seed=7),

@@ -30,6 +30,30 @@
     "composite_causal_f1": 0.9703
   },
   {
+    "method": "postselect_ols",
+    "site_f1": 1.0,
+    "direction_cosine": 0.9372,
+    "composite_causal_f1": 0.9372
+  },
+  {
+    "method": "elastic_stability",
+    "site_f1": 0.75,
+    "direction_cosine": 0.8473,
+    "composite_causal_f1": 0.6355
+  },
+  {
+    "method": "postselect_logit",
+    "site_f1": 1.0,
+    "direction_cosine": 0.9745,
+    "composite_causal_f1": 0.9745
+  },
+  {
+    "method": "intervention_anchored",
+    "site_f1": 0.75,
+    "direction_cosine": 0.8925,
+    "composite_causal_f1": 0.6694
+  },
+  {
     "method": "pca(abstain)",
     "site_f1": 0.10875,
     "direction_cosine": 0.097384,

@@ -254,6 +254,132 @@ class PostSelectRidge:
         return {"site_units": [int(u) for u in order], "direction": w}
 
 
+class PostSelectOLS:
+    """Post-selection UNPENALIZED fit (lstsq) on the lasso support: ridge's
+    λ was shrinking the direction — with a correct 8-unit support and 8k
+    rows, OLS should recover the planted direction nearly exactly. The
+    site claim stays lasso's support; only the direction is re-estimated."""
+
+    def __init__(self, d_model, k):
+        self.d, self.k = d_model, k
+
+    def propose(self, X, y, z_head_direction=None):
+        claim = LassoProbe(self.d, self.k).propose(X, y)
+        if claim.get("abstained"):
+            return claim
+        support = claim["site_units"]
+        Xs = X[:, support]
+        w_s, _, _, _ = np.linalg.lstsq(Xs, y, rcond=None)
+        w = np.zeros(self.d)
+        for i, u in enumerate(support):
+            w[u] = w_s[i]
+        order = sorted(range(self.d), key=lambda u: -abs(w[u]))[:self.k]
+        return {"site_units": [int(u) for u in order], "direction": w}
+
+
+class ElasticStability:
+    """Day-5 H2 candidate: elastic-net direction (L2 stabilizes coefficients
+    without pure-L1's shrinkage bias) + bootstrap-stability support (majority
+    of B lasso refits — fixes lasso's occasional wrong unit)."""
+
+    def __init__(self, d_model, k, n_boot=15, seed=0):
+        self.d, self.k = d_model, k
+        self.n_boot, self.seed = n_boot, seed
+
+    def propose(self, X, y, z_head_direction=None):
+        from sklearn.linear_model import ElasticNet, Lasso
+        # direction: elastic-net on full space (mild L2)
+        en = ElasticNet(alpha=0.002, l1_ratio=0.5, max_iter=5000)
+        en.fit(X, y)
+        w_dir = en.coef_[:self.d]
+        # site: bootstrap lasso stability (majority support)
+        rng = np.random.default_rng(self.seed)
+        n = len(X)
+        votes = np.zeros(self.d)
+        for _ in range(self.n_boot):
+            idx = rng.choice(n, size=n, replace=True)
+            m = Lasso(alpha=0.005, max_iter=5000)
+            m.fit(X[idx], y[idx])
+            supp = np.flatnonzero(np.abs(m.coef_[:self.d]) > 1e-8)
+            votes[supp] += 1
+        # stable units first; fall back to |elastic-net w| for ties/shortfalls
+        order = sorted(range(self.d),
+                       key=lambda u: (-votes[u], -abs(w_dir[u])))
+        support = order[:self.k]
+        if sum(votes[support]) < self.k:  # too few stable units -> abstain-ish
+            support = list(np.argsort(-np.abs(w_dir))[:self.k])
+        w = np.zeros(self.d)
+        for u in support:
+            w[u] = w_dir[u]
+        return {"site_units": [int(u) for u in support], "direction": w}
+
+
+class PostSelectLogit:
+    """The structurally-correct direction estimator: z = σ(h·w) by
+    construction (sigmoid of the z-head), so UNPENALIZED logistic regression
+    on the lasso support is the consistent MLE of the planted direction —
+    OLS fits the wrong link (linear on {0,1}), L1/L2 shrink. Site = lasso
+    support; direction = logit MLE weights embedded back into d-space."""
+
+    def __init__(self, d_model, k):
+        self.d, self.k = d_model, k
+
+    def propose(self, X, y, z_head_direction=None):
+        from sklearn.linear_model import LogisticRegression
+        claim = LassoProbe(self.d, self.k).propose(X, y)
+        if claim.get("abstained"):
+            return claim
+        support = claim["site_units"]
+        lr = LogisticRegression(penalty=None, max_iter=2000, solver="lbfgs")
+        lr.fit(X[:, support], y.astype(int))
+        w = np.zeros(self.d)
+        coef = lr.coef_[0]
+        for i, u in enumerate(support):
+            w[u] = coef[i]
+        order = sorted(range(self.d), key=lambda u: -abs(w[u]))[:self.k]
+        return {"site_units": [int(u) for u in order], "direction": w}
+
+
+class InterventionAnchoredLasso:
+    """Day-5 H2 method (ARCHITECTURE: counterfactual intervention-consistency):
+    lasso support + logit-MLE direction + ABSTENTION-ANCHORED support repair —
+    ablation drops (the counterfactual: zero unit u, watch the probe margin)
+    rank the claimed units; any claimed unit scoring below the best unclaimed
+    candidate is swapped out. Fixes lasso's occasional wrong unit."""
+
+    def __init__(self, d_model, k, ablation_drops):
+        self.d, self.k = d_model, k
+        self.drops = np.asarray(ablation_drops, dtype=np.float64)
+
+    def propose(self, X, y, z_head_direction=None):
+        from sklearn.linear_model import LogisticRegression
+        claim = LassoProbe(self.d, self.k).propose(X, y)
+        if claim.get("abstained"):
+            return claim
+        support = set(claim["site_units"])
+        # intervention-anchored repair: swap claimed-low for unclaimed-high
+        for _ in range(self.k):  # at most k swaps
+            if not support:
+                break
+            worst = min(support, key=lambda u: self.drops[u])
+            outside = [u for u in range(self.d) if u not in support]
+            best_out = max(outside, key=lambda u: self.drops[u])
+            if self.drops[best_out] > self.drops[worst]:
+                support.discard(worst)
+                support.add(best_out)
+            else:
+                break
+        support = sorted(support)
+        # direction: unpenalized logistic MLE on the repaired support
+        lr = LogisticRegression(penalty=None, max_iter=2000, solver="lbfgs")
+        lr.fit(X[:, support], y.astype(int))
+        w = np.zeros(self.d)
+        for i, u in enumerate(support):
+            w[u] = lr.coef_[0][i]
+        order = sorted(range(self.d), key=lambda u: -abs(w[u]))[:self.k]
+        return {"site_units": [int(u) for u in order], "direction": w}
+
+
 class AblationLOO:
     """Leave-one-out ablation importance (model-driven; the harness computes
     per-unit probe-margin drops and calls propose_from_attr)."""
