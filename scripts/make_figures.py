@@ -28,6 +28,8 @@ def ladder():
     per = {}
     for p in sorted((ROOT / "results/baselines").glob("*.json")):
         for row in json.loads(p.read_text()):
+            if "method" not in row:
+                continue  # non-method rows must not live in baselines/
             m = row["method"].replace("(abstain)", "")
             if m in ("random(mean100)", "oracle(ceiling)"):
                 continue
@@ -166,6 +168,8 @@ def composite_table():
     per = {}
     for p in sorted((ROOT / "results/baselines").glob("*.json")):
         for row in json.loads(p.read_text()):
+            if "method" not in row:
+                continue
             m = row["method"].replace("(abstain)", "")
             if "composite_causal_f1" not in row:
                 continue

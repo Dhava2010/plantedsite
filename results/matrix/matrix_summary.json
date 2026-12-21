@@ -3,12 +3,24 @@
     "task": "D",
     "seed": 1,
     "gate": "FAIL",
-    "site": 0.5386,
-    "layer0": 0.502,
-    "heldout_lm_ce": 1.3768,
-    "z_loss": 1.3152,
-    "seconds": 986.5,
-    "attempts_used": 6,
-    "train_seed": 50001
+    "site": 0.5587,
+    "layer0": 0.5139,
+    "heldout_lm_ce": 1.4511,
+    "z_loss": 0.6588,
+    "seconds": 929.0,
+    "attempts_used": 9,
+    "train_seed": 80001
+  },
+  {
+    "task": "D",
+    "seed": 2,
+    "gate": "FAIL",
+    "site": 0.5726,
+    "layer0": 0.534,
+    "heldout_lm_ce": 1.4663,
+    "z_loss": 0.6305,
+    "seconds": 926.0,
+    "attempts_used": 9,
+    "train_seed": 80002
   }
 ]

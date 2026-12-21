@@ -242,11 +242,17 @@ Design: K=2 twin XOR features (independent iid streams), unit sets of
 controlled overlap ρ ∈ {0, 0.5, 1.0}; gate = min over features; cross-site
 probes z_i read at S_j are the entanglement diagnostic.
 
-| ρ | construction | own site (min) | z0@S1 | z1@S0 | gate | held-out CE |
-|---|---|---|---|---|---|---|
-| 0.0 | **joint** | 0.9145 | **0.4924** | **0.5280** | **PASS** | 1.4826 |
-| 0.5 | rotation +50% | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
-| 1.0 | rotation +100% | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
+| ρ | construction | validated seeds | own site (mean±range) | z0@S1 | z1@S0 | gate | held-out CE |
+|---|---|---|---|---|---|---|---|
+| 0.0 | **joint** | **3/3 (seeds 0,1,2)** | 0.9355 [0.9145, 0.9568] | **0.5028** [0.4924, 0.5098] | **0.5165** [0.5014, 0.5280] | **PASS×3** | 1.474–1.483 |
+| 0.5 | rotation +50% | 1/3 (seed0; seeds1/2 exhausted at9 runs each, best 0.847/0.877) | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
+| 1.0 | rotation +100% | 1/3 (seed0; seeds1/2 exhausted at9, best 0.645/0.796) | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
+
+**The headline is replicated: at ρ=0, cross-site readout sits at chance on
+three independently-built passing models (mean 0.503/0.517, range entirely
+within [0.492, 0.528]) while own-site averages 0.936** — no crosstalk is a
+property of the construction, not one lucky model. The ρ dose-response
+(n=1 at 0.5/1.0) shows the readout climbing to 0.84/0.91 and 0.92/0.99.
 
 **Per-ρ construction rule (multi-seed replication):** the recipe that works
 depends on what the unit sets share — **joint plant steps (all features per
