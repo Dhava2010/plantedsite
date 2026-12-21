@@ -153,27 +153,32 @@ From the recipe-search ablations (NOTES 2026-12-20, commits `456c1c6`–`7dfacc7
   state reaches 1.000 (2b). Hence validation-retry is not a hack but a
   consequence of the zero-sum.
 
-### 4.4 Task D (entanglement) ⏳ — cells extending to 6 attempts
+### 4.4 Task D (entanglement) — COMPLETE, all three ρ validated
 
 Design: K=2 twin XOR features (independent iid streams), unit sets of
-controlled overlap ρ ∈ {0, 0.5, 1.0}; gate uses min over features; cross-site
-probes z_i read at S_j are the entanglement diagnostic. First table
-(`scripts/summarize_entanglement.py`, cells extending — failed-gate readings
-are structural evidence only, claim-valid cells pending):
+controlled overlap ρ ∈ {0, 0.5, 1.0}; gate = min over features; cross-site
+probes z_i read at S_j are the entanglement diagnostic.
 
-| ρ | own site (min) | z0@S1 | z1@S0 | gate |
-|---|---|---|---|---|
-| 0.0 | 0.530 | **0.501** | **0.493** | FAIL (extending) |
-| 0.5 | 0.915 | 0.838 | 0.909 | **PASS** |
-| 1.0 | 0.748 | 0.827 | 0.748 | FAIL (extending) |
+| ρ | construction | own site (min) | z0@S1 | z1@S0 | gate | held-out CE |
+|---|---|---|---|---|---|---|
+| 0.0 | **joint** | 0.9145 | **0.4924** | **0.5280** | **PASS** | 1.4826 |
+| 0.5 | rotation +50% | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
+| 1.0 | rotation +100% | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
 
-Expected validated-cell pattern: ρ=0 cross-probes at chance (no crosstalk —
-requires own-site ≥0.90 to be a real claim, not a broken model), rising with
-ρ, and at ρ=1.0 z1@S0 ≡ own-site (same units by construction). Construction
-stats: min-of-two-lotteries (both features must clear the gate → pass odds
-≈ p²) fixed by a +50% per-feature pressure recipe (interleave 16500, finish
-2400 — K=2 rotation halves each feature's share); ρ=0.5 passed in 2 runs
-(0.9148/1.7025).
+**Reading:** cross-readout is monotone in overlap and hits exactly the right
+landmarks — ρ=0 at chance on a *passing* model (no crosstalk is a real
+claim, not a broken model), ρ=1.0's z0@S1 ≡ own-site (same units by
+construction), between them partial sharing. The construction itself is a
+finding: rotation across features **halves each feature's pressure on its
+private units** — formation reaches 1.000/1.000 for both features yet the
+finish equilibrates both low (0.57–0.73 at ρ=0, where no shared units exist
+to act as double-pressured anchors). Nine rotation attempts plus a 2.2×
+step-inflation recipe (which *did* rescue ρ=1.0, 0.9169) could not pass
+ρ=0; **joint plant steps** (one forward, summed per-feature losses, one
+backward masked to the unit union — `plant_step_joint`) passed it on the
+first attempt (0.9145) at default pressure. Per-cell construction recipes
+are recorded in each oracle JSON; every attempt is in
+`results/matrix/attempts_log.jsonl`.
 
 ### 4.5 Method × layer structure
 
