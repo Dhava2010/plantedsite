@@ -10,5 +10,17 @@
     "seconds": 926.6,
     "attempts_used": 3,
     "train_seed": 20001
+  },
+  {
+    "task": "D",
+    "seed": 2,
+    "gate": "PASS",
+    "site": 0.9568,
+    "layer0": 0.5055,
+    "heldout_lm_ce": 1.4823,
+    "z_loss": 0.2645,
+    "seconds": 970.4,
+    "attempts_used": 2,
+    "train_seed": 10002
   }
 ]
