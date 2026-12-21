@@ -110,26 +110,52 @@ def entanglement():
         c10 = cross.get("z1@S0", cross.get("z1_at_SS0",
                                             cross.get("z1_at_S0")))
         pts.append((rho, r["site_probe"]["balanced_acc"], c01, c10))
-    pts.sort()
     if not pts:
         print("no validated D cells for entanglement figure")
         return
-    fig, ax = plt.subplots(figsize=(6.4, 4.2))
-    xs = [p[0] for p in pts]
-    ax.plot(xs, [p[2] for p in pts], "o-", c="#4C72B0", label="z0@S1")
-    ax.plot(xs, [p[3] for p in pts], "s--", c="#C44E52", label="z1@S0")
-    ax.plot(xs, [p[1] for p in pts], "^:", c="#2CA02C", label="own site (min)")
+    # group by rho (multi-seed cells -> mean + min/max range)
+    by_rho = {}
+    for rho, own, c01, c10 in pts:
+        by_rho.setdefault(rho, []).append((own, c01, c10))
+    rhos = sorted(by_rho)
+    M_own = [sum(v[0] for v in by_rho[r]) / len(by_rho[r]) for r in rhos]
+    M_c01 = [sum(v[1] for v in by_rho[r]) / len(by_rho[r]) for r in rhos]
+    M_c10 = [sum(v[2] for v in by_rho[r]) / len(by_rho[r]) for r in rhos]
+
+    def rng_col(col):
+        los, his = [], []
+        for r in rhos:
+            vals = [v[col] for v in by_rho[r]]
+            los.append(min(vals))
+            his.append(max(vals))
+        return [[M - lo for M, lo in zip([M_own, M_c01, M_c10][col], los)],
+                [hi - M for M, hi in zip([M_own, M_c01, M_c10][col], his)]]
+
+    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    xs = rhos
+    ax.errorbar(xs, M_c01, yerr=rng_col(1), fmt="o-", color="#4C72B0",
+                capsize=4, label="z0@S1")
+    ax.errorbar(xs, M_c10, yerr=rng_col(2), fmt="s--", color="#C44E52",
+                capsize=4, label="z1@S0")
+    ax.errorbar(xs, M_own, yerr=rng_col(0), fmt="^:", color="#2CA02C",
+                capsize=4, label="own site (min)")
+    # individual cells as light scatter
+    for rho, own, c01, c10 in pts:
+        ax.plot([rho], [c01], "o", color="#4C72B0", alpha=0.35, ms=5)
+        ax.plot([rho], [c10], "s", color="#C44E52", alpha=0.35, ms=5)
     ax.axhline(0.5, ls=":", c="gray", label="chance (0.5)")
     ax.set_xlabel("unit-set overlap ρ")
     ax.set_ylabel("balanced accuracy")
     ax.set_ylim(0.4, 1.05)
     ax.set_xticks(xs)
+    n_cells = len(pts)
     ax.set_title("Entanglement: cross-site readout tracks overlap\n"
-                 "(all cells gate-PASS)")
+                 f"(all cells gate-PASS, n={n_cells}; mean ± range per ρ)")
     ax.legend()
     fig.tight_layout()
     fig.savefig(OUT / "entanglement.png", dpi=150)
-    print(f"wrote figures/entanglement.png ({len(pts)} validated cells)")
+    print(f"wrote figures/entanglement.png ({n_cells} validated cells, "
+          f"{len(rhos)} rho values)")
 
 
 def composite_table():
