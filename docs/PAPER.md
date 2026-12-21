@@ -146,7 +146,7 @@ are CI-separated from elastic_stability (0.69) and everything below.
 Paired vs lasso: postselect_logit beats it on 8/24 combos (mean Δ −0.0116,
 i.e., its L1 wins don't outweigh its L2 losses).
 
-**H2 verdict (honest negative with structure):** five principled improve-
+**H2 verdict (honest negative with structure):** six principled improve-
 ments over lasso were tried and none beat its 0.8502 mean —
 (1) ridge-on-support refit, (2) OLS-on-support (0.567: collinear support
 makes support-restricted fits unstable), (3) elastic-net + bootstrap
@@ -157,11 +157,16 @@ it *broke* C's correct support 1.0→0.75), (5) **postselect_logit**
 estimator structurally matched to z = σ(h·w) — **wins direction on 3/4 L1
 cells (0.9929 vs 0.9375 on C, +0.055) but loses at L2**, where support
 errors make the unpenalized MLE overfit while lasso's L1 shrinkage stays
-stable. The bias-variance structure the metric exposes *is* the finding:
-**a tuned L1 probe is an unusually strong causal-recovery baseline**, and
-the σ-structured MLE is the right direction estimator *conditional on a
-correct support* — support selection, not direction estimation, is now the
-binding constraint at 0.85 → 1.0.
+stable, and (6) **DictionaryIntervention** — the ARCHITECTURE's original
+intervention-anchored-dictionary shape (SAE + per-latent counterfactual
+margin drops through the decoder): **site at exact chance (0.125) on 3/4
+cells, direction 0.11–0.32** — an unsupervised dictionary does not isolate
+the planted computation, so pooling causal latents' loadings points
+nowhere near the planted direction. The bias-variance structure the metric
+exposes *is* the finding: **a tuned L1 probe is an unusually strong
+causal-recovery baseline**, and the σ-structured MLE is the right direction
+estimator *conditional on a correct support* — support selection, not
+direction estimation, is now the binding constraint at 0.85 → 1.0.
 
 ### 4.2 Oracle construction statistics
 
