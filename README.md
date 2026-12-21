@@ -69,20 +69,23 @@ results/          reports, oracles, models, baselines, attempts log
 ## Quickstart (M4 Mac, Python 3.9 with torch — use `/usr/bin/python3`)
 
 ```bash
-/usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates
-/usr/bin/python3 scripts/run_matrix.py --quick        # 1-minute plumbing run
-/usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~1 min)
+make benchmark     # ONE command: tests + control agreement + summaries + figures (~1 min, CPU)
+make baselines     # re-run every cell×layer method table (~4 min, GPU)
+make full          # full oracle matrix with validation-retry (~3 h, GPU)
+make quick         # 1-minute plumbing run of the whole pipeline
 ```
 
-Full reproduction (~3 h on this machine):
+Equivalents without make:
 
 ```bash
-/usr/bin/python3 scripts/run_matrix.py --tasks A,B --seeds 0,1,2 \
-    --cycle A=lax --cycle B=lx --max-attempts 3      # oracle matrix
-/usr/bin/python3 scripts/run_matrix.py --tasks C --seeds 0,1,2       # C: plain defaults
-/usr/bin/python3 scripts/summarize_matrix.py          # results table → results/
-/usr/bin/python3 scripts/run_baselines.py <cell> <L>  # per validated cell/layer
+/usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates (15 tests)
+/usr/bin/python3 scripts/check_control_agreement.py  # 12/12 cells, exit-0 evidence
+/usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~5 s)
 ```
+
+**Demo:** open `docs/DEMO.html` — a self-contained walkthrough (claim,
+construction, ladder + CIs, entanglement, attempt ledger, reproduction) with
+every figure regenerated from `results/`.
 
 See `docs/PAPER.md` for the full writeup and `NOTES.md` for the
 experiment-by-experiment trail.
