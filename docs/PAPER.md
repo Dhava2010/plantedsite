@@ -77,7 +77,20 @@ reported statistic.
 - **Cross-site probes** — z_i read at S_j (entanglement diagnostic, Task D).
 
 All in `src/eval/{scoring,probes}.py`; perfect=1.0 / random≈chance unit tests
-in `tests/test_metrics.py`.
+in `tests/test_metrics.py` (15 tests, green).
+
+- **Composite Causal Recovery F1** (Day-4): `site_f1 × max(0, direction_cosine)`
+  — a method must find *both* the site and the direction; chance ≈ 0.01,
+  oracle = 1.0. Pinned by tests: perfect → 1.0, right-site-wrong-direction →
+  0.0, random → 0.0002.
+
+**Control-benchmark agreement** (`scripts/check_control_agreement.py`, exit-0
+evidence): on all 12 validated cells, C1 input flags readable at layer 0
+(0.91–1.00), C2 z at chance at layer 0 (0.49–0.56), C3 site readable
+(0.91–0.997), C4 no direction leak at layer 0 (−0.10–0.18), C5 site beats
+layer-0 z by ≥0.15 everywhere — **12/12 PASS**: the probe machinery reads
+what should be readable and refuses what should not, so method scores are
+about the methods, not the measurement.
 
 ## 4. Experiments
 
