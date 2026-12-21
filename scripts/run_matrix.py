@@ -56,6 +56,9 @@ def main():
                         "better for rho>0 (shared units need temporal "
                         "separation), joint better for rho=0 (private units "
                         "need simultaneous pressure)")
+    p.add_argument("--units", type=int, default=None, metavar="K",
+                   help="n_units override for task A (k-sweep: chance = "
+                        "k/d scales with it; cells tag as taskA_kK_seedN)")
     p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
                    help="finish_freeze substrings (applies to reform+finish "
                         "plant steps), e.g. in_proj,norm1,norm2,linear1")
@@ -114,6 +117,8 @@ def main():
             task_overrides.setdefault(t, {})["steps_interleave"] = args.interleave
     if args.joint is not None:
         task_overrides.setdefault("D", {})["joint_xor"] = (args.joint == "on")
+    if args.units is not None:
+        task_overrides.setdefault("A", {})["n_units"] = args.units
     if args.plant_freeze is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze
@@ -129,9 +134,12 @@ def main():
     for task in args.tasks.split(","):
         for seed in map(int, args.seeds.split(",")):
             # D overlap runs are distinct cells: taskD_o0.5_seed0 etc.
+            # k-sweep: taskA_k4_seed0 etc.
             cell_tag = f"task{task}_seed{seed}"
             if task == "D" and args.overlap is not None:
                 cell_tag = f"task{task}_o{args.overlap}_seed{seed}"
+            if task == "A" and args.units is not None:
+                cell_tag = f"taskA_k{args.units}_seed{seed}"
             report_path = out_dir / f"{cell_tag}_report.json"
             start_ai = 0
             if report_path.exists() and not args.force and \
@@ -212,6 +220,7 @@ def main():
                         "task": task, "seed": seed, "attempt": ai,
                         "train_seed": use_seed, "gate": report["gate"],
                         "overlap": args.overlap if task == "D" else None,
+                        "units": args.units if task == "A" else None,
                         "site": report["site_probe"]["balanced_acc"],
                         "heldout_lm_ce": report.get("heldout_lm_ce"),
                         "seconds": round(time.time() - t0, 1)}) + "\n")
