@@ -59,3 +59,12 @@
 {"task": "D", "seed": 2, "attempt": 0, "train_seed": 2, "gate": "FAIL", "overlap": 0.5, "site": 0.5508, "heldout_lm_ce": 1.5531, "seconds": 938.1}
 {"task": "D", "seed": 2, "attempt": 1, "train_seed": 10002, "gate": "FAIL", "overlap": 0.5, "site": 0.6776, "heldout_lm_ce": 1.4616, "seconds": 922.1}
 {"task": "D", "seed": 2, "attempt": 2, "train_seed": 20002, "gate": "FAIL", "overlap": 0.5, "site": 0.6177, "heldout_lm_ce": 1.5069, "seconds": 923.5}
+{"task": "D", "seed": 1, "attempt": 0, "train_seed": 1, "gate": "FAIL", "overlap": 1.0, "site": 0.645, "heldout_lm_ce": 1.4294, "seconds": 929.5}
+{"task": "D", "seed": 1, "attempt": 1, "train_seed": 10001, "gate": "FAIL", "overlap": 1.0, "site": 0.5561, "heldout_lm_ce": 1.5065, "seconds": 925.6}
+{"task": "D", "seed": 1, "attempt": 2, "train_seed": 20001, "gate": "FAIL", "overlap": 1.0, "site": 0.5464, "heldout_lm_ce": 1.43, "seconds": 934.6}
+{"task": "D", "seed": 2, "attempt": 0, "train_seed": 2, "gate": "FAIL", "overlap": 1.0, "site": 0.7855, "heldout_lm_ce": 1.7807, "seconds": 923.2}
+{"task": "D", "seed": 2, "attempt": 1, "train_seed": 10002, "gate": "FAIL", "overlap": 1.0, "site": 0.7957, "heldout_lm_ce": 1.5054, "seconds": 941.4}
+{"task": "D", "seed": 2, "attempt": 2, "train_seed": 20002, "gate": "FAIL", "overlap": 1.0, "site": 0.55, "heldout_lm_ce": 1.4423, "seconds": 920.6}
+{"task": "D", "seed": 1, "attempt": 3, "train_seed": 30001, "gate": "FAIL", "overlap": 0.0, "site": 0.5282, "heldout_lm_ce": 1.4761, "seconds": 984.4}
+{"task": "D", "seed": 1, "attempt": 4, "train_seed": 40001, "gate": "FAIL", "overlap": 0.0, "site": 0.5755, "heldout_lm_ce": 1.4446, "seconds": 968.1}
+{"task": "D", "seed": 1, "attempt": 5, "train_seed": 50001, "gate": "FAIL", "overlap": 0.0, "site": 0.5386, "heldout_lm_ce": 1.3768, "seconds": 986.5}
