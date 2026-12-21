@@ -204,6 +204,7 @@ def main():
                     fh.write(json.dumps({
                         "task": task, "seed": seed, "attempt": ai,
                         "train_seed": use_seed, "gate": report["gate"],
+                        "overlap": args.overlap if task == "D" else None,
                         "site": report["site_probe"]["balanced_acc"],
                         "heldout_lm_ce": report.get("heldout_lm_ce"),
                         "seconds": round(time.time() - t0, 1)}) + "\n")
