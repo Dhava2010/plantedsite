@@ -183,6 +183,14 @@ causal-recovery baseline**, and the σ-structured MLE is the right direction
 estimator *conditional on a correct support* — support selection, not
 direction estimation, is now the binding constraint at 0.85 → 1.0.
 
+**SAE robustness** (`scripts/sae_sweep.py`): across a 5-config grid (width
+32–256 × L1 0.005–0.03) **every config abstains** — no single latent ever
+reaches the 0.05 z-correlation threshold, so the SAE row is chance-level by
+*config-robust* absence of signal, not one bad setting. This converges with
+DictionaryIntervention (chance-level) and MIB's published "SAEs no better
+than neurons": unsupervised dictionaries do not isolate the planted
+computation.
+
 ### 4.2 Oracle construction statistics
 
 Attempts-to-pass per cell from `attempts_log.jsonl` (A+B matrix, recipes
