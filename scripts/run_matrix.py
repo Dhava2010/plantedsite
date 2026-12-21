@@ -59,6 +59,9 @@ def main():
     p.add_argument("--units", type=int, default=None, metavar="K",
                    help="n_units override for task A (k-sweep: chance = "
                         "k/d scales with it; cells tag as taskA_kK_seedN)")
+    p.add_argument("--lambda-aux", type=float, default=None, metavar="L",
+                   help="flag-LM aux loss weight (LAMBDA_AUX ablation); "
+                        "cells tag as taskL_lam{L}_seedN")
     p.add_argument("--plant-freeze", default=None, metavar="SUBSTR",
                    help="finish_freeze substrings (applies to reform+finish "
                         "plant steps), e.g. in_proj,norm1,norm2,linear1")
@@ -119,6 +122,9 @@ def main():
         task_overrides.setdefault("D", {})["joint_xor"] = (args.joint == "on")
     if args.units is not None:
         task_overrides.setdefault("A", {})["n_units"] = args.units
+    if args.lambda_aux is not None:
+        for t in ("A", "B", "C"):
+            task_overrides.setdefault(t, {})["lambda_aux"] = args.lambda_aux
     if args.plant_freeze is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["finish_freeze"] = args.plant_freeze
@@ -140,6 +146,8 @@ def main():
                 cell_tag = f"task{task}_o{args.overlap}_seed{seed}"
             if task == "A" and args.units is not None:
                 cell_tag = f"taskA_k{args.units}_seed{seed}"
+            if args.lambda_aux is not None and task in ("A", "B", "C"):
+                cell_tag = f"task{task}_lam{args.lambda_aux}_seed{seed}"
             report_path = out_dir / f"{cell_tag}_report.json"
             start_ai = 0
             if report_path.exists() and not args.force and \

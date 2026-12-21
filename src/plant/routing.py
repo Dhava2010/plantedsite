@@ -82,7 +82,7 @@ def mask_z_grads(model, plant_layer, units, freeze=()):
         # anything else (the z-head) keeps its gradients
 
 
-def lm_step(model, opt, tokens, flags, aux_tgt):
+def lm_step(model, opt, tokens, flags, aux_tgt, lam=LAMBDA_AUX):
     """Phase 1 / interleave: token CE + auxiliary flag-LM loss (predict flag_{t-k}
     at the final layer, K task-defined outputs). The aux term makes flag-carrying
     part of the base task so LM gradients reward the plant's retrieval substrate
@@ -96,7 +96,7 @@ def lm_step(model, opt, tokens, flags, aux_tgt):
     l_aux = aux.shape[-1] * torch.nn.functional.binary_cross_entropy_with_logits(
         aux[:, 1:], aux_tgt[:, 1:]
     )
-    loss = l_tok + LAMBDA_AUX * l_aux
+    loss = l_tok + lam * l_aux
     loss.backward()
     torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
     opt.step()

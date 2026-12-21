@@ -45,6 +45,7 @@ class TrainConfig:
     steps_za: int = 500
     steps_zb: int = 6000
     steps_interleave: int = 11000  # v7: cycle-end LM was 1.585 at 9000; extra margin
+    lambda_aux: float = 1.0  # flag-LM aux loss weight (LAMBDA_AUX ablation)
     steps_finish: int = 1200  # polish at lm:plant = 1:4 — v7: 600 steps left site
                               #   at 0.8985 (miss by 0.0015) while LM sat at a
                               #   comfortable 1.40 held-out; spend the headroom
@@ -215,7 +216,8 @@ def train(cfg: TrainConfig) -> dict:
         tokens_np, flags_np, _ = next(gen)
         tokens = torch.from_numpy(tokens_np).to(device)
         flags = torch.from_numpy(flags_np).to(device)
-        l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
+        l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np),
+                lam=cfg.lambda_aux)
         lm_hist.append(l_lm)
         if step % 500 == 0:
             print(f"[lm ] step {step:4d}: lm={l_lm:.3f}", flush=True)
@@ -346,7 +348,8 @@ def train(cfg: TrainConfig) -> dict:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
+            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np),
+                lam=cfg.lambda_aux)
             lm_hist.append(l_lm)
         elif m == "a":
             fi = feat_counter % K
@@ -420,7 +423,8 @@ def train(cfg: TrainConfig) -> dict:
             tokens_np, flags_np, _ = next(gen)
             tokens = torch.from_numpy(tokens_np).to(device)
             flags = torch.from_numpy(flags_np).to(device)
-            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np))
+            l_lm = lm_step(model, opt, tokens, flags, aux_tensor(flags_np),
+                lam=cfg.lambda_aux)
             lm_hist.append(l_lm)
         else:
             fi = feat_counter % K
