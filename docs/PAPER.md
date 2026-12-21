@@ -318,6 +318,15 @@ estimates do not.
   failed 9 rotation attempts + 2.2× step inflation; joint steps passed on
   attempt 0); (d) an artifact-tagging bug overwrote two PASS cells with
   stale FAIL files — caught, cells honestly re-run, gate-guard added.
+- **k-sweep (unit-set size k=4 and k=16): both cells exhausted at 9
+  attempts across three recipes** (default, +extended, +pressure
+  `--interleave 16500`), bests **0.8949** (k=4, missed the gate by 0.005
+  on attempt0) and **0.7988** (k=16). The k=8-tuned recipe does not
+  transfer: with k=4 fewer units must be found *exactly* (balanced-acc
+  gate unchanged), with k=16 the selection problem doubles while chance
+  rises to 0.25 — neither is solvable by pressure alone. Reported as an
+  open construction problem, not hidden: 18 logged runs,
+  `results/matrix/attempts_log.jsonl` (`units` field).
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.
