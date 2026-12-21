@@ -54,6 +54,12 @@
     "composite_causal_f1": 0.9988
   },
   {
+    "method": "dict_intervention",
+    "site_f1": 0.375,
+    "direction_cosine": 0.0774,
+    "composite_causal_f1": 0.029
+  },
+  {
     "method": "pca(abstain)",
     "site_f1": 0.10875,
     "direction_cosine": 0.08851099999999999,

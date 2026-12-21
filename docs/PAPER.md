@@ -251,14 +251,30 @@ direction stays 0.68–0.96. Site information diffuses past the plant layer;
 sparsity-aware selection degrades gracefully, gradient-free direction
 estimates do not.
 
-## 5. Limitations
+## 5. Limitations & honest failure cases
 
 - Single architecture/width (4×64); no real-data tasks (by design — the claim
   is about localization ground truth, not downstream usefulness).
 - Random-chance row averaged over 100 draws; abstaining methods (PCA/SAE) are
-  scored on their single abstention draw.
-- Attempt statistics depend on MPS nondeterminism; CPU/other-device runs may
-  shift pass rates (reported per attempt regardless).
+  scored as the averaged chance row, not their single abstention draw.
+- Attempt statistics depend on MPS nondeterminism; same-seed-different-
+  outcome pairs appear in the ledger (B-s1 attempt1: 0.884 → 0.990) — CPU or
+  other-device runs may shift pass rates (reported per attempt regardless).
+- **Construction failures that shipped as findings:** (a) cycle-ratio
+  changes (lx for A, lxx for B) regressed cells and were reverted — the
+  "recipe grinding" closed with a proven structural limit (site asymptote
+  ~0.92 vs linear CE from cycled states); (b) a pure-plant finish after a
+  good reform *destroyed* site (0.91 → 0.68) while repairing CE that didn't
+  need repair; (c) feature rotation halved private-unit pressure (ρ=0
+  failed 9 rotation attempts + 2.2× step inflation; joint steps passed on
+  attempt 0); (d) an artifact-tagging bug overwrote two PASS cells with
+  stale FAIL files — caught, cells honestly re-run, gate-guard added.
+- **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
+  elastic-stability, intervention-repair (it *broke* a correct support),
+  DictionaryIntervention (chance-level). Six attempts, lasso holds.
+- D's ρ=0.5/1.0 cells used recipe variants (+50%/+100% pressure) that ρ=0
+  did not need (joint) — construction recipes differ per cell and are
+  recorded in each oracle JSON; the benchmark scores methods, not recipes.
 
 ## 6. Reproduction
 
