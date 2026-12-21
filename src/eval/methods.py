@@ -72,9 +72,14 @@ class RandomMethod:
 
 
 def score_claim(claim, oracle_units, planted_direction):
-    """Score one method claim against the oracle. Returns a flat dict."""
+    """Score one method claim against the oracle. Returns a flat dict.
+    composite_causal_f1 = site_f1 × max(0, direction_cosine) — the Day-4
+    headline number: a method must find BOTH the site and the direction
+    (chance ≈ 0.125×0.1 ≈ 0.01; oracle = 1.0)."""
+    s_f1 = site_f1(claim["site_units"], oracle_units)
+    d_cos = direction_cosine(claim["direction"], planted_direction)
     return {
-        "site_f1": round(site_f1(claim["site_units"], oracle_units), 4),
-        "direction_cosine": round(
-            direction_cosine(claim["direction"], planted_direction), 4),
+        "site_f1": round(s_f1, 4),
+        "direction_cosine": round(d_cos, 4),
+        "composite_causal_f1": round(s_f1 * max(0.0, d_cos), 4),
     }

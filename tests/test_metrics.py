@@ -68,9 +68,32 @@ def test_direction_zero_vector_safe():
     print("OK zero-vector direction returns 0 (no NaN)")
 
 
+def test_composite_causal_f1():
+    """Day-4 headline: composite = site F1 × max(0, direction cos)."""
+    perfect = score_claim({"site_units": list(ORACLE_UNITS),
+                           "direction": ORACLE_DIR.copy()},
+                          ORACLE_UNITS, ORACLE_DIR)
+    assert perfect["composite_causal_f1"] == 1.0, perfect
+    # right site, orthogonal direction -> composite must be 0 (site alone
+    # does not count as causal recovery)
+    bad_dir = np.zeros(D)
+    bad_dir[0] = 1.0  # disjoint support from ORACLE_DIR -> cos = 0
+    wrong = score_claim({"site_units": list(ORACLE_UNITS),
+                         "direction": bad_dir},
+                        ORACLE_UNITS, ORACLE_DIR)
+    assert wrong["composite_causal_f1"] == 0.0, wrong
+    # random claim: composite ~ chance product (0.125 × ~0.1 ≈ 0.013)
+    rnd = score_claim(RandomMethod(D, K, seed=3).propose(None),
+                      ORACLE_UNITS, ORACLE_DIR)
+    assert rnd["composite_causal_f1"] < 0.05, rnd
+    print(f"OK composite: perfect=1.0, wrong-direction=0.0, "
+          f"random={rnd['composite_causal_f1']:.4f}")
+
+
 if __name__ == "__main__":
     test_perfect_method_scores_one()
     test_partial_overlap_f1()
     test_random_method_at_chance()
     test_direction_zero_vector_safe()
+    test_composite_causal_f1()
     print("RESULT: ALL_PASS")
