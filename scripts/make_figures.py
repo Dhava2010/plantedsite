@@ -63,7 +63,12 @@ def attempts():
     # group per cell in chronological file order, index = run number
     cells = {}
     for r in rows:
-        cells.setdefault(f"{r['task']}-s{r['seed']}", []).append(r)
+        key = f"{r['task']}-s{r['seed']}"
+        if r["task"] == "D":
+            ov = r.get("overlap")
+            key = (f"taskD_o{ov}-s{r['seed']}" if ov is not None
+                   else "taskD-s0 (pre-ρ-field)")
+        cells.setdefault(key, []).append(r)
     fig, ax = plt.subplots(figsize=(9, 4.2))
     ylabels = []
     for i, (cell, xs) in enumerate(sorted(cells.items())):
