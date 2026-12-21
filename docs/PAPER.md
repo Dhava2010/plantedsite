@@ -121,6 +121,25 @@ selection nearly saturates the site metric but leaves a residual
 (0.875 on 3/8 combos) and consistent sub-unit direction error — the honest
 frontier for better methods.
 
+**Composite Causal-Recovery F1** (`results/composite_table.md`, 24 combos =
+12 cells × 2 layers) reorders the ladder by making direction count:
+
+| method | composite (mean) |
+|---|---|
+| oracle | 1.0000 |
+| **lasso_probe** | **0.8502** |
+| postselect_ridge | 0.8323 |
+| stability_ridge | 0.4924 |
+| ridge_topk | 0.4749 |
+| pca (non-abstain) | 0.3196 |
+| ablation_loo | 0.3152 |
+| attribution | 0.1985 |
+| fastica | 0.0367 |
+
+The composite exposes what site-F1 hid: **ablation's direction is too weak
+for causal recovery (0.315 despite 0.875–1.0 site)**, and lasso sets the
+bar to beat at **0.85** with a 0.15 gap to the oracle.
+
 ### 4.2 Oracle construction statistics
 
 Attempts-to-pass per cell from `attempts_log.jsonl` (A+B matrix, recipes
