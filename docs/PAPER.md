@@ -28,17 +28,32 @@ attempt statistics are reported, not hidden.
 
 ## 1. Introduction & Prior Art
 
-The claim we verified against fresh literature (2026-12): no existing benchmark
-plants a feature *inside a trained model* and scores both **site** (which
-units) and **direction** (which unit-space vector). Closest work:
+The claim we verified against fresh literature (2026-12-19/20, **refreshed
+2026-12-21 after the mid-week scoop check**): several works now plant known
+structure inside trained models — so the naive "nobody plants" framing is
+dead — but **no work scores unit-level site F1 *and* direction recovery for
+the diagnostic method family (probe / SAE / ICA / attribution / ablation)
+behind an LM-fidelity gate.** Closest work:
 
+- **Specialist Mediators (arXiv 2611.39963)** — nearest neighbor: plants
+  *heads* (3 of 408 components, via fine-tuning) in a synthetic transformer
+  and scores *patching-family* selection (Jaccard@k, AURC). No unit
+  granularity, no direction recovery, no probe family, no fidelity gate; its
+  own text notes planted sets contain suppressor latents (containment ≠
+  validated site).
+- **TopKLoRA planted circuits (arXiv 2610.32866)** — gradient routing
+  confines a backdoor to adapter *latents*; metric is circuit containment,
+  in parameter space, not activation-space site/direction for diagnostic
+  methods.
 - *From Isolation to Entanglement* (arXiv 2512.15134, ACL 2026): dataset-level
   syntactic labels, no planted-in-model ground truth, no site recovery scored.
 - ConceptLab / concept-vector work: vectors in activation space, not unit
   sites, and no causal-site contract.
-- Probing/diagnostic-benchmark literature: decodability ≠ localization.
+- Probing/diagnostic-benchmark literature (incl. MIB): decodability ≠
+  localization; ground truth in datasets, not planted computations.
 
-PlantedSite fills the (site × direction × trained-model) cell.
+PlantedSite fills the (unit-level site × direction × diagnostic family ×
+gated trained-model oracle) cell.
 
 ## 2. Benchmark Construction
 
