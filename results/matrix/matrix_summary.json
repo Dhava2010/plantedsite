@@ -3,12 +3,12 @@
     "task": "D",
     "seed": 0,
     "gate": "FAIL",
-    "site": 0.8376,
-    "layer0": 0.4987,
-    "heldout_lm_ce": 1.6146,
-    "z_loss": 0.276,
-    "seconds": 912.4,
-    "attempts_used": 6,
-    "train_seed": 50000
+    "site": 0.4899,
+    "layer0": 0.5139,
+    "heldout_lm_ce": 1.3564,
+    "z_loss": 0.69,
+    "seconds": 1228.1,
+    "attempts_used": 3,
+    "train_seed": 20000
   }
 ]
