@@ -90,6 +90,47 @@ def attempts():
     print(f"wrote figures/attempts.png ({len(cells)} cells, {len(rows)} runs)")
 
 
+def entanglement():
+    """Cross-site readout vs overlap rho (PAPER 4.4): 3 validated cells."""
+    import re
+    out_dir = ROOT / "results/matrix"
+    pts = []
+    for p in sorted(out_dir.glob("taskD_*_seed*_report.json")):
+        if p.name.startswith("legacy_"):
+            continue
+        r = json.loads(p.read_text())
+        if r.get("gate") != "PASS":
+            continue
+        m = re.search(r"_o([0-9.]+)_", p.name)
+        rho = float(m.group(1)) if m else None
+        if rho is None:
+            continue
+        cross = r.get("cross_site_probes") or {}
+        pts.append((rho, r["site_probe"]["balanced_acc"],
+                    cross.get("z0@S1"), cross.get("z1@S0")))
+    pts.sort()
+    if not pts:
+        print("no validated D cells for entanglement figure")
+        return
+    fig, ax = plt.subplots(figsize=(6.4, 4.2))
+    xs = [p[0] for p in pts]
+    ax.plot(xs, [p[2] for p in pts], "o-", c="#4C72B0", label="z0@S1")
+    ax.plot(xs, [p[3] for p in pts], "s--", c="#C44E52", label="z1@S0")
+    ax.plot(xs, [p[1] for p in pts], "^:", c="#2CA02C", label="own site (min)")
+    ax.axhline(0.5, ls=":", c="gray", label="chance (0.5)")
+    ax.set_xlabel("unit-set overlap ρ")
+    ax.set_ylabel("balanced accuracy")
+    ax.set_ylim(0.4, 1.05)
+    ax.set_xticks(xs)
+    ax.set_title("Entanglement: cross-site readout tracks overlap\n"
+                 "(all cells gate-PASS)")
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig(OUT / "entanglement.png", dpi=150)
+    print(f"wrote figures/entanglement.png ({len(pts)} validated cells)")
+
+
 if __name__ == "__main__":
     ladder()
     attempts()
+    entanglement()
