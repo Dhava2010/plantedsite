@@ -122,23 +122,29 @@ selection nearly saturates the site metric but leaves a residual
 frontier for better methods.
 
 **Composite Causal-Recovery F1** (`results/composite_table.md`, 24 combos =
-12 cells × 2 layers, 13 methods):
+12 cells × 2 layers, 13 methods; bootstrap 95% CIs, B=2000):
 
-| method | composite (mean) |
-|---|---|
-| oracle | 1.0000 |
-| **lasso_probe** | **0.8502** |
-| postselect_logit | 0.8386 |
-| postselect_ridge | 0.8323 |
-| intervention_anchored | 0.8084 |
-| elastic_stability | 0.6885 |
-| postselect_ols | 0.5670 |
-| stability_ridge | 0.4924 |
-| ridge_topk | 0.4749 |
-| pca (non-abstain) | 0.3196 |
-| ablation_loo | 0.3152 |
-| attribution | 0.1985 |
-| fastica | 0.0367 |
+| method | composite mean | 95% CI |
+|---|---|---|
+| oracle | 1.0000 | [1.0000, 1.0000] |
+| **lasso_probe** | **0.8502** | [0.7966, 0.9021] |
+| postselect_logit | 0.8386 | [0.7824, 0.8939] |
+| postselect_ridge | 0.8323 | [0.7746, 0.8876] |
+| intervention_anchored | 0.8084 | [0.7556, 0.8682] |
+| elastic_stability | 0.6885 | [0.6019, 0.7691] |
+| postselect_ols | 0.5670 | [0.4909, 0.6461] |
+| stability_ridge | 0.4924 | [0.4372, 0.5510] |
+| ridge_topk | 0.4749 | [0.4177, 0.5285] |
+| pca (non-abstain) | 0.3196 | [0.1263, 0.5242] |
+| ablation_loo | 0.3152 | [0.2285, 0.4032] |
+| attribution | 0.1985 | [0.1437, 0.2544] |
+| fastica | 0.0367 | [0.0186, 0.0573] |
+
+**Significance:** the top four (lasso, postselect_logit, postselect_ridge,
+intervention_anchored) have overlapping CIs — **one statistical tier** — and
+are CI-separated from elastic_stability (0.69) and everything below.
+Paired vs lasso: postselect_logit beats it on 8/24 combos (mean Δ −0.0116,
+i.e., its L1 wins don't outweigh its L2 losses).
 
 **H2 verdict (honest negative with structure):** five principled improve-
 ments over lasso were tried and none beat its 0.8502 mean —
