@@ -30,16 +30,28 @@ site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE �
 
 **Finding:** site selection is **method-limited, not information-limited** —
 naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
-and ablation selection reach 0.875–1.000 (13 cell-layer combos); a residual
+and ablation selection reach 0.875–1.000 (26 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
-**Entanglement (Task D, all three ρ validated):** cross-site probes z_i@S_j
-track overlap exactly — ρ=0: **0.49/0.53 = chance on a passing model** (no
-crosstalk, proven), ρ=0.5: 0.84/0.91, ρ=1.0: **0.917 ≡ own-site** (identity
-by construction). Constructing ρ=0 exposed a mechanism worth reporting:
-feature **rotation halves private-unit pressure** — joint plant steps (all
-features per step) passed ρ=0 on the first attempt where 9 rotation attempts
-+ 2.2× step inflation could not (the inflation did rescue ρ=1.0).
+**Composite Causal-Recovery F1** (site × direction, 14 methods × 26 combos,
+bootstrap 95% CIs): **lasso_probe 0.850 [0.80, 0.90]** leads a top tier of
+four statistically tied methods (postselect_logit 0.839, postselect_ridge
+0.832, intervention_anchored 0.808), all CI-separated from elastic and
+below; six principled attempts to beat lasso (refits, elastic+stability,
+intervention repair, σ(h·w) MLE, dictionary intervention) — **none beat it,
+and support selection, not direction, is the binding constraint from 0.85 →
+1.0.** The σ-MLE wins direction on correct supports (+0.055 on C-L1) but
+overfits where support errors dominate.
+
+**Entanglement (Task D):** cross-site probes z_i@S_j track overlap exactly
+— **ρ=0: chance on three independently-built passing models (mean 0.503 /
+0.517, own-site 0.936; ranges [0.492, 0.528]) — no crosstalk is a
+construction property, not one lucky model** (3/3 seeds validated);
+ρ=0.5: 0.84/0.91 and ρ=1.0: **0.917 ≡ own-site** (identity by construction),
+each 1/3 seeds (replication cells honestly exhausted at 9 attempts). The
+per-ρ construction rule: **joint plant steps for private units (ρ=0),
+rotation for shared units (ρ>0)** — rotation halves private-unit pressure
+while joint's simultaneous gradients conflict on shared rows.
 
 **Oracle construction** is a *validated search*: failing cells retrain at
 `seed+10000·k` until the gate passes, and **every attempt is logged**
