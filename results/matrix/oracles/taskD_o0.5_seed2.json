@@ -1128,33 +1128,33 @@
     ]
   ],
   "overlap": 0.5,
-  "site_fidelity_balanced_acc": 0.8275,
+  "site_fidelity_balanced_acc": 0.6177,
   "site_probes_per_feature": {
     "feature0": {
-      "balanced_acc": 0.8275,
-      "raw_acc": 0.8278
+      "balanced_acc": 0.6554,
+      "raw_acc": 0.6552
     },
     "feature1": {
-      "balanced_acc": 0.9916,
-      "raw_acc": 0.9917
+      "balanced_acc": 0.6177,
+      "raw_acc": 0.6179
     }
   },
   "cross_site_probes": {
-    "z0_at_S1": 0.6628,
-    "z1_at_S0": 0.7055
+    "z0_at_S1": 0.5476,
+    "z1_at_S0": 0.555
   },
   "leakage_probes": {
     "layer0": {
-      "balanced_acc": 0.5514,
-      "raw_acc": 0.5514
+      "balanced_acc": 0.5176,
+      "raw_acc": 0.5176
     },
     "layer1": {
-      "balanced_acc": 0.9931,
-      "raw_acc": 0.9931
+      "balanced_acc": 0.6651,
+      "raw_acc": 0.6651
     },
     "layer2": {
-      "balanced_acc": 0.9408,
-      "raw_acc": 0.9408
+      "balanced_acc": 0.5948,
+      "raw_acc": 0.5948
     }
   },
   "gate": "FAIL"
