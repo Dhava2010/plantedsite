@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PlantedSite — demo</title>
+<style>
+  :root { --fg:#e8e8ec; --mut:#9a9aa3; --acc:#6ea8fe; --ok:#4ade80; --bad:#f87171;
+          --card:#17171c; --bd:#2a2a31; }
+  body { background:#0e0e12; color:var(--fg); font:16px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;
+         max-width:920px; margin:0 auto; padding:32px 20px 80px; }
+  h1 { font-size:1.9em; margin:.2em 0; } h2 { margin-top:2.2em; border-bottom:1px solid var(--bd);
+       padding-bottom:.3em; } h3 { color:var(--acc); }
+  .mut { color:var(--mut); } .ok { color:var(--ok); } .bad { color:var(--bad); }
+  .card { background:var(--card); border:1px solid var(--bd); border-radius:10px;
+          padding:16px 20px; margin:14px 0; }
+  table { border-collapse:collapse; width:100%; font-size:.92em; margin:10px 0; }
+  th,td { border:1px solid var(--bd); padding:6px 10px; text-align:left; }
+  th { background:#1c1c22; } td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+  img { max-width:100%; border:1px solid var(--bd); border-radius:8px; background:#fff; margin:8px 0; }
+  code { background:#1c1c22; padding:1px 6px; border-radius:5px; font-size:.9em; }
+  .pill { display:inline-block; padding:1px 10px; border-radius:99px; font-size:.8em;
+          border:1px solid var(--bd); margin-right:6px; }
+  .pill.ok { border-color:var(--ok); color:var(--ok); } .pill.bad { border-color:var(--bad); color:var(--bad); }
+  .eq { font-family:ui-monospace,Menlo,monospace; background:#1c1c22; padding:8px 14px;
+        border-radius:8px; display:block; margin:8px 0; }
+</style>
+</head>
+<body>
+
+<h1>PlantedSite</h1>
+<p class="mut">A benchmark for <b>where</b> a known computation lives in a trained
+transformer, and <b>along which direction</b> — with ground truth, because the
+feature was <i>planted under gradient routing</i> during training.</p>
+<p>
+  <span class="pill ok">12/12 cells validated</span>
+  <span class="pill ok">control agreement 12/12</span>
+  <span class="pill ok">tests 15/15</span>
+  <span class="pill ok">make benchmark GREEN</span>
+  <span class="pill">44 logged training runs</span>
+</p>
+
+<h2>1. The claim</h2>
+<p>Probing benchmarks ask <i>can you decode X?</i> — decodability is not
+localization. PlantedSite scores two things separately against an oracle that
+exists because we chose where the gradient may write:</p>
+<ul>
+  <li><b>Site F1</b> — did the method pick the planted units? (chance = k/d = 0.125)</li>
+  <li><b>Direction cosine</b> — did it find the planted unit-space vector? (sign-invariant)</li>
+  <li><b>Composite Causal-Recovery F1</b> = site × max(0, direction) — both, or nothing.</li>
+</ul>
+<p class="mut">Gate per cell: site ≥ 0.90 · layer-0 leakage ≤ 0.75 · held-out LM CE ≤ 2.0
+(random LM ≈ 3.47). Failing cells retrain at <code>seed+10000·k</code> until they pass —
+every attempt logged, pass rate reported.</p>
+
+<h2>2. Construction (all numbers script-produced)</h2>
+<div class="card">
+<table>
+<tr><th>task</th><th>target z</th><th>structure</th><th>validated cells</th></tr>
+<tr><td>A</td><td>f<sub>t</sub> ⊕ f<sub>t−1</sub></td><td>two-stream XOR</td><td class="ok">3/3 (attempts 1,2,2)</td></tr>
+<tr><td>B</td><td>parity of 3 flags (t, t−1, t−2)</td><td>two-back chain</td><td class="ok">3/3 (attempts 3,6,8)</td></tr>
+<tr><td>C</td><td>fA<sub>t</sub> ⊕ fB<sub>t−1</sub></td><td>cross-stream, 2 embeddings</td><td class="ok">3/3 (attempt 1 each)</td></tr>
+<tr><td>D</td><td>twin XOR features</td><td>unit-set overlap ρ ∈ {0, .5, 1}</td><td class="ok">3/3 (joint / +50% / +100%)</td></tr>
+</table>
+<p class="mut">Why retries exist is itself a result: site storage and LM damage occupy the
+<b>same parameters</b> (measured: <code>linear1</code> ≈ +1.2 CE <i>and</i> the only
+site-climb driver for B) — from cycled states site asymptotes ≈ 0.92 while CE climbs
+linearly. Formation always reaches 1.000; the interleave equilibrium is a per-run lottery.</p>
+</div>
+
+<h2>3. The methods ladder</h2>
+<img src="../figures/methods_ladder.png" alt="methods ladder">
+<p class="mut">Naive probe-weight selection stalls at 0.50–0.75 site F1; sparsity-aware
+(lasso) and ablation selection reach 0.875–1.000 across 13 cell-layer combos —
+<b>the gap is method-limited, not information-limited.</b></p>
+
+<h3>Composite Causal-Recovery F1 (24 combos, bootstrap 95% CIs)</h3>
+<div class="card">
+<table>
+<tr><th>method</th><th class="num">mean</th><th class="num">95% CI</th></tr>
+<tr><td>oracle (ceiling)</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td></tr>
+<tr><td><b>lasso_probe</b></td><td class="num"><b>0.8502</b></td><td class="num">[0.7966, 0.9021]</td></tr>
+<tr><td>postselect_logit (σ(h·w) MLE)</td><td class="num">0.8386</td><td class="num">[0.7824, 0.8939]</td></tr>
+<tr><td>postselect_ridge</td><td class="num">0.8323</td><td class="num">[0.7746, 0.8876]</td></tr>
+<tr><td>intervention_anchored</td><td class="num">0.8084</td><td class="num">[0.7556, 0.8682]</td></tr>
+<tr><td>elastic_stability</td><td class="num">0.6885</td><td class="num">[0.6019, 0.7691]</td></tr>
+<tr><td>ridge_topk</td><td class="num">0.4749</td><td class="num">[0.4177, 0.5285]</td></tr>
+<tr><td>ablation_loo</td><td class="num">0.3152</td><td class="num">[0.2285, 0.4032]</td></tr>
+<tr><td>attribution</td><td class="num">0.1985</td><td class="num">[0.1437, 0.2544]</td></tr>
+<tr><td>dict_intervention</td><td class="num">0.0192</td><td class="num">[0.0126, 0.0269]</td></tr>
+</table>
+<p class="mut">Six principled attempts to beat lasso — refits, elastic-net, stability,
+intervention repair, σ-MLE, dictionary intervention — none beat 0.8502; the top four
+form one statistical tier. <b>Support selection, not direction, is the binding
+constraint</b> from 0.85 → 1.0.</p>
+</div>
+
+<h2>4. Entanglement (Task D)</h2>
+<img src="../figures/entanglement.png" alt="entanglement">
+<p class="mut">Cross-site readout tracks overlap exactly: ρ=0 at <b>chance on a passing
+model</b> (0.49/0.53 — no crosstalk, proven), ρ=0.5 partial (0.84/0.91),
+ρ=1.0 identity (0.917 ≡ own-site). Constructing ρ=0 exposed that feature
+<b>rotation halves private-unit pressure</b> — joint plant steps passed it on attempt 0
+where 9 rotation attempts + 2.2× step inflation could not.</p>
+
+<h2>5. The validation-retry ledger</h2>
+<img src="../figures/attempts.png" alt="attempt ledger">
+<p class="mut">Every green square ≥ 0.91, every red ✗ ≤ 0.90 — the gate doing its job,
+including the cell that hit exactly 0.900 and failed on the CE gate.</p>
+
+<h2>6. Reproduce</h2>
+<div class="card">
+<span class="eq">make benchmark&nbsp;&nbsp;<span class="mut"># tests + control agreement + summaries + figures (~1 min, CPU)</span></span>
+<span class="eq">make baselines&nbsp;&nbsp;&nbsp;<span class="mut"># re-run every cell×layer method table (~4 min, GPU)</span></span>
+<span class="eq">make full&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="mut"># full oracle matrix with validation-retry (~3 h, GPU)</span></span>
+<p class="mut">Environment: macOS + <code>/usr/bin/python3</code> (Python 3.9, torch 2.8 MPS).
+Every table in this demo is regenerated by <code>scripts/make_figures.py</code> from
+<code>results/</code> — no hand-typed numbers.</p>
+</div>
+
+<p class="mut" style="margin-top:40px">Generated from the repo at build time ·
+full writeup in <code>docs/PAPER.md</code> · experiment history in <code>NOTES.md</code>.</p>
+</body>
+</html>
