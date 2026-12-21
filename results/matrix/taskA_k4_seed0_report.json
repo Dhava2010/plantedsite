@@ -1,137 +1,137 @@
 {
   "device": "mps",
-  "seed": 20000,
+  "seed": 50000,
   "task": "A",
   "plant_layer": 1,
   "n_features": 1,
   "overlap": 0.0,
   "units": [
-    32,
-    46,
-    50,
-    57
+    1,
+    8,
+    10,
+    13
   ],
-  "train_seconds": 552.0,
-  "lm_phase_steps": 6000,
-  "lm_ce_at_boundary": 1.324,
+  "train_seconds": 547.1,
+  "lm_phase_steps": 5948,
+  "lm_ce_at_boundary": 1.299,
   "attn_diag_after_phase1": {
     "block0": {
-      "alpha_to_prev": 0.2126,
-      "alpha_to_prev2": 0.0905,
-      "alpha_to_self": 0.159,
+      "alpha_to_prev": 0.2104,
+      "alpha_to_prev2": 0.1012,
+      "alpha_to_self": 0.1674,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.2017,
-        0.2394,
-        0.1491,
-        0.2602
+        0.2233,
+        0.2296,
+        0.147,
+        0.2419
       ]
     },
     "block1": {
-      "alpha_to_prev": 0.9368,
-      "alpha_to_prev2": 0.0133,
-      "alpha_to_self": 0.0526,
+      "alpha_to_prev": 0.8556,
+      "alpha_to_prev2": 0.0182,
+      "alpha_to_self": 0.1243,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.8641,
-        0.9832,
-        0.919,
-        0.9809
+        0.9854,
+        0.969,
+        0.9764,
+        0.4917
       ]
     },
     "block2": {
-      "alpha_to_prev": 0.3004,
-      "alpha_to_prev2": 0.0819,
-      "alpha_to_self": 0.5271,
+      "alpha_to_prev": 0.2719,
+      "alpha_to_prev2": 0.0801,
+      "alpha_to_self": 0.529,
       "uniform": 0.0312,
       "per_head_prev": [
-        0.3183,
-        0.2491,
-        0.3422,
-        0.2919
+        0.2869,
+        0.2531,
+        0.2768,
+        0.2708
       ]
     }
   },
   "z2a_final": 0.0001,
-  "lm_loss_first20": 3.557,
-  "lm_loss_last20": 1.372,
-  "heldout_lm_ce": 1.3763,
-  "z_loss_last20": 0.6549,
+  "lm_loss_first20": 3.585,
+  "lm_loss_last20": 1.393,
+  "heldout_lm_ce": 1.3993,
+  "z_loss_last20": 0.6292,
   "site_probe": {
-    "balanced_acc": 0.5965,
-    "raw_acc": 0.5956
+    "balanced_acc": 0.6426,
+    "raw_acc": 0.6425
   },
   "site_probes_per_feature": {
     "feature0": {
-      "balanced_acc": 0.5965,
-      "raw_acc": 0.5956
+      "balanced_acc": 0.6426,
+      "raw_acc": 0.6425
     }
   },
   "cross_site_probes": {},
   "activation_stats": {
     "layer0": {
-      "max_abs": 6.957,
+      "max_abs": 6.612,
       "n_nonfinite": 0
     },
     "layer1": {
-      "max_abs": 8.81,
+      "max_abs": 15.343,
       "n_nonfinite": 0
     },
     "layer2": {
-      "max_abs": 9.408,
+      "max_abs": 12.953,
       "n_nonfinite": 0
     }
   },
   "flag_probes_per_layer": {
     "layer0": {
-      "flag_t": 0.9033,
+      "flag_t": 0.9795,
       "flag_prev": 1.0
     },
     "layer1": {
-      "flag_t": 0.7614,
+      "flag_t": 0.8374,
       "flag_prev": 1.0
     },
     "layer2": {
-      "flag_t": 0.6697,
-      "flag_prev": 0.9998
+      "flag_t": 0.7401,
+      "flag_prev": 1.0
     }
   },
   "leakage_probes_per_layer": {
     "layer0": {
-      "balanced_acc": 0.5055,
-      "raw_acc": 0.5055
+      "balanced_acc": 0.5021,
+      "raw_acc": 0.5021
     },
     "layer1": {
-      "balanced_acc": 0.5985,
-      "raw_acc": 0.5985
+      "balanced_acc": 0.6273,
+      "raw_acc": 0.6273
     },
     "layer2": {
-      "balanced_acc": 0.5443,
-      "raw_acc": 0.5443
+      "balanced_acc": 0.5702,
+      "raw_acc": 0.5702
     }
   },
   "leakage_per_feature": {
     "feature0": {
-      "layer0": 0.5055,
-      "layer1": 0.5985,
-      "layer2": 0.5443
+      "layer0": 0.5021,
+      "layer1": 0.6273,
+      "layer2": 0.5702
     }
   },
   "direction_cosine_per_layer": {
-    "layer0": 0.3179,
-    "layer1": 0.7564,
-    "layer2": 0.508
+    "layer0": -0.2901,
+    "layer1": 0.7143,
+    "layer2": 0.6023
   },
   "direction_cosine_per_feature": {
     "feature0": {
-      "layer0": 0.3179,
-      "layer1": 0.7564,
-      "layer2": 0.508
+      "layer0": -0.2901,
+      "layer1": 0.7143,
+      "layer2": 0.6023
     }
   },
-  "z_base_rate": 0.5019,
+  "z_base_rate": 0.5003,
   "gate": "FAIL",
   "gate_rule": "site balanced_acc >= 0.9 (min over 1 feature(s)) AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND heldout_lm_ce <= 2.0",
-  "attempt": 2,
-  "train_seed": 20000
+  "attempt": 5,
+  "train_seed": 50000
 }
