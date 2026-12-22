@@ -374,12 +374,14 @@ re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 
 **Every condition's range is separated from every other's — no overlap
 anywhere in the table.** The pattern holds on all five tasks: zeroing the
-planted units drops that feature's readout to chance (0.48–0.53) while
+planted units drops that feature's readout to chance (0.48–0.60) while
 equal-sized non-oracle masks leave it intact (0.91–1.00), and the
 **distribution-preserving scramble reproduces the collapse exactly**
-(0.50–0.51), ruling out "zeroing is OOD". On the two-feature task the
-intervention is **selective** — masking S0 destroys only z0 while z1
-stays at 0.92, and masking S1 mirrors it, in both intervention types.
+(0.49–0.51), ruling out "zeroing is OOD". On the two-feature task the
+intervention is **selective — and replicated across all three
+independently-built ρ=0 models** (seeds 0/1/2 × 5 stream seeds = 15
+draws: masking S0 kills z0 to 0.50–0.53 while z1 holds 0.90–0.98, and
+masking S1 mirrors it, in both intervention types on every model).
 The planted units are *necessary* for their own feature's readout and
 *irrelevant* to the other's: the site is a causal handle, not a
 decodable epiphenomenon. Outputs: `results/counterfactual_*.json`
