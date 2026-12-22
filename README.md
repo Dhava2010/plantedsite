@@ -53,6 +53,15 @@ per-ρ construction rule: **joint plant steps for private units (ρ=0),
 rotation for shared units (ρ>0)** — rotation halves private-unit pressure
 while joint's simultaneous gradients conflict on shared rows.
 
+**Causal interventions (the site is a handle, not a shadow):** zeroing the
+planted units drops their feature's readout to **chance on all four tasks**
+(A 0.985→0.501, B 0.995→0.490, C 0.974→0.508, D selective
+0.505/0.508 with the sibling feature intact at 0.90/0.95) while equal-sized
+non-oracle masks leave it intact (0.89–0.99, 10 draws); a
+**distribution-preserving value-scramble** reproduces the effect
+(0.50–0.51 vs controls 0.94–0.99), ruling out "zeroing is OOD". At L2 the
+footprint persists but diffuses (→0.55–0.63).
+
 **Oracle construction** is a *validated search*: failing cells retrain at
 `seed+10000·k` until the gate passes, and **every attempt is logged**
 (`results/matrix/attempts_log.jsonl`) — the pass rate is a reported
