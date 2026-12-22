@@ -25,7 +25,8 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > direction cosine jointly across cells** (never the stale ≥15pts-over-SAE).
 > Also measured: planting itself is a zero-sum (site storage ≡ CE damage in
 > `linear1`/write-rows), so oracle construction ships as validation-retry with
-> a logged attempt ledger (per-run pass ≈ 29% A+B, 100% C).
+> a logged attempt ledger (per-run pass ≈ 27% A+B over 22 runs,
+> 100% C).
 
 > **Day-4 empirical status (2026-12-22):** **H2's verdict is in — the bar
 > is NOT met: six principled attempts (ridge/OLS refits, elastic+stability,
