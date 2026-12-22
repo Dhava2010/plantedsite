@@ -103,7 +103,7 @@ Equivalents without make:
 
 ```bash
 /usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates (15 tests)
-/usr/bin/python3 scripts/check_control_agreement.py  # 17/17 cells, exit-0 evidence
+/usr/bin/python3 scripts/check_control_agreement.py  # 19/19 cells, exit-0 evidence
 /usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~5 s)
 ```
 

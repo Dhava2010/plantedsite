@@ -119,8 +119,8 @@ in `tests/test_metrics.py` (15 tests, green).
 evidence): on all 12 validated cells, C1 input flags readable at layer 0
 (0.91–1.00), C2 z at chance at layer 0 (0.49–0.56), C3 site readable
 (0.91–0.997), C4 no direction leak at layer 0 (−0.10–0.18), C5 site beats
-layer-0 z by ≥0.15 everywhere — **17/17 PASS** (every validated cell,
-including Task E and both λ-variants): the probe machinery reads
+layer-0 z by ≥0.15 everywhere — **19/19 PASS** (every validated cell,
+including all three Task-E seeds and both λ-variants): the probe machinery reads
 what should be readable and refuses what should not, so method scores are
 about the methods, not the measurement.
 

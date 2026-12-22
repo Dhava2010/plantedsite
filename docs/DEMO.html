@@ -32,8 +32,8 @@
 transformer, and <b>along which direction</b> — with ground truth, because the
 feature was <i>planted under gradient routing</i> during training.</p>
 <p>
-  <span class="pill ok">13/13 cells validated</span>
-  <span class="pill ok">control agreement 17/17</span>
+  <span class="pill ok">15/15 cells validated</span>
+  <span class="pill ok">control agreement 19/19</span>
   <span class="pill ok">tests 15/15</span>
   <span class="pill ok">make benchmark GREEN</span>
   <span class="pill">44 logged training runs</span>
@@ -60,7 +60,7 @@ every attempt logged, pass rate reported.</p>
 <tr><td>B</td><td>parity of 3 flags (t, t−1, t−2)</td><td>two-back chain</td><td class="ok">3/3 (attempts 3,6,8)</td></tr>
 <tr><td>C</td><td>fA<sub>t</sub> ⊕ fB<sub>t−1</sub></td><td>cross-stream, 2 embeddings</td><td class="ok">3/3 (attempt 1 each)</td></tr>
 <tr><td>D</td><td>twin XOR features</td><td>unit-set overlap ρ ∈ {0, .5, 1}</td><td class="ok">3/3 (joint / +50% / +100%)</td></tr>
-<tr><td>E</td><td>f<sub>t−1</sub> ⊕ f<sub>t−2</sub> (no t−0)</td><td>pure-memory retrieval</td><td class="ok">1/1 (attempt 0)</td></tr>
+<tr><td>E</td><td>f<sub>t−1</sub> ⊕ f<sub>t−2</sub> (no t−0)</td><td>pure-memory retrieval</td><td class="ok">3/3 (attempt 0 each)</td></tr>
 </table>
 <p class="mut">Why retries exist is itself a result: site storage and LM damage occupy the
 <b>same parameters</b> (measured: <code>linear1</code> ≈ +1.2 CE <i>and</i> the only
