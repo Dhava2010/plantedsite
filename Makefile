@@ -42,7 +42,8 @@ baselines:
 	$(PYTHON) scripts/make_figures.py
 
 benchmark: test control summary figures
-	@echo "BENCHMARK GREEN: tests + control agreement + summaries + figures"
+	$(PYTHON) scripts/check_tier.py
+	@echo "BENCHMARK GREEN: tests + control agreement + summaries + figures + tier"
 
 full:
 	$(PYTHON) scripts/run_matrix.py --tasks A,B --seeds 0,1,2 --force \
