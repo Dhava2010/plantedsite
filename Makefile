@@ -28,6 +28,7 @@ summary:
 
 figures:
 	$(PYTHON) scripts/make_figures.py
+	$(PYTHON) scripts/update_demo_table.py
 
 baselines:
 	@for T in taskA_seed0 taskA_seed1 taskA_seed2 taskB_seed0 taskB_seed1 \
