@@ -54,6 +54,8 @@ per-ρ construction rule: **joint plant steps for private units (ρ=0),
 rotation for shared units (ρ>0)** — rotation halves private-unit pressure
 while joint's simultaneous gradients conflict on shared rows.
 
+![Entanglement: decodability and necessity vs overlap](figures/entanglement.png)
+
 **Causal interventions (the site is a handle, not a shadow):** zeroing the
 planted units drops their feature's readout to **chance on all five tasks**
 (A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, E 0.992→0.603, D selective
@@ -65,6 +67,8 @@ reproduces the effect (0.50–0.51 vs controls 0.94–0.99), ruling out
 to 97% of clean (vs 71% for random-4) — the causal mass is concentrated
 where the probes look. At L2 the footprint persists but diffuses
 (→0.54–0.65).
+
+![Causal interventions and mass curves](figures/causal.png)
 
 **Oracle construction** is a *validated search*: failing cells retrain at
 `seed+10000·k` until the gate passes, and **every attempt is logged**
