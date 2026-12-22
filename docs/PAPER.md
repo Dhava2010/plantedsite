@@ -277,6 +277,28 @@ within [0.492, 0.528]) while own-site averages 0.936** — no crosstalk is a
 property of the construction, not one lucky model. The ρ dose-response
 (n=1 at 0.5/1.0) shows the readout climbing to 0.84/0.91 and 0.92/0.99.
 
+**Causal entanglement (`scripts/entanglement_intervention.py`, 5 stream
+seeds): decodability and necessity diverge in the entangled direction.**
+Splitting the masks at ρ>0 into SHARED units (S0∩S1) and PRIVATE units
+and intervening on each:
+
+| ρ | shared mask → z0 / z1 | private mask → own feature | own-site mask |
+|---|---|---|---|
+| 0.0 | (no shared units) | priv0→z0 0.50, priv1→z1 0.50 | kills own to 0.50–0.53, sibling intact |
+| 0.5 | **0.635 / 0.964** (z0 hurt, z1 spared) | priv0→z0 0.664; priv1→z1 **0.490** | S0→z0 0.487 (z1 0.959 intact); S1→z1 0.515 |
+| 1.0 | **0.502 / 0.503 (both die)** | (empty sets — no-op, = clean ✓) | identical to shared mask |
+
+At ρ=0.5 the shared units are **necessary for z0 but not for z1**
+(0.635 vs 0.964) — yet the decodability table shows z1 readable from S0
+at 0.909: **cross-decoding is partly epiphenomenal** (the signal is
+present in S0's values without S0 being load-bearing for z1), while
+own-site necessity holds on both sides. At ρ=1.0 shared = everything, so
+the shared mask kills both features identically (0.502/0.503) — causal
+identity, matching the decodable identity (0.917 ≡ own-site). The
+necessity curve therefore runs none → asymmetric → total across ρ,
+paralleling the decodability curve chance → partial → identity, with the
+ρ=0.5 asymmetry as the one place the two notions come apart.
+
 **Per-ρ construction rule (multi-seed replication):** the recipe that works
 depends on what the unit sets share — **joint plant steps (all features per
 step, unit-union mask) for ρ=0** where every unit is private and rotation
