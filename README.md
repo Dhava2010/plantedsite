@@ -94,7 +94,7 @@ results/          reports, oracles, models, baselines, attempts log
 ## Quickstart (M4 Mac, Python 3.9 with torch — use `/usr/bin/python3`)
 
 ```bash
-make benchmark     # ONE command: tests + control agreement + summaries + figures (~1 min, CPU)
+make benchmark     # ONE command: tests + control + summaries + figures + 4 claim guards (~1 min, CPU)
 make baselines     # re-run every cell×layer method table (~4 min, GPU)
 make full          # full oracle matrix with validation-retry (~3 h, GPU)
 make quick         # 1-minute plumbing run of the whole pipeline

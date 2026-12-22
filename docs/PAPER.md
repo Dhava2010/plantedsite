@@ -387,8 +387,9 @@ decodable epiphenomenon. Outputs: `results/counterfactual_*.json`
 (`scripts/causal_mass_curve.py`, 5 stream seeds): zero all k units, then
 restore m in probe-|w| order vs random order — on A, probe-order restores
 **0.950 at m=4 (97% of clean 0.985) while random-order reaches only
-0.698**; D mirrors (0.916 vs 0.691 at m=4); both converge at m=8 by
-construction. The recovery curve being *steeper under the probe's
+0.698**; the same gap holds on every task at m=4 (B 0.991 vs 0.936,
+C 0.914 vs 0.716, E 0.967 vs 0.832, D 0.916 vs 0.691), all converging at
+m=8 by construction. The recovery curve being *steeper under the probe's
 ordering* is the causal reading of §4.1: the support-selection methods
 work because the causal mass concentrates in units their scores rank
 first — selection quality and causal concentration are the same fact.
