@@ -23,7 +23,8 @@ score site F1, direction cosine, and their product (**Composite
 Causal-Recovery F1**) for 14 methods over 28 cell-layer combos with
 bootstrap CIs. Findings: (1) **site selection is method-limited, not
 information-limited** — naive probe-weight selection stalls at 0.50–0.75 F1
-while L1/ablation reach 0.875–1.000; (2) a tuned **L1 probe is an
+while L1/ablation reach 0.75–1.00 (0.875–1.000 on the original 13-combo
+ladder; full n=32 ranges: lasso [0.75, 1.00], ablation [0.50, 1.00]); (2) a tuned **L1 probe is an
 unusually strong baseline** — six principled attempts to beat its 0.850
 composite (refits, elastic+stability, intervention repair, σ-structured MLE,
 dictionary intervention) all fail, and **support selection, not direction,

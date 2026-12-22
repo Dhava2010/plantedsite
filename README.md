@@ -30,7 +30,8 @@ site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE �
 
 **Finding:** site selection is **method-limited, not information-limited** —
 naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
-and ablation selection reach 0.875–1.000 (28 cell-layer combos); a residual
+and ablation selection reach 0.75–1.00 (lasso: 0.875–1.000 on the
+original 13-combo ladder; full range over 32 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
 **Composite Causal-Recovery F1** (site × direction, 14 methods × 32 combos,
