@@ -84,6 +84,7 @@ with any target — sub-site probes are at chance *by construction*).
 | B | parity of 3 flags (`t, t-1, t-2`) | two-back retrieval chain |
 | C | `fA_t XOR fB_{t-1}` | cross-stream, 2 binary flag embeddings |
 | D | twin features (K=2), overlap ρ | entanglement diagnostic |
+| E | `f_{t-1} XOR f_{t-2}` (no t-0) | pure-memory retrieval, AUX_K=2 |
 
 **Planting.** Curriculum 2a (linear flag target) → 2b (z via gradient-routed
 write-paths only: `out_proj`/`linear2` rows → S*, embeddings masked) →
