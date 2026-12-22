@@ -338,18 +338,26 @@ clean activations, then zero unit rows at the plant layer and re-evaluate:
 | | zero random-k non-oracle (10 draws, mean [min]) | 0.9720 [0.9542] | — |
 | B seed0 | clean / **zero S** / random-k | 0.9953 / **0.4899** / 0.9948 [0.9940] | — |
 | C seed0 | clean / **zero S** / random-k | 0.9743 / **0.5080** / 0.9321 [0.8946] | — |
+| A seed0 | **scramble S** (values permuted) / scramble random-k | **0.5113** / 0.9709 | — |
 | D ρ=0 seed0 | clean | 0.9634 | 0.9477 |
 | | **zero S0** | **0.5046** | **0.8999 (intact)** |
 | | **zero S1** | **0.9494 (intact)** | **0.5083** |
 | | zero random-k (mean [min]) | 0.9498 [0.9105] | 0.8949 [0.7881] |
+| | **scramble S0 / S1** | **0.5037** / 0.9450 | 0.9022 / **0.5012** |
+| | scramble random-k | 0.9618 | 0.9414 |
 
 **The pattern holds on all four tasks:** zeroing the planted units drops
 that feature's readout to chance (0.49–0.51) while equal-sized non-oracle
 masks leave it intact (0.89–0.99), and on the two-feature task the
 intervention is **selective** — masking S0 destroys only z0 (to 0.505)
-while z1 survives at 0.90, and masking S1 mirrors it exactly. The planted
-units are *necessary* for their own feature's readout and *irrelevant* to
-the other's: the site is a causal handle, not a decodable epiphenomenon.
+while z1 survives at 0.90, and masking S1 mirrors it exactly. **A second,
+distribution-preserving intervention rules out the "zeroing is OOD"
+objection:** permuting the planted units' values across positions (marginal
+identical, position-code destroyed) also drops the readout to chance
+(A 0.511, D 0.504/0.501) while scrambling non-oracle units leaves it
+intact (0.94–0.97). The planted units are *necessary* for their own
+feature's readout and *irrelevant* to the other's: the site is a causal
+handle, not a decodable epiphenomenon.
 Outputs: `results/counterfactual_*.json` (one per cell).
 
 **At L2 (the layer after the plant) the footprint persists but

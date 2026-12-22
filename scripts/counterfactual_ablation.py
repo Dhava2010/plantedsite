@@ -111,6 +111,33 @@ def main():
     results["zero_random_mean"] = list(map(float, rand_mean))
     results["zero_random_min"] = list(map(float, rand_lo))
 
+    # VALUE-SCRAMBLE control (rules out the zeroing-is-OOD objection):
+    # permute each masked unit's values across positions — marginal
+    # distribution preserved exactly, position-specific code destroyed
+    def scramble(Xm, units, r):
+        X2 = Xm.copy()
+        for u in units:
+            X2[:, u] = X2[r.permutation(len(X2)), u]
+        return X2
+
+    for j, units in enumerate(unit_sets):
+        Xs = scramble(X, list(units), rng)
+        accs = [bal_acc(Y[:, jj], decision(Xs, w) > 0.5)
+                for jj, w in enumerate(probes)]
+        print(f"  {f'scramble S{j} (values permuted)':38s} " +
+              "  ".join(f"z{jj}={a:.4f}" for jj, a in enumerate(accs)))
+        results[f"scramble_S{j}"] = accs
+    oracle_union = set().union(*[set(map(int, u)) for u in unit_sets])
+    pick = rng.choice(d, size=k, replace=False)
+    while any(p in oracle_union for p in pick):
+        pick = rng.choice(d, size=k, replace=False)
+    Xr = scramble(X, list(pick), rng)
+    accs = [bal_acc(Y[:, jj], decision(Xr, w) > 0.5)
+            for jj, w in enumerate(probes)]
+    print(f"  {'scramble random-k (single draw)':38s} " +
+          "  ".join(f"z{jj}={a:.4f}" for jj, a in enumerate(accs)))
+    results["scramble_random"] = accs
+
     # verdict: selective causal effect
     print("\nVERDICT:")
     for j in range(K):
