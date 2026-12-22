@@ -238,7 +238,7 @@ training run in `attempts_log.jsonl`.
 **Totals (A+B, recipes A=lax / B=lx): 22 logged runs → 6/6 cells, per-run
 pass rate 6/22 ≈ 27%** (A: 5 runs/3 cells; B: 17 runs/3 cells — counted
 from `attempts_log.jsonl`, excluding the λ/k variant runs). C: 3/3 at
-attempt0 with plain defaults (0.971/0.952/0.936). The
+attempt0 with plain defaults (0.971/0.936/0.949 for seeds 0/1/2). The
 equilibrium-scatter finding: formation (2b) reaches 1.000 on every seed, but
 the *interleave equilibrium* varies run-to-run (MPS nondeterminism amplified
 over 11k steps — visible even as same-seed-different-outcome pairs in the
