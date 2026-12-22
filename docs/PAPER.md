@@ -400,6 +400,14 @@ decay together.
 
 - Single architecture/width (4×64); no real-data tasks (by design — the claim
   is about localization ground truth, not downstream usefulness).
+- **The leakage gate constrains the task suite:** every target must be
+  *non-linear in the current input flags* or it would be linearly readable
+  at layer 0 and fail the gate by construction (this is why the suite is
+  parity/XOR-flavored — a majority-of-3 target is linearly separable in the
+  flags, so z@L0 would be high and no majority cell could ever validate).
+  Linearly-separable-in-input targets are gate-impossible, not
+  construction-failed; a 5th task must be non-linear yet structurally
+  distinct (e.g. pure-memory XOR of t−1 ⊕ t−2 with no t−0 dependence).
 - Random-chance row averaged over 100 draws; abstaining methods (PCA/SAE) are
   scored as the averaged chance row, not their single abstention draw.
 - Attempt statistics depend on MPS nondeterminism; same-seed-different-
