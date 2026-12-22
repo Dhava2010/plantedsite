@@ -129,3 +129,6 @@
 {"cell": "taskA_d128_seed0", "task": "A", "seed": 0, "attempt": 3, "train_seed": 30000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.8503, "heldout_lm_ce": 1.2844, "seconds": 563.0}
 {"cell": "taskA_d128_seed0", "task": "A", "seed": 0, "attempt": 4, "train_seed": 40000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.6703, "heldout_lm_ce": 1.3229, "seconds": 584.1}
 {"cell": "taskA_d128_seed0", "task": "A", "seed": 0, "attempt": 5, "train_seed": 50000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.7238, "heldout_lm_ce": 1.2976, "seconds": 587.7}
+{"cell": "taskA_p2_seed0", "task": "A", "seed": 0, "attempt": 0, "train_seed": 0, "gate": "FAIL", "overlap": null, "units": null, "site": 0.5911, "heldout_lm_ce": 1.3691, "seconds": 543.8}
+{"cell": "taskA_p2_seed0", "task": "A", "seed": 0, "attempt": 1, "train_seed": 10000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.7446, "heldout_lm_ce": 1.4256, "seconds": 540.7}
+{"cell": "taskA_p2_seed0", "task": "A", "seed": 0, "attempt": 2, "train_seed": 20000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.7218, "heldout_lm_ce": 1.3932, "seconds": 536.0}
