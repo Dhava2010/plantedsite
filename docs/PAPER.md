@@ -263,6 +263,18 @@ From the recipe-search ablations (NOTES 2026-12-20, commits `456c1c6`–`7dfacc7
   state reaches 1.000 (2b). Hence validation-retry is not a hack but a
   consequence of the zero-sum.
 
+**The zero-sum as a trajectory** (`--snapshot-every 1100`,
+`scripts/trajectory_probe.py`, one A-seed0 run, PASSED at 0.984/1.325):
+probing snapshots through the interleave phase shows the trade in motion —
+step0 (post-formation) has **site 1.000 at held-out CE 4.37** (the plant
+works, the LM is destroyed), the interleave repairs CE violently (4.37 →
+1.61 by step1100) **while site crashes to 0.724**, then CE settles
+(1.61 → 1.26) as site wobbles 0.81–0.90 and re-climbs to 0.94 by step
+9900. Formation and LM health are therefore not just endpoint-competing
+but *sequentially* traded: **the site must survive its own CE repair**,
+which is exactly why the gate needs both numbers and why retries exist.
+![Site emergence during the interleave phase](../figures/trajectory.png)
+
 ### 4.4 Task D (entanglement) — COMPLETE, all three ρ validated
 
 ![Entanglement: decodability and necessity vs overlap](../figures/entanglement.png)

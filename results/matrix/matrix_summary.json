@@ -2,13 +2,13 @@
   {
     "task": "A",
     "seed": 0,
-    "gate": "FAIL",
-    "site": 0.7119,
-    "layer0": 0.5136,
-    "heldout_lm_ce": 1.3823,
-    "z_loss": 0.5719,
-    "seconds": 543.1,
-    "attempts_used": 6,
-    "train_seed": 50000
+    "gate": "PASS",
+    "site": 0.9839,
+    "layer0": 0.5346,
+    "heldout_lm_ce": 1.3251,
+    "z_loss": 0.0631,
+    "seconds": 550.7,
+    "attempts_used": 1,
+    "train_seed": 0
   }
 ]
