@@ -355,6 +355,8 @@ it there (`scripts/counterfactual_ablation.py`). Fit the gate probe on
 clean activations, then zero or scramble unit rows at the plant layer and
 re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 
+![Causal interventions and mass curves](../figures/causal.png)
+
 | cell (L1) | condition | z0 | z1 |
 |---|---|---|---|
 | A seed0 | clean | 0.9854 [0.9840, 0.9868] | — |

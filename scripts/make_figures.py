@@ -208,8 +208,65 @@ def composite_table():
     print(f"\nwrote results/composite_table.md ({len(rows)} methods)")
 
 
+def causal():
+    """Causal evidence figure: (a) intervention bars per task at L1
+    (clean / zero-S / scramble-S / random, mean ± range over 5 stream
+    seeds), (b) causal-mass recovery curves (probe-order vs random-order)."""
+    import numpy as np
+    tasks = [("A", "taskA_seed0"), ("B", "taskB_seed0"),
+             ("C", "taskC_seed0"), ("D", "taskD_o0.0_seed0"),
+             ("E", "taskE_seed0")]
+    conds = [("clean", "#2ca02c"), ("zero_S0", "#c44e52"),
+             ("scramble_S0", "#dd8452"), ("zero_random", "#4c72b0")]
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.4))
+
+    xs = np.arange(len(tasks))
+    width = 0.2
+    for ci, (cond, color) in enumerate(conds):
+        means, los, his = [], [], []
+        for _, tag in tasks:
+            p = ROOT / f"results/counterfactual_{tag}_L1.json"
+            if not p.exists():
+                means.append(np.nan); los.append(0); his.append(0); continue
+            j = json.loads(p.read_text())
+            m = float(j[cond]["mean"][0])  # feature-0's OWN readout (D: do
+            # not average the dead feature with the surviving sibling)
+            means.append(m)
+            los.append(m - float(np.min(j[cond]["min"])))
+            his.append(float(np.max(j[cond]["max"])) - m)
+        ax1.bar(xs + (ci - 1.5) * width, means, width, yerr=[los, his],
+                capsize=2, color=color, label=cond.replace("_", " "),
+                edgecolor="white", linewidth=0.4)
+    ax1.axhline(0.5, ls=":", c="gray")
+    ax1.set_xticks(xs)
+    ax1.set_xticklabels([t for t, _ in tasks])
+    ax1.set_ylabel("readout balanced acc")
+    ax1.set_ylim(0.4, 1.05)
+    ax1.set_title("Interventions at the plant layer (L1)\n"
+                  "mean ± range, 5 stream seeds")
+    ax1.legend(fontsize=8, ncol=2)
+
+    for label, tag in tasks:
+        p = ROOT / f"results/causal_mass_{tag}_L1.json"
+        if not p.exists():
+            continue
+        j = json.loads(p.read_text())
+        ms = list(range(len(j["probe_order"]["mean"])))
+        ax2.plot(ms, j["probe_order"]["mean"], "-", lw=1.8, label=f"{label} probe")
+        ax2.plot(ms, j["random_order"]["mean"], "--", lw=1.0, alpha=0.55)
+    ax2.set_xlabel("m planted units restored (of 8)")
+    ax2.set_ylabel("readout balanced acc")
+    ax2.set_ylim(0.4, 1.03)
+    ax2.set_title("Causal mass: solid = probe-order, dashed = random-order")
+    ax2.legend(fontsize=8, ncol=2)
+    fig.tight_layout()
+    fig.savefig(OUT / "causal.png", dpi=150)
+    print(f"wrote figures/causal.png ({len(tasks)} tasks)")
+
+
 if __name__ == "__main__":
     ladder()
     attempts()
     entanglement()
     composite_table()
+    causal()
