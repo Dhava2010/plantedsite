@@ -225,6 +225,7 @@ def main():
                                 tag_name=cell_tag)
                 with attempts_log.open("a") as fh:
                     fh.write(json.dumps({
+                        "cell": cell_tag,
                         "task": task, "seed": seed, "attempt": ai,
                         "train_seed": use_seed, "gate": report["gate"],
                         "overlap": args.overlap if task == "D" else None,
