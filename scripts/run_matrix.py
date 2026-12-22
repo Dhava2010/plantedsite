@@ -56,6 +56,9 @@ def main():
                         "better for rho>0 (shared units need temporal "
                         "separation), joint better for rho=0 (private units "
                         "need simultaneous pressure)")
+    p.add_argument("--plant-layer", type=int, default=None, metavar="L",
+                   help="plant_layer override (which layer receives the "
+                        "gradient-routed write; tags task{X}_pL{L}_seedN)")
     p.add_argument("--d-model", type=int, default=None, metavar="D",
                    help="d_model override (architecture scaling; k stays at"
                         " n_units so chance stays k/d; tags taskA_dD_seedN)")
@@ -128,6 +131,9 @@ def main():
     if args.d_model is not None:
         for t in ("A", "B", "C", "D", "E"):
             task_overrides.setdefault(t, {})["d_model"] = args.d_model
+    if args.plant_layer is not None:
+        for t in ("A", "B", "C", "D", "E"):
+            task_overrides.setdefault(t, {})["plant_layer"] = args.plant_layer
     if args.lambda_aux is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["lambda_aux"] = args.lambda_aux
@@ -154,6 +160,8 @@ def main():
                 cell_tag = f"taskA_k{args.units}_seed{seed}"
             if args.d_model is not None:
                 cell_tag = f"task{task}_d{args.d_model}_seed{seed}"
+            if args.plant_layer is not None:
+                cell_tag = f"task{task}_p{args.plant_layer}_seed{seed}"
             if args.lambda_aux is not None and task in ("A", "B", "C"):
                 cell_tag = f"task{task}_lam{args.lambda_aux}_seed{seed}"
             report_path = out_dir / f"{cell_tag}_report.json"
