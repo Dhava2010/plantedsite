@@ -41,10 +41,13 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > curve (probe top-4 restores 97% vs random 71%); (b) ρ=0 entanglement
 > replicated 3/3 seeds (cross-readout 0.503/0.517 vs own 0.936);
 > (c) Task E (pure-memory XOR) constructed attempt0 and holds both evidence
-> lines; (d) ablations: λ aux-loss load-bearing (dose-response), k≠8
-> recipe-doesn't-transfer (honest exhaustion), geometry does NOT predict
-> difficulty (ρ does); (e) control agreement 17/17, tests 15/15,
-> `make benchmark` GREEN.
+> lines; (d) ablations — the matrix is COMPLETE: λ aux-loss load-bearing
+> (dose-response), k≠8 AND d≠64 recipe-doesn't-transfer (honest
+> exhaustion; in both LM health is never the constraint — the site gate
+> is), geometry does NOT predict difficulty (ρ does);
+> (e) control agreement 19/19, tests 15/15,
+> `make benchmark` GREEN (now with 4 claim-class guards: tier, ledger,
+> entanglement, counterfactual).
 
 ## 2. Why this is novel (prior-art scan, 2026-12-19/20)
 
