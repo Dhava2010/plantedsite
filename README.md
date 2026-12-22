@@ -55,12 +55,15 @@ while joint's simultaneous gradients conflict on shared rows.
 
 **Causal interventions (the site is a handle, not a shadow):** zeroing the
 planted units drops their feature's readout to **chance on all four tasks**
-(A 0.985→0.501, B 0.995→0.490, C 0.974→0.508, D selective
-0.505/0.508 with the sibling feature intact at 0.90/0.95) while equal-sized
-non-oracle masks leave it intact (0.89–0.99, 10 draws); a
-**distribution-preserving value-scramble** reproduces the effect
-(0.50–0.51 vs controls 0.94–0.99), ruling out "zeroing is OOD". At L2 the
-footprint persists but diffuses (→0.55–0.63).
+(A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, D selective
+0.530/0.506 with the sibling feature intact at 0.92/0.89) while equal-sized
+non-oracle masks leave it intact (0.91–1.00, **5 stream seeds, every
+condition's range separated**); a **distribution-preserving value-scramble**
+reproduces the effect (0.50–0.51 vs controls 0.94–0.99), ruling out
+"zeroing is OOD". Restoring the probe's top-4 units brings the readout back
+to 97% of clean (vs 71% for random-4) — the causal mass is concentrated
+where the probes look. At L2 the footprint persists but diffuses
+(→0.54–0.65).
 
 **Oracle construction** is a *validated search*: failing cells retrain at
 `seed+10000·k` until the gate passes, and **every attempt is logged**
