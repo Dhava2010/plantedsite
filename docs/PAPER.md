@@ -300,6 +300,27 @@ direction stays 0.68–0.96. Site information diffuses past the plant layer;
 sparsity-aware selection degrades gracefully, gradient-free direction
 estimates do not.
 
+### 4.6 λ ablation — the flag-LM aux loss is load-bearing
+
+`LAMBDA_AUX` weights the auxiliary flag-LM term in `lm_step` (the v5/curriculum
+design choice that makes LM gradients *reward* the plant's retrieval
+substrate instead of suppressing it). Dose-response on A-seed0
+(`--lambda-aux`, all other recipe bits fixed):
+
+| λ | attempts | site balanced-acc | held-out CE | gate |
+|---|---|---|---|---|
+| 0.0 | 2 | 0.5643, 0.5060 | 1.294, 1.318 | FAIL |
+| 0.5 | 2 | 0.6629, 0.6126 | 1.306, 1.331 | FAIL |
+| 1.0 (default) | 1 | 0.9820 | 1.417 | **PASS** |
+| 2.0 | 1 | **0.9974** | **1.351** | **PASS (attempt0)** |
+
+Two findings: (1) **the aux term is necessary** — removing or halving it
+collapses site (0.98 → 0.51–0.66) while held-out CE barely moves (≈1.30),
+i.e. the loss is what carries site formation, not LM quality; (2) **λ=2.0
+dominates the default on both axes** (site +0.015, CE −0.066, pass at
+attempt0) — λ=1.0 was under-tuned. A B-task transfer check at λ=2.0 runs
+alongside this writeup; per-cell λ values are recorded in each oracle JSON.
+
 ## 5. Limitations & honest failure cases
 
 - Single architecture/width (4×64); no real-data tasks (by design — the claim

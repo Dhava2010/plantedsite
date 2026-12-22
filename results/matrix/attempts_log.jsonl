@@ -112,3 +112,8 @@
 {"task": "A", "seed": 0, "attempt": 6, "train_seed": 60000, "gate": "FAIL", "overlap": null, "units": 16, "site": 0.7988, "heldout_lm_ce": 1.3316, "seconds": 649.1}
 {"task": "A", "seed": 0, "attempt": 7, "train_seed": 70000, "gate": "FAIL", "overlap": null, "units": 16, "site": 0.5939, "heldout_lm_ce": 1.3352, "seconds": 640.7}
 {"task": "A", "seed": 0, "attempt": 8, "train_seed": 80000, "gate": "FAIL", "overlap": null, "units": 16, "site": 0.5461, "heldout_lm_ce": 1.3054, "seconds": 641.3}
+{"task": "A", "seed": 0, "attempt": 0, "train_seed": 0, "gate": "FAIL", "overlap": null, "units": null, "site": 0.5643, "heldout_lm_ce": 1.2942, "seconds": 549.8}
+{"task": "A", "seed": 0, "attempt": 1, "train_seed": 10000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.506, "heldout_lm_ce": 1.3183, "seconds": 516.7}
+{"task": "A", "seed": 0, "attempt": 0, "train_seed": 0, "gate": "FAIL", "overlap": null, "units": null, "site": 0.6629, "heldout_lm_ce": 1.3056, "seconds": 556.3}
+{"task": "A", "seed": 0, "attempt": 1, "train_seed": 10000, "gate": "FAIL", "overlap": null, "units": null, "site": 0.6126, "heldout_lm_ce": 1.3308, "seconds": 553.9}
+{"task": "A", "seed": 0, "attempt": 0, "train_seed": 0, "gate": "PASS", "overlap": null, "units": null, "site": 0.9974, "heldout_lm_ce": 1.3507, "seconds": 557.0}
