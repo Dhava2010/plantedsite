@@ -375,13 +375,15 @@ decodable epiphenomenon. Outputs: `results/counterfactual_*.json`
 (per-seed rows + summaries).
 
 **At L2 (the layer after the plant) the footprint persists but
-diffuses:** the same-coordinate mask drops the readout to 0.55–0.63
-(A 0.913→0.605, B 0.858→0.633, C 0.952→0.583, D selective
-0.547/0.567) versus random-masks at 0.82–0.94 — no longer *complete*
-destruction like L1's 0.49–0.51. This pairs mechanistically with §4.5:
-as site information diffuses past the plant layer, the same-coordinate
-causal handle weakens in step (kill fraction ≈100% at L1, ≈60–75% at
-L2) — decodability and causal necessity decay together.
+diffuses — CI-backed:** the same-coordinate mask drops the readout to
+0.54–0.65 (A 0.913→0.608 [0.604, 0.615], B 0.853→0.644 [0.633, 0.655],
+C 0.949→0.571 [0.564, 0.583], D selective 0.539/0.574) versus
+random-masks at 0.78–0.93 — no longer the *chance-level* destruction of
+L1 (0.48–0.53), but still fully separated from controls in every range.
+This pairs mechanistically with §4.5: as site information diffuses past
+the plant layer, the same-coordinate causal handle weakens in step (kill
+floor ≈0.50 at L1, ≈0.54–0.65 at L2) — decodability and causal necessity
+decay together.
 
 ## 5. Limitations & honest failure cases
 
