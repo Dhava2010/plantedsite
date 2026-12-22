@@ -325,6 +325,30 @@ So the dominance does **not** transfer: λ is a task-dependent knob (A's
 lax recipe benefits, B's lx recipe pays in CE), and **λ=1.0 stays the
 default**. Per-cell λ values are recorded in each oracle JSON.
 
+### 4.7 Counterfactual unit ablation — the site is *causal*, not just decodable
+
+Probes show the information is there; interventions show the model *uses*
+it there (`scripts/counterfactual_ablation.py`). Fit the gate probe on
+clean activations, then zero unit rows at the plant layer and re-evaluate:
+
+| cell (L1) | condition | z0 | z1 |
+|---|---|---|---|
+| A seed0 | clean | 0.9847 | — |
+| | **zero planted S** | **0.5011** (chance) | — |
+| | zero random-k non-oracle (10 draws, mean [min]) | 0.9720 [0.9542] | — |
+| D ρ=0 seed0 | clean | 0.9634 | 0.9477 |
+| | **zero S0** | **0.5046** | **0.8999 (intact)** |
+| | **zero S1** | **0.9494 (intact)** | **0.5083** |
+| | zero random-k (mean [min]) | 0.9498 [0.9105] | 0.8949 [0.7881] |
+
+**The intervention is feature-selective:** masking S0 destroys only z0's
+readout (to chance) while z1 survives at 0.90, and masking S1 mirrors it
+exactly — while masking an equal number of non-oracle units (10 draws)
+leaves both readouts intact. The planted units are *necessary* for their
+own feature's readout and *irrelevant* to the other's: the site is a
+causal handle, not a decodable epiphenomenon. Outputs:
+`results/counterfactual_*.json`.
+
 ## 5. Limitations & honest failure cases
 
 - Single architecture/width (4×64); no real-data tasks (by design — the claim
