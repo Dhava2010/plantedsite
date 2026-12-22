@@ -44,7 +44,8 @@ baselines:
 benchmark: test control summary figures
 	$(PYTHON) scripts/check_tier.py
 	$(PYTHON) scripts/check_ledger.py
-	@echo "BENCHMARK GREEN: tests + control agreement + summaries + figures + tier + ledger"
+	$(PYTHON) scripts/check_entanglement.py
+	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement"
 
 full:
 	$(PYTHON) scripts/run_matrix.py --tasks A,B --seeds 0,1,2 --force \
