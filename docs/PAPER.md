@@ -352,6 +352,15 @@ units are *necessary* for their own feature's readout and *irrelevant* to
 the other's: the site is a causal handle, not a decodable epiphenomenon.
 Outputs: `results/counterfactual_*.json` (one per cell).
 
+**At L2 (the layer after the plant) the footprint persists but
+diffuses:** the same-coordinate mask drops the readout to 0.55–0.63
+(A 0.913→0.605, B 0.858→0.633, C 0.952→0.583, D selective
+0.547/0.567) versus random-masks at 0.82–0.94 — no longer *complete*
+destruction like L1's 0.49–0.51. This pairs mechanistically with §4.5:
+as site information diffuses past the plant layer, the same-coordinate
+causal handle weakens in step (kill fraction ≈100% at L1, ≈60–75% at
+L2) — decodability and causal necessity decay together.
+
 ## 5. Limitations & honest failure cases
 
 - Single architecture/width (4×64); no real-data tasks (by design — the claim
