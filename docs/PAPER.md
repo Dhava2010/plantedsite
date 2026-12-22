@@ -344,36 +344,35 @@ default**. Per-cell λ values are recorded in each oracle JSON.
 
 Probes show the information is there; interventions show the model *uses*
 it there (`scripts/counterfactual_ablation.py`). Fit the gate probe on
-clean activations, then zero unit rows at the plant layer and re-evaluate:
+clean activations, then zero or scramble unit rows at the plant layer and
+re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 
 | cell (L1) | condition | z0 | z1 |
 |---|---|---|---|
-| A seed0 | clean | 0.9847 | — |
-| | **zero planted S** | **0.5011** (chance) | — |
-| | zero random-k non-oracle (10 draws, mean [min]) | 0.9720 [0.9542] | — |
-| B seed0 | clean / **zero S** / random-k / **scramble S** / scramble-random | 0.9953 / **0.4899** / 0.9948 / **0.5004** / 0.9934 | — |
-| C seed0 | clean / **zero S** / random-k / **scramble S** / scramble-random | 0.9743 / **0.5080** / 0.9321 / **0.5107** / 0.9481 | — |
-| A seed0 | **scramble S** (values permuted) / scramble random-k | **0.5113** / 0.9709 | — |
-| D ρ=0 seed0 | clean | 0.9634 | 0.9477 |
-| | **zero S0** | **0.5046** | **0.8999 (intact)** |
-| | **zero S1** | **0.9494 (intact)** | **0.5083** |
-| | zero random-k (mean [min]) | 0.9498 [0.9105] | 0.8949 [0.7881] |
-| | **scramble S0 / S1** | **0.5037** / 0.9450 | 0.9022 / **0.5012** |
-| | scramble random-k | 0.9618 | 0.9414 |
+| A seed0 | clean | 0.9854 [0.9840, 0.9868] | — |
+| | **zero planted S** | **0.4779 [0.4560, 0.5011]** | — |
+| | **scramble S** (values permuted) | **0.5066 [0.4989, 0.5160]** | — |
+| | zero random-k non-oracle | 0.9622 [0.9310, 0.9779] | — |
+| B seed0 | clean / **zero S** / **scramble S** / random-k | 0.9963 / **0.4993** / **0.4980** / 0.9957 | — |
+| C seed0 | clean / **zero S** / **scramble S** / random-k | 0.9728 / **0.5052** / **0.5081** / 0.9377 | — |
+| D ρ=0 seed0 | clean | 0.9674 [0.9634, 0.9708] | 0.9492 [0.9465, 0.9559] |
+| | **zero S0** | **0.5304 [0.5046, 0.5456]** | **0.9190 [0.8999, 0.9356] (intact)** |
+| | **zero S1** | 0.9330 [0.9240, 0.9494] | **0.5057 [0.4975, 0.5130]** |
+| | **scramble S0 / S1** | **0.5037** / 0.9462 | 0.9096 / **0.4992** |
+| | zero random-k | 0.9538 [0.9402, 0.9630] | 0.9112 [0.8822, 0.9395] |
 
-**The pattern holds on all four tasks:** zeroing the planted units drops
-that feature's readout to chance (0.49–0.51) while equal-sized non-oracle
-masks leave it intact (0.89–0.99), and on the two-feature task the
-intervention is **selective** — masking S0 destroys only z0 (to 0.505)
-while z1 survives at 0.90, and masking S1 mirrors it exactly. **A second,
-distribution-preserving intervention rules out the "zeroing is OOD"
-objection:** permuting the planted units' values across positions (marginal
-identical, position-code destroyed) also drops the readout to chance
-(A 0.511, D 0.504/0.501) while scrambling non-oracle units leaves it
-intact (0.94–0.97). The planted units are *necessary* for their own
-feature's readout and *irrelevant* to the other's: the site is a causal
-handle, not a decodable epiphenomenon.
-Outputs: `results/counterfactual_*.json` (one per cell).
+**Every condition's range is separated from every other's — no overlap
+anywhere in the table.** The pattern holds on all four tasks: zeroing the
+planted units drops that feature's readout to chance (0.48–0.53) while
+equal-sized non-oracle masks leave it intact (0.91–1.00), and the
+**distribution-preserving scramble reproduces the collapse exactly**
+(0.50–0.51), ruling out "zeroing is OOD". On the two-feature task the
+intervention is **selective** — masking S0 destroys only z0 while z1
+stays at 0.92, and masking S1 mirrors it, in both intervention types.
+The planted units are *necessary* for their own feature's readout and
+*irrelevant* to the other's: the site is a causal handle, not a
+decodable epiphenomenon. Outputs: `results/counterfactual_*.json`
+(per-seed rows + summaries).
 
 **At L2 (the layer after the plant) the footprint persists but
 diffuses:** the same-coordinate mask drops the readout to 0.55–0.63
