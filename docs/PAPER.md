@@ -1,7 +1,7 @@
 # PlantedSite: A Benchmark for Localizing and Orienting Planted Features in Trained Transformers
 
 *Working draft — every number below is produced by `scripts/` against artifacts in
-`results/`; re-run commands inline. Numbers marked ⏳ are pending matrix cells.*
+`results/`; re-run commands inline.*
 
 ## Abstract
 
@@ -227,7 +227,6 @@ A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
 | B-s0 | 3 | 2 | 0:F@0.900†, 1:F@0.665, 2:P@0.997 |
 | B-s1 | 6 | 5 | 0:F@0.522, 1:F@0.884, 2:F@0.675, 1:P@0.990‡, 2:F@0.832, 3:P@0.953 |
 | B-s2 | 8 | 7 | 0:F@0.836, 1:F@0.645, 2:F@0.544, 1:P@0.987‡, 2:F@0.577, 3:F@0.761, 4:F@0.664, 5:P@0.981 |
-| D-s0 ⏳ | (ρ=0 run in flight) | | 0:F@0.598, 1:F@0.840 |
 
 † B-s0 attempt0 hit site 0.900 but failed the CE gate — the fidelity contract
 catching the site/CE trade in the wild.
