@@ -42,9 +42,10 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > replicated 3/3 seeds (cross-readout 0.503/0.517 vs own 0.936);
 > (c) Task E (pure-memory XOR) constructed attempt0 and holds both evidence
 > lines; (d) ablations — the matrix is COMPLETE: λ aux-loss load-bearing
-> (dose-response), k≠8 AND d≠64 recipe-doesn't-transfer (honest
-> exhaustion; in both LM health is never the constraint — the site gate
-> is), geometry does NOT predict difficulty (ρ does);
+> (dose-response), and the three construction-regime axes k≠8 / d≠64 /
+> plant-layer≠1 ALL exhaust honestly (9/6/6 runs) with healthy CE —
+> **LM health is never the constraint, the site gate is**; geometry does
+> NOT predict difficulty (ρ does);
 > (e) control agreement 19/19, tests 15/15,
 > `make benchmark` GREEN (now with 4 claim-class guards: tier, ledger,
 > entanglement, counterfactual).
