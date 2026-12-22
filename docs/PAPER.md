@@ -336,18 +336,21 @@ clean activations, then zero unit rows at the plant layer and re-evaluate:
 | A seed0 | clean | 0.9847 | — |
 | | **zero planted S** | **0.5011** (chance) | — |
 | | zero random-k non-oracle (10 draws, mean [min]) | 0.9720 [0.9542] | — |
+| B seed0 | clean / **zero S** / random-k | 0.9953 / **0.4899** / 0.9948 [0.9940] | — |
+| C seed0 | clean / **zero S** / random-k | 0.9743 / **0.5080** / 0.9321 [0.8946] | — |
 | D ρ=0 seed0 | clean | 0.9634 | 0.9477 |
 | | **zero S0** | **0.5046** | **0.8999 (intact)** |
 | | **zero S1** | **0.9494 (intact)** | **0.5083** |
 | | zero random-k (mean [min]) | 0.9498 [0.9105] | 0.8949 [0.7881] |
 
-**The intervention is feature-selective:** masking S0 destroys only z0's
-readout (to chance) while z1 survives at 0.90, and masking S1 mirrors it
-exactly — while masking an equal number of non-oracle units (10 draws)
-leaves both readouts intact. The planted units are *necessary* for their
-own feature's readout and *irrelevant* to the other's: the site is a
-causal handle, not a decodable epiphenomenon. Outputs:
-`results/counterfactual_*.json`.
+**The pattern holds on all four tasks:** zeroing the planted units drops
+that feature's readout to chance (0.49–0.51) while equal-sized non-oracle
+masks leave it intact (0.89–0.99), and on the two-feature task the
+intervention is **selective** — masking S0 destroys only z0 (to 0.505)
+while z1 survives at 0.90, and masking S1 mirrors it exactly. The planted
+units are *necessary* for their own feature's readout and *irrelevant* to
+the other's: the site is a causal handle, not a decodable epiphenomenon.
+Outputs: `results/counterfactual_*.json` (one per cell).
 
 ## 5. Limitations & honest failure cases
 
