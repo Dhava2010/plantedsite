@@ -13,18 +13,33 @@ target computation was **planted under gradient routing** — the training
 procedure constrains where the target's gradient may write — so the site
 (units) and direction (unit-space vector) are known *by construction*, gated by
 a fidelity contract (site balanced-accuracy ≥ 0.90, layer-0 leakage ≤ 0.75,
-held-out LM CE ≤ 2.0 vs 3.47 random). On this ground truth we score site
-selection (F1) and direction recovery (sign-invariant cosine) for a ladder of
-methods. Our central finding: **site selection is method-limited rather than
-information-limited** — naive probe-weight selection reaches F1 0.50–0.75,
-while sparsity-aware (L1) and ablation-based selection reach **0.875–1.000**
-with direction cosine 0.845–0.988, yet a residual gap to the oracle and
-sub-unit direction error remain on most cells. We further characterize the
-**planting process itself as a zero-sum economy**: site storage and language-
-model damage occupy the same parameters (measured: `linear1` costs ≈ +1.2 CE
-and is the only driver of site climb for the 3-bit parity task; write-rows
-≈ +0.2), which forces a validation-retry construction of oracles whose
-attempt statistics are reported, not hidden.
+held-out LM CE ≤ 2.0 vs 3.47 random). **The site is causal, not just
+decodable:** zeroing the planted units drops their feature's readout to chance
+(0.49–0.51) on all four tasks while equal-sized non-oracle masks leave it
+intact, a distribution-preserving value-scramble reproduces the effect
+(rules out an out-of-distribution objection), and on a two-feature task the
+intervention is selective (mask S0 kills only z0; mask S1 mirrors it). We
+score site F1, direction cosine, and their product (**Composite
+Causal-Recovery F1**) for 14 methods over 26 cell-layer combos with
+bootstrap CIs. Findings: (1) **site selection is method-limited, not
+information-limited** — naive probe-weight selection stalls at 0.50–0.75 F1
+while L1/ablation reach 0.875–1.000; (2) a tuned **L1 probe is an
+unusually strong baseline** — six principled attempts to beat its 0.850
+composite (refits, elastic+stability, intervention repair, σ-structured MLE,
+dictionary intervention) all fail, and **support selection, not direction,
+is the binding constraint**; (3) **entanglement is a construction property:
+at unit-set overlap ρ=0 the cross-site readout sits at chance on three
+independently-built passing models** (mean 0.503/0.517 vs own-site 0.936),
+rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
+process is a measured zero-sum** — site storage and LM damage share
+parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
+forcing a validation-retry construction whose attempt statistics are
+reported (80+ logged runs), with ablations showing the flag-LM aux loss is
+load-bearing (site collapses without it) and the k=8 recipe does not
+transfer to k=4/16 (both exhausted at 9 attempts). Closest prior work
+plants heads or adapter latents and scores patching/containment; no work
+scores unit-level site + direction for the diagnostic method family behind
+an LM-fidelity gate.
 
 ## 1. Introduction & Prior Art
 
