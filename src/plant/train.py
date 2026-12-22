@@ -119,6 +119,9 @@ def task_module(cfg):
     if cfg.task == "D":
         from src.tasks import twin_sequence as taskD
         return taskD
+    if cfg.task == "E":
+        from src.tasks import memory_sequence as taskE
+        return taskE
     raise NotImplementedError(f"task {cfg.task!r} not implemented yet")
 
 

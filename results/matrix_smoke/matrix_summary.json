@@ -1,12 +1,14 @@
 [
   {
-    "task": "B",
-    "seed": 0,
+    "task": "E",
+    "seed": 99,
     "gate": "FAIL",
-    "site": 0.6507,
-    "layer0": 0.498,
-    "heldout_lm_ce": 3.4867,
-    "z_loss": 0.6222,
-    "seconds": 13.6
+    "site": 0.9541,
+    "layer0": 0.51,
+    "heldout_lm_ce": 3.3992,
+    "z_loss": 0.1676,
+    "seconds": 13.1,
+    "attempts_used": 1,
+    "train_seed": 99
   }
 ]
