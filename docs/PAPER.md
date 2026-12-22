@@ -129,6 +129,8 @@ about the methods, not the measurement.
 
 ### 4.1 Methods ladder (site selection)
 
+![Methods ladder: site F1 vs direction by method](../figures/methods_ladder.png)
+
 `/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1` (and every
 validated cell × {L1, L2}); results in `results/baselines/*.json`.
 
@@ -216,6 +218,8 @@ computation.
 
 ### 4.2 Oracle construction statistics
 
+![Validation-retry attempt ledger](../figures/attempts.png)
+
 Attempts-to-pass per cell from `attempts_log.jsonl` (A+B matrix, recipes
 A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
 
@@ -260,6 +264,8 @@ From the recipe-search ablations (NOTES 2026-12-20, commits `456c1c6`–`7dfacc7
   consequence of the zero-sum.
 
 ### 4.4 Task D (entanglement) — COMPLETE, all three ρ validated
+
+![Entanglement: decodability and necessity vs overlap](../figures/entanglement.png)
 
 Design: K=2 twin XOR features (independent iid streams), unit sets of
 controlled overlap ρ ∈ {0, 0.5, 1.0}; gate = min over features; cross-site
