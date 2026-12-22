@@ -45,7 +45,8 @@ benchmark: test control summary figures
 	$(PYTHON) scripts/check_tier.py
 	$(PYTHON) scripts/check_ledger.py
 	$(PYTHON) scripts/check_entanglement.py
-	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement"
+	$(PYTHON) scripts/check_counterfactual.py
+	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement + counterfactual"
 
 full:
 	$(PYTHON) scripts/run_matrix.py --tasks A,B --seeds 0,1,2 --force \
