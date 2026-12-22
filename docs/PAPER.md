@@ -317,9 +317,13 @@ substrate instead of suppressing it). Dose-response on A-seed0
 Two findings: (1) **the aux term is necessary** — removing or halving it
 collapses site (0.98 → 0.51–0.66) while held-out CE barely moves (≈1.30),
 i.e. the loss is what carries site formation, not LM quality; (2) **λ=2.0
-dominates the default on both axes** (site +0.015, CE −0.066, pass at
-attempt0) — λ=1.0 was under-tuned. A B-task transfer check at λ=2.0 runs
-alongside this writeup; per-cell λ values are recorded in each oracle JSON.
+dominates the default on both axes for A** (site +0.015, CE −0.066, pass at
+attempt0) — λ=1.0 was under-tuned *for A*. **Transfer check on B at λ=2.0:**
+passes at attempt2 (0.9986 / 1.601) — the *same* attempt count as B's λ=1.0
+pass (0.997 / 1.493), with marginally higher site but **worse CE (+0.108)**.
+So the dominance does **not** transfer: λ is a task-dependent knob (A's
+lax recipe benefits, B's lx recipe pays in CE), and **λ=1.0 stays the
+default**. Per-cell λ values are recorded in each oracle JSON.
 
 ## 5. Limitations & honest failure cases
 
