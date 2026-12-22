@@ -472,13 +472,22 @@ decay together.
 - **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
   6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
   0.850/0.670/0.724) — while held-out CE stays *better* than the base
-  config (1.26–1.32 vs 1.42). Both off-base axes (k≠8 and d≠64)
-  therefore resist construction under the current recipe, and in both
-  cases **LM health is never the constraint — the site gate is**,
-  consistent with the zero-sum account (the plant's write pressure per
-  unit dilutes as the layer widens or the unit set changes shape).
-  6 logged runs; the base configuration (d=64, k=8) remains the validated
-  operating point, which the benchmark's cells all use.
+  config (1.26–1.32 vs 1.42).
+- **Plant-layer position (route the write to layer 2 instead of 1):
+  exhausted at 6 attempts, best 0.7446** (0.591/0.745/0.722 then
+  0.712/0.669/0.712), CE 1.37–1.43 healthy.
+- **Construction regime (the consolidated finding):** across all three
+  off-base axes — k≠8, d≠64, plant layer≠1 — every cell exhausts its
+  attempt budget (9/6/6 runs) while held-out CE stays healthy or
+  *improves*, and every failure is the site gate alone. The recipe
+  constructs reliably only at the base configuration (d=64, k=8, L1),
+  which is where all validated cells live; **LM health is never the
+  constraint, site fidelity is** — consistent with the zero-sum account
+  (write pressure per unit dilutes as the layer widens, the unit set
+  changes shape, or the write moves off the layer whose activations the
+  aux-LM pressure rewards). Off-base construction is an open problem the
+  benchmark reports rather than hides (30 logged runs across the three
+  axes; `results/matrix/attempts_log.jsonl`).
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.
