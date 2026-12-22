@@ -284,7 +284,7 @@ and intervening on each:
 
 | ρ | shared mask → z0 / z1 | private mask → own feature | own-site mask |
 |---|---|---|---|
-| 0.0 | (no shared units) | priv0→z0 0.50, priv1→z1 0.50 | kills own to 0.50–0.53, sibling intact |
+| 0.0 | (no shared units — mask is an exact no-op = clean ✓) | priv0→z0 0.530, priv1→z1 0.506 | kills own to 0.50–0.53, sibling intact |
 | 0.5 | **0.635 / 0.964** (z0 hurt, z1 spared) | priv0→z0 0.664; priv1→z1 **0.490** | S0→z0 0.487 (z1 0.959 intact); S1→z1 0.515 |
 | 1.0 | **0.502 / 0.503 (both die)** | (empty sets — no-op, = clean ✓) | identical to shared mask |
 
