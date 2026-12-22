@@ -133,7 +133,8 @@ def entanglement():
         return [[M - lo for M, lo in zip([M_own, M_c01, M_c10][col], los)],
                 [hi - M for M, hi in zip([M_own, M_c01, M_c10][col], his)]]
 
-    fig, ax = plt.subplots(figsize=(6.8, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(11.5, 4.4))
+    ax, ax2 = axes[0], axes[1]
     xs = rhos
     ax.errorbar(xs, M_c01, yerr=rng_col(1), fmt="o-", color="#4C72B0",
                 capsize=4, label="z0@S1")
@@ -154,6 +155,41 @@ def entanglement():
     ax.set_title("Entanglement: cross-site readout tracks overlap\n"
                  f"(all cells gate-PASS, n={n_cells}; mean ± range per ρ)")
     ax.legend()
+    # --- right panel: NECESSITY (shared-unit mask) vs rho, from
+    # results/entanglement_intervention_*.json — the causal counterpart
+    import json as _json
+    iv_pts = {}
+    for p in sorted((ROOT / "results").glob(
+            "entanglement_intervention_taskD_*_L1.json")):
+        m = re.search(r"_o([0-9.]+)_", p.name)
+        if not m:
+            continue
+        rho = float(m.group(1))
+        j = _json.loads(p.read_text())
+        iv_pts.setdefault(rho, []).append(j["conditions"])
+    for rho in sorted(iv_pts):
+        zs = [c["zero_shared"]["mean"] for c in iv_pts[rho]]
+        m0 = sum(z[0] for z in zs) / len(zs)
+        m1 = sum(z[1] for z in zs) / len(zs)
+        ax2.plot([rho], [m0], "o", color="#c44e52", ms=9)
+        ax2.plot([rho], [m1], "s", color="#4c72b0", ms=9)
+        if rho == 0.5:  # asymmetry annotation
+            ax2.annotate("z0 hurt, z1 spared\n(cross-signal epiphenomenal)",
+                         (rho, (m0 + m1) / 2), textcoords="offset points",
+                         xytext=(10, -28), fontsize=8,
+                         arrowprops=dict(arrowstyle="->", lw=0.8))
+    ax2.plot([0.0, 0.5, 1.0], [0.967, 0.635, 0.502], "--", c="#c44e52",
+             lw=1, alpha=0.5)
+    ax2.plot([0.0, 0.5, 1.0], [0.949, 0.964, 0.503], "--", c="#4c72b0",
+             lw=1, alpha=0.5)
+    ax2.axhline(0.5, ls=":", c="gray")
+    ax2.set_xlabel("unit-set overlap ρ")
+    ax2.set_ylabel("readout after SHARED-unit mask")
+    ax2.set_ylim(0.4, 1.05)
+    from matplotlib.ticker import FixedLocator, FixedFormatter
+    ax2.xaxis.set_major_locator(FixedLocator([0.0, 0.5, 1.0]))
+    ax2.xaxis.set_major_formatter(FixedFormatter(["0.0", "0.5", "1.0"]))
+    ax2.set_title("Necessity: shared-unit mask kills z0 (red) / z1 (blue)")
     fig.tight_layout()
     fig.savefig(OUT / "entanglement.png", dpi=150)
     print(f"wrote figures/entanglement.png ({n_cells} validated cells, "
