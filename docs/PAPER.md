@@ -373,11 +373,13 @@ re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 | | zero random-k | 0.9538 [0.9402, 0.9630] | 0.9112 [0.8822, 0.9395] |
 
 **Every condition's range is separated from every other's — no overlap
-anywhere in the table.** The pattern holds on all five tasks: zeroing the
-planted units drops that feature's readout to chance (0.48–0.60) while
-equal-sized non-oracle masks leave it intact (0.91–1.00), and the
-**distribution-preserving scramble reproduces the collapse exactly**
-(0.49–0.51), ruling out "zeroing is OOD". On the two-feature task the
+anywhere in the table.** The pattern holds on all five tasks, and on
+**every validated L1 cell (15/15: A/B/C/E × seeds0-2, D ρ=0 × seeds0-2 —
+`scripts/aggregate_counterfactual.py`)**: zeroing and scrambling the
+planted units drops that feature's readout to 0.48–0.60 while equal-sized
+non-oracle masks leave it at 0.85–1.00 (at least 0.24 above the
+interventions even in the worst cell), and the scramble's exact-marginal
+collapse rules out "zeroing is OOD". On the two-feature task the
 intervention is **selective — and replicated across all three
 independently-built ρ=0 models** (seeds 0/1/2 × 5 stream seeds = 15
 draws: masking S0 kills z0 to 0.50–0.53 while z1 holds 0.90–0.98, and
