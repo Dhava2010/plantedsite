@@ -374,6 +374,17 @@ The planted units are *necessary* for their own feature's readout and
 decodable epiphenomenon. Outputs: `results/counterfactual_*.json`
 (per-seed rows + summaries).
 
+**Causal mass is concentrated, and probes rank it correctly**
+(`scripts/causal_mass_curve.py`, 5 stream seeds): zero all k units, then
+restore m in probe-|w| order vs random order — on A, probe-order restores
+**0.950 at m=4 (97% of clean 0.985) while random-order reaches only
+0.698**; D mirrors (0.916 vs 0.691 at m=4); both converge at m=8 by
+construction. The recovery curve being *steeper under the probe's
+ordering* is the causal reading of §4.1: the support-selection methods
+work because the causal mass concentrates in units their scores rank
+first — selection quality and causal concentration are the same fact.
+Outputs: `results/causal_mass_*.json`.
+
 **At L2 (the layer after the plant) the footprint persists but
 diffuses — CI-backed:** the same-coordinate mask drops the readout to
 0.54–0.65 (A 0.913→0.608 [0.604, 0.615], B 0.853→0.644 [0.633, 0.655],
