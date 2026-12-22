@@ -27,6 +27,24 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > `linear1`/write-rows), so oracle construction ships as validation-retry with
 > a logged attempt ledger (per-run pass ≈ 29% A+B, 100% C).
 
+> **Day-4 empirical status (2026-12-22):** **H2's verdict is in — the bar
+> is NOT met: six principled attempts (ridge/OLS refits, elastic+stability,
+> intervention-anchored repair, σ(h·w)-MLE postselect, dictionary
+> intervention) none beat lasso's 0.8502 composite** (top tier of four
+> statistically tied; support selection is the binding constraint 0.85→1.0)
+> — shipped as the structured negative §4.1/§4.7 of PAPER. Beyond the
+> registered hypotheses: (a) **the site is now causally validated** —
+> zero AND distribution-preserving scramble interventions drop the readout
+> to chance on all FIVE tasks (13 validated cells) with non-overlapping
+> 5-seed CIs, feature-selective on D, diffusing at L2, and a causal-mass
+> curve (probe top-4 restores 97% vs random 71%); (b) ρ=0 entanglement
+> replicated 3/3 seeds (cross-readout 0.503/0.517 vs own 0.936);
+> (c) Task E (pure-memory XOR) constructed attempt0 and holds both evidence
+> lines; (d) ablations: λ aux-loss load-bearing (dose-response), k≠8
+> recipe-doesn't-transfer (honest exhaustion), geometry does NOT predict
+> difficulty (ρ does); (e) control agreement 17/17, tests 15/15,
+> `make benchmark` GREEN.
+
 ## 2. Why this is novel (prior-art scan, 2026-12-19/20)
 
 | Work | What it has | What it lacks vs us |

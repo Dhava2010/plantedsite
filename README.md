@@ -33,7 +33,7 @@ naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
 and ablation selection reach 0.875–1.000 (28 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
-**Composite Causal-Recovery F1** (site × direction, 14 methods × 26 combos,
+**Composite Causal-Recovery F1** (site × direction, 14 methods × 28 combos,
 bootstrap 95% CIs): **lasso_probe 0.850 [0.80, 0.90]** leads a top tier of
 four statistically tied methods (postselect_logit 0.839, postselect_ridge
 0.832, intervention_anchored 0.808), all CI-separated from elastic and
@@ -103,7 +103,7 @@ Equivalents without make:
 
 ```bash
 /usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates (15 tests)
-/usr/bin/python3 scripts/check_control_agreement.py  # 12/12 cells, exit-0 evidence
+/usr/bin/python3 scripts/check_control_agreement.py  # 17/17 cells, exit-0 evidence
 /usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~5 s)
 ```
 
