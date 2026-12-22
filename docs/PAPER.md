@@ -68,6 +68,24 @@ behind an LM-fidelity gate.** Closest work:
 - Probing/diagnostic-benchmark literature (incl. MIB): decodability ≠
   localization; ground truth in datasets, not planted computations.
 
+- **The specified-mechanism family (must cite — ground truth by design,
+  not by planting):** *InterpBench* (Kwa & Garriga-Alonso, NeurIPS 2024:
+  semi-synthetic transformers **trained to encode known circuits**; circuit
+  node/edge AUROC), *TracrBench* (RASP-compiled transformers with
+  weight-level ground-truth mappings), and Bose's *Ground Truth for MI*
+  protocol (preprints 202611.3027: analytically-specified architectures —
+  Hopfield, SDM — compared by ACDC vs patching). In all three the
+  mechanism is **specified into the architecture or data compile**; in
+  PlantedSite it is **planted during ordinary LM training by constraining
+  only where the gradient may write**, with the rest of the network
+  untouched and a fidelity gate proving the LM survived. They score
+  circuit edges/nodes (component granularity); we score unit-level site
+  *and* direction for the diagnostic probe family, with an entanglement
+  axis and an LM-fidelity gate.
+- **GRAFT (arXiv 2610.17062, NeurIPS 2026)** — gradient routing applied
+  to *adapter* parameters for behavior removal (unlearning): routing as a
+  tool, not a localization benchmark; no site/direction scoring.
+
 PlantedSite fills the (unit-level site × direction × diagnostic family ×
 gated trained-model oracle) cell.
 
