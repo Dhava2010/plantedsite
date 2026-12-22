@@ -469,6 +469,16 @@ decay together.
   rises to 0.25 — neither is solvable by pressure alone. Reported as an
   open construction problem, not hidden: 18 logged runs,
   `results/matrix/attempts_log.jsonl` (`units` field).
+- **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
+  6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
+  0.850/0.670/0.724) — while held-out CE stays *better* than the base
+  config (1.26–1.32 vs 1.42). Both off-base axes (k≠8 and d≠64)
+  therefore resist construction under the current recipe, and in both
+  cases **LM health is never the constraint — the site gate is**,
+  consistent with the zero-sum account (the plant's write pressure per
+  unit dilutes as the layer widens or the unit set changes shape).
+  6 logged runs; the base configuration (d=64, k=8) remains the validated
+  operating point, which the benchmark's cells all use.
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.
