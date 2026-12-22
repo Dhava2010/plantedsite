@@ -216,3 +216,8 @@ def write_artifacts(out: dict, cfg, report: dict, out_dir, tag_seed=None,
                 "units": out["units"],
                 "unit_sets": out.get("unit_sets")},
                out_dir / "models" / f"{tag}.pt")
+    for st, sd in out.get("snapshots") or []:
+        torch.save({"model": sd, "step": st,
+                    "config": out["config"], "units": out["units"],
+                    "unit_sets": out.get("unit_sets")},
+                   out_dir / "models" / f"{tag}_snap{st}.pt")

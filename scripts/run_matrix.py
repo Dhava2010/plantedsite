@@ -56,6 +56,10 @@ def main():
                         "better for rho>0 (shared units need temporal "
                         "separation), joint better for rho=0 (private units "
                         "need simultaneous pressure)")
+    p.add_argument("--snapshot-every", type=int, default=None, metavar="N",
+                   help="save a model snapshot every N interleave steps "
+                        "(site-emergence trajectory; cell tags get a "
+                        "_snapN suffix so it never clobbers the base cell)")
     p.add_argument("--plant-layer", type=int, default=None, metavar="L",
                    help="plant_layer override (which layer receives the "
                         "gradient-routed write; tags task{X}_pL{L}_seedN)")
@@ -134,6 +138,9 @@ def main():
     if args.plant_layer is not None:
         for t in ("A", "B", "C", "D", "E"):
             task_overrides.setdefault(t, {})["plant_layer"] = args.plant_layer
+    if args.snapshot_every is not None:
+        for t in ("A", "B", "C", "D", "E"):
+            task_overrides.setdefault(t, {})["snapshot_every"] = args.snapshot_every
     if args.lambda_aux is not None:
         for t in ("A", "B", "C"):
             task_overrides.setdefault(t, {})["lambda_aux"] = args.lambda_aux
@@ -162,6 +169,8 @@ def main():
                 cell_tag = f"task{task}_d{args.d_model}_seed{seed}"
             if args.plant_layer is not None:
                 cell_tag = f"task{task}_p{args.plant_layer}_seed{seed}"
+            if args.snapshot_every is not None:
+                cell_tag += f"_snap{args.snapshot_every}"
             if args.lambda_aux is not None and task in ("A", "B", "C"):
                 cell_tag = f"task{task}_lam{args.lambda_aux}_seed{seed}"
             report_path = out_dir / f"{cell_tag}_report.json"

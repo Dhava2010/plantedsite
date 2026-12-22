@@ -46,6 +46,8 @@ class TrainConfig:
     steps_zb: int = 6000
     steps_interleave: int = 11000  # v7: cycle-end LM was 1.585 at 9000; extra margin
     lambda_aux: float = 1.0  # flag-LM aux loss weight (LAMBDA_AUX ablation)
+    snapshot_every: int = 0  # save a model snapshot every N interleave
+                             # steps (site-emergence trajectory; 0 = off)
     steps_finish: int = 1200  # polish at lm:plant = 1:4 — v7: 600 steps left site
                               #   at 0.8985 (miss by 0.0015) while LM sat at a
                               #   comfortable 1.40 held-out; spend the headroom
@@ -345,7 +347,11 @@ def train(cfg: TrainConfig) -> dict:
                               lr=cfg.lr_zh)
     feat_counter = 0
     print(f"[it ] starting interleave (cycle={cfg.cycle!r}, K={K})", flush=True)
+    snaps = []
     for step in range(cfg.steps_interleave):
+        if cfg.snapshot_every and step % cfg.snapshot_every == 0:
+            snaps.append((step, {k: v.detach().cpu().clone()
+                                 for k, v in model.state_dict().items()}))
         m = cfg.cycle[step % len(cfg.cycle)]
         if m == "l":
             tokens_np, flags_np, _ = next(gen)
@@ -451,6 +457,7 @@ def train(cfg: TrainConfig) -> dict:
           f"time={train_s:.0f}s", flush=True)
 
     return {
+        "snapshots": snaps,
         "model": model,
         "z_head": z_head,
         "z_heads": heads,
