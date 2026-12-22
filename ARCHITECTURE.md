@@ -30,7 +30,7 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > **Day-4 empirical status (2026-12-22):** **H2's verdict is in — the bar
 > is NOT met: six principled attempts (ridge/OLS refits, elastic+stability,
 > intervention-anchored repair, σ(h·w)-MLE postselect, dictionary
-> intervention) none beat lasso's 0.8502 composite** (top tier of four
+> intervention) none beat lasso's 0.8314 composite** (top tier of four
 > statistically tied; support selection is the binding constraint 0.85→1.0)
 > — shipped as the structured negative §4.1/§4.7 of PAPER. Beyond the
 > registered hypotheses: (a) **the site is now causally validated** —

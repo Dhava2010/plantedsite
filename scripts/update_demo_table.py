@@ -49,3 +49,17 @@ html = re.sub(re.escape(start) + r".*?" + re.escape(end),
 demo_path.write_text(html)
 print(f"updated docs/DEMO.html composite table "
       f"({len(rows) - 1} method rows) from results/composite_table.md")
+
+# PAPER's §4.1 table: same source, raw markdown inside PAPER-TABLE markers
+paper_path = ROOT / "docs/PAPER.md"
+paper = paper_path.read_text()
+pstart, pend = "<!-- PAPER-TABLE:BEGIN -->", "<!-- PAPER-TABLE:END -->"
+if pstart in paper:
+    # keep only the markdown table lines from the source md
+    md_table = "\n".join(l for l in md.splitlines()
+                         if l.strip().startswith("|")) + "\n"
+    paper = re.sub(re.escape(pstart) + r".*?" + re.escape(pend),
+                   pstart + "\n" + md_table + pend, paper, flags=re.S)
+    paper_path.write_text(paper)
+    print(f"updated docs/PAPER.md composite table "
+          f"({md_table.count(chr(10)) - 2} rows)")

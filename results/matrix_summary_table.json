@@ -272,5 +272,31 @@
     "overlap": 0.0,
     "seconds": 703.2,
     "cross": {}
+  },
+  {
+    "task": "E",
+    "seed": 1,
+    "gate": "PASS",
+    "site": 0.994,
+    "layer0": 0.5035,
+    "heldout_lm_ce": 1.7575,
+    "z_loss": 0.049,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 705.1,
+    "cross": {}
+  },
+  {
+    "task": "E",
+    "seed": 2,
+    "gate": "PASS",
+    "site": 0.9974,
+    "layer0": 0.5194,
+    "heldout_lm_ce": 1.8489,
+    "z_loss": 0.0205,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 695.7,
+    "cross": {}
   }
 ]

@@ -33,10 +33,10 @@ naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
 and ablation selection reach 0.875–1.000 (28 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
-**Composite Causal-Recovery F1** (site × direction, 14 methods × 28 combos,
-bootstrap 95% CIs): **lasso_probe 0.850 [0.80, 0.90]** leads a top tier of
-four statistically tied methods (postselect_logit 0.839, postselect_ridge
-0.832, intervention_anchored 0.808), all CI-separated from elastic and
+**Composite Causal-Recovery F1** (site × direction, 14 methods × 32 combos,
+bootstrap 95% CIs): **lasso_probe 0.831 [0.79, 0.87]** leads a top tier of
+four statistically tied methods (postselect_logit 0.813, postselect_ridge
+0.810, intervention_anchored 0.767), all CI-separated from elastic and
 below; six principled attempts to beat lasso (refits, elastic+stability,
 intervention repair, σ(h·w) MLE, dictionary intervention) — **none beat it,
 and support selection, not direction, is the binding constraint from 0.85 →

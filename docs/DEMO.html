@@ -74,28 +74,28 @@ linearly. Formation always reaches 1.000; the interleave equilibrium is a per-ru
 (lasso) and ablation selection reach 0.875–1.000 across 13 cell-layer combos —
 <b>the gap is method-limited, not information-limited.</b></p>
 
-<h3>Composite Causal-Recovery F1 (28 combos, bootstrap 95% CIs)</h3>
+<h3>Composite Causal-Recovery F1 (all combos, bootstrap 95% CIs)</h3>
 <div class="card"><!-- COMPOSITE-TABLE:BEGIN -->
 <table>
 <tr><th>method</th><th class="num">composite mean</th><th class="num">95% bootstrap CI (B=2000)</th><th class="num">n</th></tr>
-<tr><td>oracle(ceiling)</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">28</td></tr>
-<tr><td>lasso_probe</td><td class="num">0.8476</td><td class="num">[0.8013, 0.8918]</td><td class="num">28</td></tr>
-<tr><td>postselect_logit</td><td class="num">0.8315</td><td class="num">[0.7779, 0.8811]</td><td class="num">28</td></tr>
-<tr><td>postselect_ridge</td><td class="num">0.8271</td><td class="num">[0.7776, 0.8751]</td><td class="num">28</td></tr>
-<tr><td>intervention_anchored</td><td class="num">0.7946</td><td class="num">[0.7403, 0.8440]</td><td class="num">28</td></tr>
-<tr><td>elastic_stability</td><td class="num">0.6714</td><td class="num">[0.5898, 0.7492]</td><td class="num">28</td></tr>
-<tr><td>postselect_ols</td><td class="num">0.5762</td><td class="num">[0.5057, 0.6423]</td><td class="num">28</td></tr>
-<tr><td>stability_ridge</td><td class="num">0.4810</td><td class="num">[0.4309, 0.5375]</td><td class="num">28</td></tr>
-<tr><td>ridge_topk</td><td class="num">0.4659</td><td class="num">[0.4197, 0.5159]</td><td class="num">28</td></tr>
-<tr><td>ablation_loo</td><td class="num">0.3132</td><td class="num">[0.2366, 0.3968]</td><td class="num">28</td></tr>
-<tr><td>pca</td><td class="num">0.2843</td><td class="num">[0.1247, 0.4501]</td><td class="num">15</td></tr>
-<tr><td>attribution</td><td class="num">0.1889</td><td class="num">[0.1420, 0.2364]</td><td class="num">28</td></tr>
-<tr><td>fastica</td><td class="num">0.0316</td><td class="num">[0.0174, 0.0484]</td><td class="num">22</td></tr>
-<tr><td>dict_intervention</td><td class="num">0.0202</td><td class="num">[0.0131, 0.0281]</td><td class="num">28</td></tr>
+<tr><td>oracle(ceiling)</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">32</td></tr>
+<tr><td>lasso_probe</td><td class="num">0.8314</td><td class="num">[0.7900, 0.8740]</td><td class="num">32</td></tr>
+<tr><td>postselect_logit</td><td class="num">0.8125</td><td class="num">[0.7645, 0.8592]</td><td class="num">32</td></tr>
+<tr><td>postselect_ridge</td><td class="num">0.8095</td><td class="num">[0.7628, 0.8533]</td><td class="num">32</td></tr>
+<tr><td>intervention_anchored</td><td class="num">0.7674</td><td class="num">[0.7117, 0.8251]</td><td class="num">32</td></tr>
+<tr><td>elastic_stability</td><td class="num">0.6326</td><td class="num">[0.5578, 0.7098]</td><td class="num">32</td></tr>
+<tr><td>postselect_ols</td><td class="num">0.5625</td><td class="num">[0.5019, 0.6249]</td><td class="num">32</td></tr>
+<tr><td>stability_ridge</td><td class="num">0.4399</td><td class="num">[0.3800, 0.4989]</td><td class="num">32</td></tr>
+<tr><td>ridge_topk</td><td class="num">0.4291</td><td class="num">[0.3747, 0.4864]</td><td class="num">32</td></tr>
+<tr><td>ablation_loo</td><td class="num">0.2964</td><td class="num">[0.2316, 0.3670]</td><td class="num">32</td></tr>
+<tr><td>pca</td><td class="num">0.2495</td><td class="num">[0.1208, 0.3996]</td><td class="num">18</td></tr>
+<tr><td>attribution</td><td class="num">0.1804</td><td class="num">[0.1362, 0.2254]</td><td class="num">32</td></tr>
+<tr><td>fastica</td><td class="num">0.0334</td><td class="num">[0.0198, 0.0489]</td><td class="num">26</td></tr>
+<tr><td>dict_intervention</td><td class="num">0.0189</td><td class="num">[0.0127, 0.0261]</td><td class="num">32</td></tr>
 </table>
 <!-- COMPOSITE-TABLE:END -->
 <p class="mut">Six principled attempts to beat lasso — refits, elastic-net, stability,
-intervention repair, σ-MLE, dictionary intervention — none beat 0.8502; the top four
+intervention repair, σ-MLE, dictionary intervention — none beat 0.8314; the top four
 form one statistical tier. <b>Support selection, not direction, is the binding
 constraint</b> from 0.85 → 1.0.</p>
 </div>
