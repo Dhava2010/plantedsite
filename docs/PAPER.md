@@ -336,8 +336,8 @@ clean activations, then zero unit rows at the plant layer and re-evaluate:
 | A seed0 | clean | 0.9847 | — |
 | | **zero planted S** | **0.5011** (chance) | — |
 | | zero random-k non-oracle (10 draws, mean [min]) | 0.9720 [0.9542] | — |
-| B seed0 | clean / **zero S** / random-k | 0.9953 / **0.4899** / 0.9948 [0.9940] | — |
-| C seed0 | clean / **zero S** / random-k | 0.9743 / **0.5080** / 0.9321 [0.8946] | — |
+| B seed0 | clean / **zero S** / random-k / **scramble S** / scramble-random | 0.9953 / **0.4899** / 0.9948 / **0.5004** / 0.9934 | — |
+| C seed0 | clean / **zero S** / random-k / **scramble S** / scramble-random | 0.9743 / **0.5080** / 0.9321 / **0.5107** / 0.9481 | — |
 | A seed0 | **scramble S** (values permuted) / scramble random-k | **0.5113** / 0.9709 | — |
 | D ρ=0 seed0 | clean | 0.9634 | 0.9477 |
 | | **zero S0** | **0.5046** | **0.8999 (intact)** |
