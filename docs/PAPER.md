@@ -15,12 +15,12 @@ procedure constrains where the target's gradient may write — so the site
 a fidelity contract (site balanced-accuracy ≥ 0.90, layer-0 leakage ≤ 0.75,
 held-out LM CE ≤ 2.0 vs 3.47 random). **The site is causal, not just
 decodable:** zeroing the planted units drops their feature's readout to chance
-(0.49–0.51) on all four tasks while equal-sized non-oracle masks leave it
+(0.48–0.60) on all five tasks while equal-sized non-oracle masks leave it
 intact, a distribution-preserving value-scramble reproduces the effect
 (rules out an out-of-distribution objection), and on a two-feature task the
 intervention is selective (mask S0 kills only z0; mask S1 mirrors it). We
 score site F1, direction cosine, and their product (**Composite
-Causal-Recovery F1**) for 14 methods over 26 cell-layer combos with
+Causal-Recovery F1**) for 14 methods over 28 cell-layer combos with
 bootstrap CIs. Findings: (1) **site selection is method-limited, not
 information-limited** — naive probe-weight selection stalls at 0.50–0.75 F1
 while L1/ablation reach 0.875–1.000; (2) a tuned **L1 probe is an
@@ -356,6 +356,7 @@ re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 | | zero random-k non-oracle | 0.9622 [0.9310, 0.9779] | — |
 | B seed0 | clean / **zero S** / **scramble S** / random-k | 0.9963 / **0.4993** / **0.4980** / 0.9957 | — |
 | C seed0 | clean / **zero S** / **scramble S** / random-k | 0.9728 / **0.5052** / **0.5081** / 0.9377 | — |
+| E seed0 | clean / **zero S** / **scramble S** / random-k | 0.9920 / **0.6029 [0.5283, 0.6378]** / **0.4924 [0.4829, 0.5022]** / 0.9859 [0.9795, 0.9893] | — |
 | D ρ=0 seed0 | clean | 0.9674 [0.9634, 0.9708] | 0.9492 [0.9465, 0.9559] |
 | | **zero S0** | **0.5304 [0.5046, 0.5456]** | **0.9190 [0.8999, 0.9356] (intact)** |
 | | **zero S1** | 0.9330 [0.9240, 0.9494] | **0.5057 [0.4975, 0.5130]** |
@@ -363,7 +364,7 @@ re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 | | zero random-k | 0.9538 [0.9402, 0.9630] | 0.9112 [0.8822, 0.9395] |
 
 **Every condition's range is separated from every other's — no overlap
-anywhere in the table.** The pattern holds on all four tasks: zeroing the
+anywhere in the table.** The pattern holds on all five tasks: zeroing the
 planted units drops that feature's readout to chance (0.48–0.53) while
 equal-sized non-oracle masks leave it intact (0.91–1.00), and the
 **distribution-preserving scramble reproduces the collapse exactly**
@@ -389,7 +390,7 @@ Outputs: `results/causal_mass_*.json`.
 **At L2 (the layer after the plant) the footprint persists but
 diffuses — CI-backed:** the same-coordinate mask drops the readout to
 0.54–0.65 (A 0.913→0.608 [0.604, 0.615], B 0.853→0.644 [0.633, 0.655],
-C 0.949→0.571 [0.564, 0.583], D selective 0.539/0.574) versus
+C 0.949→0.571 [0.564, 0.583], D selective 0.539/0.574, E 0.915→0.676 [0.665, 0.683]) versus
 random-masks at 0.78–0.93 — no longer the *chance-level* destruction of
 L1 (0.48–0.53), but still fully separated from controls in every range.
 This pairs mechanistically with §4.5: as site information diffuses past

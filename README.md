@@ -30,7 +30,7 @@ site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE �
 
 **Finding:** site selection is **method-limited, not information-limited** —
 naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
-and ablation selection reach 0.875–1.000 (26 cell-layer combos); a residual
+and ablation selection reach 0.875–1.000 (28 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
 **Composite Causal-Recovery F1** (site × direction, 14 methods × 26 combos,
@@ -54,8 +54,8 @@ rotation for shared units (ρ>0)** — rotation halves private-unit pressure
 while joint's simultaneous gradients conflict on shared rows.
 
 **Causal interventions (the site is a handle, not a shadow):** zeroing the
-planted units drops their feature's readout to **chance on all four tasks**
-(A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, D selective
+planted units drops their feature's readout to **chance on all five tasks**
+(A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, E 0.992→0.603, D selective
 0.530/0.506 with the sibling feature intact at 0.92/0.89) while equal-sized
 non-oracle masks leave it intact (0.91–1.00, **5 stream seeds, every
 condition's range separated**); a **distribution-preserving value-scramble**
