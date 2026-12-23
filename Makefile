@@ -48,7 +48,26 @@ benchmark: test control summary figures
 	$(PYTHON) scripts/check_counterfactual.py
 	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement + counterfactual"
 
+# Reproduce the full validated matrix. Skip semantics: an existing PASS is
+# never retrained, an exhausted cell (attempt >= max) auto-skips, so on this
+# machine it verifies fast and on a fresh clone it reconstructs everything.
+# Recipes match how each cell was originally built (PAPER 4.4 per-rho rule:
+# joint for rho=0, rotation for rho>0). Ablation variants (lambda/k/d/
+# layer/snapshot) are documented separately and not part of `full`.
 full:
-	$(PYTHON) scripts/run_matrix.py --tasks A,B --seeds 0,1,2 --force \
-	  --cycle A=lax --cycle B=lx --max-attempts 3 --out results/matrix
-	$(PYTHON) scripts/run_matrix.py --tasks C --seeds 0,1,2 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks A --seeds 0,1,2 \
+	  --cycle A=lax --max-attempts 3 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks B --seeds 0,1,2 \
+	  --cycle B=lx --max-attempts 3 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks C --seeds 0,1,2 \
+	  --max-attempts 3 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks E --seeds 0,1,2 \
+	  --max-attempts 3 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
+	  --overlap 0.0 --max-attempts 9 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
+	  --overlap 0.5 --joint off --max-attempts 9 --out results/matrix
+	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
+	  --overlap 1.0 --joint off --max-attempts 9 --out results/matrix
+	$(MAKE) baselines
+	$(MAKE) benchmark
