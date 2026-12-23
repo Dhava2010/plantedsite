@@ -56,6 +56,10 @@ def main():
                         "better for rho>0 (shared units need temporal "
                         "separation), joint better for rho=0 (private units "
                         "need simultaneous pressure)")
+    p.add_argument("--allow-fail", action="store_true",
+                   help="exit 0 even when some cells are FAIL/exhausted — "
+                        "for reproduction runs where honest exhaustion is "
+                        "an expected outcome (make full)")
     p.add_argument("--snapshot-every", type=int, default=None, metavar="N",
                    help="save a model snapshot every N interleave steps "
                         "(site-emergence trajectory; cell tags get a "
@@ -282,7 +286,7 @@ def main():
     print(json.dumps(rows, indent=2))
     n_pass = sum(r["gate"] == "PASS" for r in rows)
     print(f"MATRIX: {n_pass}/{len(rows)} PASS")
-    sys.exit(0 if n_pass == len(rows) else 1)
+    sys.exit(0 if (n_pass == len(rows) or args.allow_fail) else 1)
 
 
 if __name__ == "__main__":

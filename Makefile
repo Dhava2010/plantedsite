@@ -56,18 +56,18 @@ benchmark: test control summary figures
 # layer/snapshot) are documented separately and not part of `full`.
 full:
 	$(PYTHON) scripts/run_matrix.py --tasks A --seeds 0,1,2 \
-	  --cycle A=lax --max-attempts 3 --out results/matrix
+	  --cycle A=lax --max-attempts 3 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks B --seeds 0,1,2 \
-	  --cycle B=lx --max-attempts 3 --out results/matrix
+	  --cycle B=lx --max-attempts 3 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks C --seeds 0,1,2 \
-	  --max-attempts 3 --out results/matrix
+	  --max-attempts 3 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks E --seeds 0,1,2 \
-	  --max-attempts 3 --out results/matrix
+	  --max-attempts 3 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
-	  --overlap 0.0 --max-attempts 9 --out results/matrix
+	  --overlap 0.0 --max-attempts 9 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
-	  --overlap 0.5 --joint off --max-attempts 9 --out results/matrix
+	  --overlap 0.5 --joint off --max-attempts 9 --out results/matrix --allow-fail
 	$(PYTHON) scripts/run_matrix.py --tasks D --seeds 0,1,2 \
-	  --overlap 1.0 --joint off --max-attempts 9 --out results/matrix
+	  --overlap 1.0 --joint off --max-attempts 9 --out results/matrix --allow-fail
 	$(MAKE) baselines
 	$(MAKE) benchmark

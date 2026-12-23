@@ -43,8 +43,8 @@ for line in (ROOT / "results/matrix/attempts_log.jsonl").read_text().splitlines(
     if r.get("units") is not None:      # k-variant
         continue
     if "cell" in r:                     # new rows: trust the tag
-        if not r["cell"].startswith(f"task{r['task']}_seed"):
-            continue                    # lam-tagged variant
+        if not re.fullmatch(rf"task{r['task']}_seed\d+", r["cell"]):
+            continue                    # lam/k/d/p/snap variant cell
     else:                               # legacy rows: known-variant sites
         if round(r["site"], 3) in LAMBDA_VARIANT_SITES.get((r["task"], r["seed"]), set()):
             continue
