@@ -40,6 +40,13 @@ feature was <i>planted under gradient routing</i> during training.</p>
 </p>
 
 <h2>1. The claim</h2>
+<p class="mut" style="border-left:2px solid var(--accent);padding-left:12px">
+<b>Ground truth by planting, not specification.</b> InterpBench/TracrBench
+compile the mechanism into the architecture; PlantedSite <i>plants</i> it
+during ordinary LM training by constraining only where the gradient may
+write — the rest of the network is untouched, and a fidelity gate proves
+the LM survived. Unit-level site <i>and</i> direction, for the diagnostic
+probe family, with an entanglement axis.</p>
 <p>Probing benchmarks ask <i>can you decode X?</i> — decodability is not
 localization. PlantedSite scores two things separately against an oracle that
 exists because we chose where the gradient may write:</p>
