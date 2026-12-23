@@ -535,9 +535,27 @@ decay together.
 ## 6. Reproduction
 
 ```bash
-/usr/bin/python3 -m pytest tests/ -q            # data-truth + metric suites
-/usr/bin/python3 scripts/run_matrix.py --tasks A,B --seeds 0,1,2 \
-    --cycle A=lax --cycle B=lx --max-attempts 3   # oracle matrix (~3h)
-/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1   # methods ladder
-/usr/bin/python3 scripts/summarize_matrix.py       # results table
+make benchmark        # tests + control agreement + summaries + figures
+                      #   + tier/ledger/entanglement/counterfactual guards
+make full             # all five tasks with the per-ρ construction recipes
+                      #   (fresh clone ~3 h GPU; existing checkout skips
+                      #   PASS/exhausted cells in ~5 min)
 ```
+
+**Three-layer verification, all performed on this artifact:**
+
+1. **Fresh `git clone` → `make benchmark` exits 0** — 15 tests, control
+   agreement, all summaries and figures regenerated from committed
+   results, all four claim guards passing (no `.pt` files needed).
+2. **`make full` on the existing checkout exits 0** — every matrix
+   invocation skips PASS/exhausted cells correctly, then baselines and
+   benchmark re-verify (skip semantics proven, not assumed).
+3. **From-scratch matrix reconstruction** — a second clone with all
+   reports deleted retrained the entire A/B/C/D/E matrix with the
+   original recipes and validation-retry: **14/21 cells reconstructed in
+   80 runs**, with the pass-rate structure matching the originals (A 2/3
+   and B 2/3 with the *same* hard seeds; C 3/3 at attempt0, identical;
+   E 3/3; D ρ=0 3/3 at attempts 4/7/1 ≈ the originals; ρ=0.5 0/3;
+   ρ=1.0 1/3 — the *rate* reproduces while the nondeterministic lottery
+   re-picks which seed passes). The validation lottery is a property of
+   the seeds and protocol, not of the checkout.
