@@ -112,6 +112,9 @@ Equivalents without make:
 /usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~5 s)
 ```
 
+Verified on a fresh `git clone`: `make benchmark` exits 0 (15 tests +
+control agreement + summaries + figures + all four claim guards).
+
 **Demo:** open `docs/DEMO.html` — a self-contained walkthrough (claim,
 construction, ladder + CIs, entanglement, attempt ledger, reproduction) with
 every figure regenerated from `results/`.
