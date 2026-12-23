@@ -100,7 +100,7 @@ results/          reports, oracles, models, baselines, attempts log
 ```bash
 make benchmark     # ONE command: tests + control + summaries + figures + 4 claim guards (~1 min, CPU)
 make baselines     # re-run every cell×layer method table (~4 min, GPU)
-make full          # full oracle matrix with validation-retry (~3 h, GPU)
+make full          # full matrix, per-rho recipes (fresh clone ~3 h GPU; existing checkout skips PASS/exhausted, ~5 min)
 make quick         # 1-minute plumbing run of the whole pipeline
 ```
 
