@@ -114,9 +114,12 @@ Equivalents without make:
 
 Verified on a fresh `git clone`: `make benchmark` exits 0 (15 tests +
 control agreement + summaries + figures + all four claim guards), and a
-**from-scratch rebuild** (reports stripped, all A/B/C/E retrained with
-validation-retry) reconstructed **10/12 cells in 18 runs** — the two
-exhaustions are the same hard seeds (A-s1, B-s2) as the originals.
+**from-scratch rebuild** (reports stripped, the entire A/B/C/D/E matrix
+retrained with validation-retry) reconstructed **14/21 cells in 80
+runs**, with the pass-rate structure matching the originals: A 2/3 and
+B 2/3 (same hard seeds), C 3/3 at attempt0 (identical), E 3/3, D ρ=0
+3/3 (attempts 4/7/1 ≈ the originals), ρ=0.5 0/3, ρ=1.0 1/3 — the
+difficulty ranking reproduces across checkouts.
 
 **Demo:** open `docs/DEMO.html` — a self-contained walkthrough (claim,
 construction, ladder + CIs, entanglement, attempt ledger, reproduction) with
