@@ -113,7 +113,10 @@ Equivalents without make:
 ```
 
 Verified on a fresh `git clone`: `make benchmark` exits 0 (15 tests +
-control agreement + summaries + figures + all four claim guards).
+control agreement + summaries + figures + all four claim guards), and a
+**from-scratch rebuild** (reports stripped, all A/B/C/E retrained with
+validation-retry) reconstructed **10/12 cells in 18 runs** — the two
+exhaustions are the same hard seeds (A-s1, B-s2) as the originals.
 
 **Demo:** open `docs/DEMO.html` — a self-contained walkthrough (claim,
 construction, ladder + CIs, entanglement, attempt ledger, reproduction) with
