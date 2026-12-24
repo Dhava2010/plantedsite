@@ -176,7 +176,10 @@ def main():
             if args.snapshot_every is not None:
                 cell_tag += f"_snap{args.snapshot_every}"
             if args.lambda_aux is not None and task in ("A", "B", "C"):
-                cell_tag = f"task{task}_lam{args.lambda_aux}_seed{seed}"
+                if cell_tag == f"task{task}_seed{seed}":   # lambda-only: legacy tag
+                    cell_tag = f"task{task}_lam{args.lambda_aux}_seed{seed}"
+                else:                                      # combo (d/k/p + lam)
+                    cell_tag += f"_lam{args.lambda_aux}"
             report_path = out_dir / f"{cell_tag}_report.json"
             start_ai = 0
             if report_path.exists() and not args.force and \
