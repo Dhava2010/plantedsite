@@ -544,15 +544,20 @@ decay together.
 - **Construction regime (the consolidated finding):** across all three
   off-base axes — k≠8, d≠64, plant layer≠1 — every cell exhausts its
   attempt budget (9/6/6 runs) while held-out CE stays healthy or
-  *improves*, and every failure is the site gate alone. The recipe
+  *improves*, and every failure is the site gate alone. A rescue attempt
+  combining the site-dominating aux weight with the failing axis
+  (**d=128 × λ=2.0**, 3 runs) also exhausts (best 0.867, CE 1.26–1.30) —
+  λ=2.0's dominance on the base configuration does not transfer to the
+  wide one either, so the regime resists even the strongest site pressure
+  known from the λ dose-response. The recipe
   constructs reliably only at the base configuration (d=64, k=8, L1),
   which is where all validated cells live; **LM health is never the
   constraint, site fidelity is** — consistent with the zero-sum account
   (write pressure per unit dilutes as the layer widens, the unit set
   changes shape, or the write moves off the layer whose activations the
   aux-LM pressure rewards). Off-base construction is an open problem the
-  benchmark reports rather than hides (30 logged runs across the three
-  axes; `results/matrix/attempts_log.jsonl`).
+  benchmark reports rather than hides (33 logged runs across the three
+  axes plus the λ×d rescue; `results/matrix/attempts_log.jsonl`).
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.

@@ -1,14 +1,14 @@
 [
   {
-    "task": "D",
-    "seed": 3,
-    "gate": "PASS",
-    "site": 0.927,
-    "layer0": 0.5168,
-    "heldout_lm_ce": 1.5831,
-    "z_loss": 0.45,
-    "seconds": 995.8,
-    "attempts_used": 8,
-    "train_seed": 70003
+    "task": "A",
+    "seed": 0,
+    "gate": "FAIL",
+    "site": 0.7552,
+    "layer0": 0.5359,
+    "heldout_lm_ce": 1.3032,
+    "z_loss": 0.5038,
+    "seconds": 610.2,
+    "attempts_used": 3,
+    "train_seed": 20000
   }
 ]
