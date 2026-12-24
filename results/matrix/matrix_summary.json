@@ -3,11 +3,11 @@
     "task": "A",
     "seed": 0,
     "gate": "PASS",
-    "site": 0.9918,
-    "layer0": 0.5145,
-    "heldout_lm_ce": 1.3329,
-    "z_loss": 0.0612,
-    "seconds": 563.9,
+    "site": 0.934,
+    "layer0": 0.5915,
+    "heldout_lm_ce": 1.3598,
+    "z_loss": 0.2102,
+    "seconds": 572.5,
     "attempts_used": 1,
     "train_seed": 0
   }

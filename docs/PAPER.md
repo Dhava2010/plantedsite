@@ -537,13 +537,15 @@ decay together.
   gate unchanged), with k=16 the selection problem doubles while chance
   rises to 0.25 — neither is solvable by pressure alone (18 logged runs,
   `results/matrix/attempts_log.jsonl`, `units` field).
-  **Rescue attempt k=4 × λ=2.0: PASSED at attempt0 (site 0.9918, CE
-  1.333)** — the site-dominating aux weight from the §4.6 dose-response
-  *does* transfer to the k=4 axis, the first off-base construction
-  success of the whole study. The regime is therefore axis-dependent:
-  k=4 is rescueable by λ, d=128 is not (its own λ=2.0 rescue exhausted
-  at 0.867) — construction difficulty is not one phenomenon but an
-  interaction between unit-set shape and aux pressure.
+  **Rescue attempts at λ=2.0: k=4 PASSED attempt0 (0.9918/1.333) and
+  k=16 PASSED attempt0 (0.9340/1.360)** — both k-sweep cells that
+  exhausted at 9 attempts under λ=1.0 construct *immediately* under the
+  site-dominating aux weight: the k-sweep open problem is **solved by a
+  recipe interaction**, and the first off-base successes of the study.
+  d=128 × λ=2.0, by contrast, exhausted at 0.867 — the regime is
+  axis-dependent: construction difficulty is not one phenomenon but an
+  interaction between unit-set shape and aux pressure (k axes rescue,
+  the width axis does not).
 - **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
   6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
   0.850/0.670/0.724) — while held-out CE stays *better* than the base
