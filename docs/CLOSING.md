@@ -1,0 +1,65 @@
+# PlantedSite — Closing Summary (week of 2026-12-19 → 12-26)
+
+**What this is, in one paragraph.** PlantedSite is a research artifact asking:
+*can a method recover a feature's ground-truth site — which units it lives in —
+and its direction, in a language model, when you know the answer by
+construction?* The ground truth is planted during ordinary LM training by
+constraining only where the gradient may write (gradient routing to a named
+unit set), with a fidelity gate proving the LM survived. Five oracle tasks
+(A–E), a method ladder of 14 diagnostic/localization methods, and four
+claim-class guards enforce every headline number. The prior-art gap —
+unit-level site × direction for the method family behind an LM-fidelity
+gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
+
+## The evidence (all script-generated; see docs/PAPER.md for citations)
+
+- **24/24 control agreement** (every validated cell: flags readable at L0,
+  oracle z at chance at L0, site readable, no direction leak, site beats L0
+  by ≥0.15), **tests 15/15**, `make benchmark` GREEN with four claim guards
+  (tier, ledger, entanglement, counterfactual).
+- **Methods ladder / composite (n=38 cell-layer combos, bootstrap CIs):**
+  lasso 0.820 [0.776, 0.859] leads a four-method statistical tier; the top
+  three are CI-separated from elastic (0.603) and below; intervention_anchored
+  sits on the boundary (−0.006 at n=34, +0.017 at n=38 — reported as a
+  margin). **H2 verdict: six principled attempts failed to beat lasso** —
+  support selection, not direction, is the binding constraint.
+- **Entanglement is a construction property:** at ρ=0 the cross-site readout
+  is chance on **four independently-built models** (0.501/0.518 vs
+  own-site 0.933); ρ=0.5 gives 0.84/0.91, ρ=1.0 identity. The causal
+  version (shared-unit masks) shows decodability ≠ necessity at ρ=0.5.
+- **Causal counterfactuals on every validated L1 cell (15+):** zeroing or
+  scrambling the planted units drops that feature to 0.48–0.60 while
+  equal-sized non-oracle masks hold 0.85–1.00; the scramble (exact marginal,
+  destroyed code) reproduces the collapse, ruling out OOD; D's selectivity
+  replicates across four models (20 stream-seed draws). L2 shows diffusion.
+- **Zero-sum trajectory:** formation ends at site 1.000 / CE 4.37; CE repair
+  crashes site to 0.724; recovery to 0.94 — the site must survive its own
+  CE repair (why the gate needs both numbers).
+- **Ablation matrix complete:** λ aux-loss load-bearing (dose-response);
+  off-base axes k≠8, d≠64, plant-layer≠1 all exhaust honestly with healthy
+  CE — LM health is never the constraint, the site gate is; geometry does
+  not predict difficulty (ρ does).
+- **Untouched seed3 holdout (methods frozen): 4/5 cells constructed** —
+  C at attempt0 (4/4 seeds), E at attempt0 (4/4), B at attempt8, D-ρ0 at
+  attempt7 (4/4); A-s3 honestly exhausted at6.
+- **Three-layer reproduction:** fresh clone → `make benchmark` EXIT:0;
+  `make full` skip-semantics EXIT:0; **from-scratch rebuild of the whole
+  matrix: 14/21 cells in 80 runs with the pass-rate structure matching the
+  originals** — the validation lottery belongs to the seeds and protocol,
+  not the checkout.
+
+## How to look at it
+
+1. **Paper:** `docs/PAPER.md` (6 sections, 5 figures).
+2. **Demo:** `docs/DEMO.html` (+ `docs/demo_recording.mp4`, 14 s scroll).
+3. **README:** headline numbers + one-command reproduction.
+4. **Verify:** `make benchmark` (exits 0 on a fresh clone — proven).
+
+## Honest open problems (documented, not hidden)
+
+- Off-base construction (k≠8, d≠64, layer≠1) is unsolved under the current
+  recipe (30 logged runs, all with healthy CE).
+- ρ=0.5/ρ=1.0 pass only seed0 (2/6 seeds total) — reported as-is.
+- A-s3 holdout exhaustion; the composite's intervention↔elastic boundary
+  moves with n (reported as a margin).
+- The residual 0.82 → 1.0 gap in composite recovery (support selection).
