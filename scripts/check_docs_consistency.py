@@ -1,0 +1,41 @@
+"""Cross-document headline-number consistency check: every key number must
+appear in the documents that make claims about it."""
+import pathlib
+import re
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DOCS = ("docs/PAPER.md", "README.md", "docs/DEMO.html", "docs/CLOSING.md")
+docs = {f: (ROOT / f).read_text() for f in DOCS}
+
+checks = [
+    (r"0\.5011|0\.501/0\.518|0\.501 \[", "four-model z0@S1 mean"),
+    (r"24/24", "control agreement"),
+    (r"38 combos|38 cell-layer|n=38|n = 38", "composite n=38"),
+    (r"4/5", "holdout 4/5"),
+    (r"15/15", "tests 15/15"),
+    (r"0\.933|0\.9334", "four-model own-site"),
+    (r"14/21", "rebuild 14/21"),
+]
+print(f"{'claim':30s} docs")
+for pat, label in checks:
+    hits = [f.split("/")[-1] for f, s in docs.items() if re.search(pat, s)]
+    print(f"{label:30s} {len(hits)}/4  {', '.join(hits)}")
+
+# Spot: no stale old values anywhere
+stale = [
+    (r"\b22/22\b", "old control 22/22"),
+    (r"\b20/20\b", "old control 20/20"),
+    (r"n=34|34 combos", "old composite n=34"),
+    (r"mean 0\.5028|0\.5028 \[", "old z0 mean"),
+    (r"3/3 seeds validated", "old 3/3 claim"),
+]
+print("\nstale-value scan:")
+bad = False
+for pat, label in stale:
+    for f, s in docs.items():
+        for m in re.finditer(pat, s):
+            line = s[:m.start()].count("\n") + 1
+            print(f"  STALE {label} in {f}:{line}")
+            bad = True
+if not bad:
+    print("  clean — no stale headline values")
