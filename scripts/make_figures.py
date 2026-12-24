@@ -262,7 +262,8 @@ def rescue_matrix():
     for name, (tag, pred) in axes.items():
         for lam, key in ((1.0, "lam1"), (2.0, "lam2")):
             sel = [r for r in rows if pred(r)
-                   and (("lam" in r.get("cell", "")) == (key == "lam2"))]
+                   and (f"lam{lam}" in r.get("cell", "")
+                        if "lam" in r.get("cell", "") else key == "lam1")]
             if not sel:
                 continue
             best = max(r["site"] for r in sel)
