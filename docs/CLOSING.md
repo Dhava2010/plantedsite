@@ -36,9 +36,11 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
   crashes site to 0.724; recovery to 0.94 — the site must survive its own
   CE repair (why the gate needs both numbers).
 - **Ablation matrix complete:** λ aux-loss load-bearing (dose-response);
-  off-base axes k≠8, d≠64, plant-layer≠1 all exhaust honestly with healthy
-  CE — LM health is never the constraint, the site gate is; geometry does
-  not predict difficulty (ρ does).
+  off-base axes k≠8, d≠64, plant-layer≠1 all exhaust under λ=1.0 with
+  healthy CE — LM health is never the constraint, the site gate is — and a
+  λ=2.0 rescue matrix splits them cleanly: **both k-axes pass at attempt0
+  (shape rescues), d=128 and layer2 exhaust (architecture/position
+  resist)**; geometry does not predict difficulty (ρ does).
 - **Untouched seed3 holdout (methods frozen): 4/5 cells constructed** —
   C at attempt0 (4/4 seeds), E at attempt0 (4/4), B at attempt8, D-ρ0 at
   attempt7 (4/4); A-s3 honestly exhausted at6.
@@ -57,10 +59,10 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 
 ## Honest open problems (documented, not hidden)
 
-- Off-base construction (k≠8, d≠64, layer≠1) is unsolved under the current
-  recipe (33 logged runs, all with healthy CE — including a d=128 × λ=2.0
-  rescue attempt that also exhausted: even the site-dominating aux weight
-  does not transfer to the wide axis).
+- Off-base construction at the *architecture* axes (d≠64, layer≠1)
+  remains unsolved under every tried recipe (36 logged runs, all with
+  healthy CE — λ=2.0 rescues the k-axes but not width or position).
+  The k≠8 axis is solved (λ=2.0, attempt0 both sizes).
 - ρ=0.5/ρ=1.0 pass only seed0 (2/6 seeds total) — reported as-is.
 - A-s3 holdout exhaustion; the composite's intervention↔elastic boundary
   moves with n (reported as a margin).

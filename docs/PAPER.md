@@ -36,8 +36,11 @@ process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
 reported (80+ logged runs), with ablations showing the flag-LM aux loss is
-load-bearing (site collapses without it) and the k=8 recipe does not
-transfer to k=4/16 (both exhausted at 9 attempts). An **untouched seed3
+load-bearing (site collapses without it); the k=8 recipe does not
+transfer to k=4/16 at λ=1.0 (both exhausted at 9 attempts) but **λ=2.0
+rescues both at attempt0** — construction difficulty splits into
+unit-set-shape (rescuable) vs architecture/position (resistant)
+components. An **untouched seed3
 holdout** (all methods frozen before it ran) then constructed **4/5 further
 cells** — including a fourth independent ρ=0 model — with A-seed3 the only
 honest exhaustion. Closest prior work
@@ -556,10 +559,13 @@ decay together.
 - **Plant-layer position (route the write to layer 2 instead of 1):
   exhausted at 6 attempts, best 0.7446** (0.591/0.745/0.722 then
   0.712/0.669/0.712), CE 1.37–1.43 healthy.
-- **Construction regime (the consolidated finding):** across all three
-  off-base axes — k≠8, d≠64, plant layer≠1 — every cell exhausts its
-  attempt budget (9/6/6 runs) while held-out CE stays healthy or
-  *improves*, and every failure is the site gate alone. A rescue attempt
+- **Construction regime (the consolidated finding):** under the default
+  λ=1.0, all three off-base axes — k≠8, d≠64, plant layer≠1 — exhaust
+  their attempt budgets (9/6/6 runs) while held-out CE stays healthy or
+  *improves*, and every failure is the site gate alone. The λ=2.0 rescue
+  matrix (4 axes) then splits them: k=4 and k=16 PASS at attempt0,
+  d=128 and layer2 exhaust — **shape axes rescue, architecture/position
+  axes resist**. A rescue attempt
   combining the site-dominating aux weight with the failing axis
   (**d=128 × λ=2.0**, 3 runs) also exhausts (best 0.867, CE 1.26–1.30) —
   λ=2.0's dominance on the base configuration does not transfer to the
