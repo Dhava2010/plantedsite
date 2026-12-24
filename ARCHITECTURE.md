@@ -48,7 +48,7 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > matrix splits them: **k-axes pass at attempt0 (shape rescues),
 > d/layer exhaust (architecture/position resist)**; geometry does NOT
 > predict difficulty (ρ does);
-> (e) control agreement 24/24, tests 15/15 (incl. the untouched seed3
+> (e) control agreement 28/28, tests 15/15 (incl. the untouched seed3
 > holdout: 4/5 cells constructed with methods frozen — ρ=0 and E now
 > 4/4 seeds),
 > `make benchmark` GREEN (now with 4 claim-class guards: tier, ledger,

@@ -9,12 +9,12 @@ docs = {f: (ROOT / f).read_text() for f in DOCS}
 
 checks = [
     (r"0\.5011|0\.501/0\.518|0\.501 \[", "four-model z0@S1 mean"),
-    (r"24/24", "control agreement"),
-    (r"38 combos|38 cell-layer|n=38|n = 38", "composite n=38"),
+    (r"28/28", "control agreement"),
+    (r"40 combos|40 cell-layer|n=40|n = 40", "composite n=40"),
     (r"4/5", "holdout 4/5"),
     (r"15/15", "tests 15/15"),
     (r"0\.933|0\.9334", "four-model own-site"),
-    (r"14/21", "rebuild 14/21"),
+    (r"14/21", "rebuild 14/21"),\n    (r"5/5 seeds", "E five-seed claim"),
     (r"53 off-base", "off-base run count (PAPER+CLOSING)"),
     (r"187 logged runs", "total ledger count (PAPER)"),
 ]
@@ -37,7 +37,7 @@ for pat, label in stale:
     for f, s in docs.items():
         for m in re.finditer(pat, s):
             window = s[max(0, m.start() - 200):m.end() + 200]
-            if "n=38" in window or "+0.017" in window:
+            if any(t in window for t in ("n=38", "n=40", "+0.017", "+0.011")):
                 continue  # tier-boundary narrative legitimately cites n=34
             line = s[:m.start()].count("\n") + 1
             print(f"  STALE {label} in {f}:{line}")

@@ -1,0 +1,98 @@
+[
+  {
+    "method": "random(mean100)",
+    "site_f1": 0.14125,
+    "direction_cosine": 0.101872,
+    "site_f1_std": 0.14103966640629864
+  },
+  {
+    "method": "ridge_topk",
+    "site_f1": 0.5,
+    "direction_cosine": 0.597,
+    "composite_causal_f1": 0.2985
+  },
+  {
+    "method": "stability_ridge",
+    "site_f1": 0.5,
+    "direction_cosine": 0.6001,
+    "composite_causal_f1": 0.3001
+  },
+  {
+    "method": "lasso_probe",
+    "site_f1": 0.75,
+    "direction_cosine": 0.9236,
+    "composite_causal_f1": 0.6927
+  },
+  {
+    "method": "postselect_ridge",
+    "site_f1": 0.75,
+    "direction_cosine": 0.8864,
+    "composite_causal_f1": 0.6648
+  },
+  {
+    "method": "postselect_ols",
+    "site_f1": 0.75,
+    "direction_cosine": 0.8164,
+    "composite_causal_f1": 0.6123
+  },
+  {
+    "method": "elastic_stability",
+    "site_f1": 0.5,
+    "direction_cosine": 0.7259,
+    "composite_causal_f1": 0.3629
+  },
+  {
+    "method": "postselect_logit",
+    "site_f1": 0.75,
+    "direction_cosine": 0.9065,
+    "composite_causal_f1": 0.6799
+  },
+  {
+    "method": "intervention_anchored",
+    "site_f1": 0.625,
+    "direction_cosine": 0.8702,
+    "composite_causal_f1": 0.5439
+  },
+  {
+    "method": "dict_intervention",
+    "site_f1": 0.25,
+    "direction_cosine": 0.0466,
+    "composite_causal_f1": 0.0117
+  },
+  {
+    "method": "pca",
+    "site_f1": 0.375,
+    "direction_cosine": 0.0831,
+    "composite_causal_f1": 0.0312
+  },
+  {
+    "method": "fastica",
+    "site_f1": 0.125,
+    "direction_cosine": 0.1051,
+    "composite_causal_f1": 0.0131
+  },
+  {
+    "method": "sae(abstain)",
+    "site_f1": 0.14125,
+    "direction_cosine": 0.101872,
+    "abstained": true
+  },
+  {
+    "method": "attribution",
+    "site_f1": 0.625,
+    "direction_cosine": 0.1361,
+    "composite_causal_f1": 0.0851
+  },
+  {
+    "method": "ablation_loo",
+    "site_f1": 0.625,
+    "direction_cosine": 0.0779,
+    "composite_causal_f1": 0.0487
+  },
+  {
+    "method": "oracle(ceiling)",
+    "site_f1": 1.0,
+    "direction_cosine": 1.0,
+    "composite_causal_f1": 1.0
+  }
+]
