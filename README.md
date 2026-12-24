@@ -83,6 +83,13 @@ site storage and LM damage occupy the **same parameters** (3-bit parity:
 from cycled states site asymptotes at ~0.92 while CE climbs linearly — only
 the clean post-formation state reaches 1.000.
 
+**Construction regime & rescue (the study's own open problem, solved):**
+off-base axes (k≠8, d≠64, layer≠1) all exhaust at λ=1.0 with healthy CE —
+but a λ=2.0 rescue matrix splits them cleanly: **k=4 and k=16 pass at
+attempt0; d=128 and layer=2 exhaust at 6** — aux pressure scales with
+*unit-set shape* (how many units must be found), not width or position
+(44 off-base ledger runs; `figures/rescue_matrix.png`).
+
 ## Layout
 
 ```
