@@ -166,6 +166,8 @@ about the methods, not the measurement.
 ### 4.1 Methods ladder (site selection)
 
 ![Methods ladder: site F1 vs direction by method](../figures/methods_ladder.png)
+*Figure 1: methods ladder — site F1 vs direction cosine per method,
+layer 1, all validated cells (chance and oracle marked).*
 
 `/usr/bin/python3 scripts/run_baselines.py taskA_seed1 1` (and every
 validated cell × {L1, L2}); results in `results/baselines/*.json`.
@@ -258,6 +260,8 @@ computation.
 ### 4.2 Oracle construction statistics
 
 ![Validation-retry attempt ledger](../figures/attempts.png)
+*Figure 2: validation-retry attempt ledger — attempts-to-pass per
+A/B cell; failed draws are honest, every attempt logged.*
 
 Attempts-to-pass per cell from `attempts_log.jsonl` (A+B matrix, recipes
 A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
@@ -321,10 +325,14 @@ works, the LM is destroyed), the interleave repairs CE violently (4.37 →
 but *sequentially* traded: **the site must survive its own CE repair**,
 which is exactly why the gate needs both numbers and why retries exist.
 ![Site emergence during the interleave phase](../figures/trajectory.png)
+*Figure 3: site emergence during the interleave phase — the zero-sum
+in motion (site 1.000 at CE 4.37 → repair crash → recovery).*
 
 ### 4.4 Task D (entanglement) — COMPLETE, all three ρ validated
 
 ![Entanglement: decodability and necessity vs overlap](../figures/entanglement.png)
+*Figure 4: entanglement — cross-site decodability (left) and
+shared-unit necessity (right) vs overlap ρ; they diverge at ρ=0.5.*
 
 Design: K=2 twin XOR features (independent iid streams), unit sets of
 controlled overlap ρ ∈ {0, 0.5, 1.0}; gate = min over features; cross-site
@@ -449,6 +457,9 @@ clean activations, then zero or scramble unit rows at the plant layer and
 re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 
 ![Causal interventions and mass curves](../figures/causal.png)
+*Figure 5: causal interventions (left: mean ± range over 5 stream
+seeds; chance at 0.5) and causal-mass curves (right: solid = probe
+order, dashed = random).*
 
 | cell (L1) | condition | z0 | z1 |
 |---|---|---|---|
@@ -562,6 +573,9 @@ decay together.
   of the 30 λ=1.0 off-base runs; `scripts/count_rescue_runs.py`).
 
 ![Off-base rescue matrix](../figures/rescue_matrix.png)
+*Figure 6: off-base rescue matrix — best site per axis at λ=1.0 vs
+λ=2.0 against the 0.90 gate; shape axes clear, architecture axes do not.*
+
 - **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
   6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
   0.850/0.670/0.724) — while held-out CE stays *better* than the base
