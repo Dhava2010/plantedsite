@@ -1,0 +1,141 @@
+{
+  "device": "mps",
+  "seed": 20000,
+  "task": "A",
+  "plant_layer": 2,
+  "n_features": 1,
+  "overlap": 0.0,
+  "units": [
+    1,
+    30,
+    39,
+    43,
+    47,
+    54,
+    60,
+    63
+  ],
+  "train_seconds": 555.8,
+  "lm_phase_steps": 6000,
+  "lm_ce_at_boundary": 1.336,
+  "attn_diag_after_phase1": {
+    "block0": {
+      "alpha_to_prev": 0.1804,
+      "alpha_to_prev2": 0.0899,
+      "alpha_to_self": 0.1557,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.1805,
+        0.1861,
+        0.1448,
+        0.2104
+      ]
+    },
+    "block1": {
+      "alpha_to_prev": 0.9468,
+      "alpha_to_prev2": 0.0118,
+      "alpha_to_self": 0.0469,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.9082,
+        0.9809,
+        0.9198,
+        0.9782
+      ]
+    },
+    "block2": {
+      "alpha_to_prev": 0.3258,
+      "alpha_to_prev2": 0.082,
+      "alpha_to_self": 0.5245,
+      "uniform": 0.0312,
+      "per_head_prev": [
+        0.3342,
+        0.2767,
+        0.3588,
+        0.3337
+      ]
+    }
+  },
+  "z2a_final": 0.0001,
+  "lm_loss_first20": 3.562,
+  "lm_loss_last20": 1.393,
+  "heldout_lm_ce": 1.4049,
+  "z_loss_last20": 0.5551,
+  "site_probe": {
+    "balanced_acc": 0.7071,
+    "raw_acc": 0.7071
+  },
+  "site_probes_per_feature": {
+    "feature0": {
+      "balanced_acc": 0.7071,
+      "raw_acc": 0.7071
+    }
+  },
+  "cross_site_probes": {},
+  "activation_stats": {
+    "layer0": {
+      "max_abs": 5.265,
+      "n_nonfinite": 0
+    },
+    "layer1": {
+      "max_abs": 9.74,
+      "n_nonfinite": 0
+    },
+    "layer2": {
+      "max_abs": 6.607,
+      "n_nonfinite": 0
+    }
+  },
+  "flag_probes_per_layer": {
+    "layer0": {
+      "flag_t": 1.0,
+      "flag_prev": 0.6101
+    },
+    "layer1": {
+      "flag_t": 0.7532,
+      "flag_prev": 1.0
+    },
+    "layer2": {
+      "flag_t": 0.7254,
+      "flag_prev": 1.0
+    }
+  },
+  "leakage_probes_per_layer": {
+    "layer0": {
+      "balanced_acc": 0.5146,
+      "raw_acc": 0.5146
+    },
+    "layer1": {
+      "balanced_acc": 0.5107,
+      "raw_acc": 0.5107
+    },
+    "layer2": {
+      "balanced_acc": 0.7077,
+      "raw_acc": 0.7077
+    }
+  },
+  "leakage_per_feature": {
+    "feature0": {
+      "layer0": 0.5146,
+      "layer1": 0.5107,
+      "layer2": 0.7077
+    }
+  },
+  "direction_cosine_per_layer": {
+    "layer0": -0.0419,
+    "layer1": -0.0067,
+    "layer2": 0.9373
+  },
+  "direction_cosine_per_feature": {
+    "feature0": {
+      "layer0": -0.0419,
+      "layer1": -0.0067,
+      "layer2": 0.9373
+    }
+  },
+  "z_base_rate": 0.5019,
+  "gate": "FAIL",
+  "gate_rule": "site balanced_acc >= 0.9 (min over 1 feature(s)) AND layer0 balanced_acc <= 0.75 (non-site at chance) AND lm loss decreasing AND heldout_lm_ce <= 2.0",
+  "attempt": 2,
+  "train_seed": 20000
+}
