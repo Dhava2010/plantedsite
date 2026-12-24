@@ -39,6 +39,19 @@
     "cross": {}
   },
   {
+    "task": "A",
+    "seed": 3,
+    "gate": "FAIL",
+    "site": 0.6276,
+    "layer0": 0.5687,
+    "heldout_lm_ce": 1.5021,
+    "z_loss": 0.6413,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 721.4,
+    "cross": {}
+  },
+  {
     "task": "B",
     "seed": 0,
     "gate": "PASS",
@@ -78,6 +91,19 @@
     "cross": {}
   },
   {
+    "task": "B",
+    "seed": 3,
+    "gate": "PASS",
+    "site": 0.994,
+    "layer0": 0.4928,
+    "heldout_lm_ce": 1.5538,
+    "z_loss": 0.028,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 596.5,
+    "cross": {}
+  },
+  {
     "task": "C",
     "seed": 0,
     "gate": "PASS",
@@ -114,6 +140,19 @@
     "n_features": 1,
     "overlap": 0.0,
     "seconds": 690.0,
+    "cross": {}
+  },
+  {
+    "task": "C",
+    "seed": 3,
+    "gate": "PASS",
+    "site": 0.9504,
+    "layer0": 0.5067,
+    "heldout_lm_ce": 1.7568,
+    "z_loss": 0.2121,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 730.2,
     "cross": {}
   },
   {

@@ -34,11 +34,13 @@ and ablation selection reach 0.75–1.00 (lasso: 0.875–1.000 on the
 original 13-combo ladder; full range over 32 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
-**Composite Causal-Recovery F1** (site × direction, 14 methods × 32 combos,
-bootstrap 95% CIs): **lasso_probe 0.831 [0.79, 0.87]** leads a top tier of
-four statistically tied methods (postselect_logit 0.813, postselect_ridge
-0.810, intervention_anchored 0.767), all CI-separated from elastic and
-below; six principled attempts to beat lasso (refits, elastic+stability,
+**Composite Causal-Recovery F1** (site × direction, 14 methods × 34 combos,
+bootstrap 95% CIs): **lasso_probe 0.826 [0.78, 0.87]** leads a top tier of
+four statistically tied methods (postselect_logit 0.806, postselect_ridge
+0.802, intervention_anchored 0.759); the top three are CI-separated from
+elastic (0.622) and below, while intervention's CI grazes elastic's by
+0.006 at this n (reported, not fatal). Six principled attempts to beat
+lasso (refits, elastic+stability,
 intervention repair, σ(h·w) MLE, dictionary intervention) — **none beat it,
 and support selection, not direction, is the binding constraint from 0.85 →
 1.0.** The σ-MLE wins direction on correct supports (+0.055 on C-L1) but
