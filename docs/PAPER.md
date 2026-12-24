@@ -532,8 +532,15 @@ decay together.
   parity/XOR-flavored — a majority-of-3 target is linearly separable in the
   flags, so z@L0 would be high and no majority cell could ever validate).
   Linearly-separable-in-input targets are gate-impossible, not
-  construction-failed; a 5th task must be non-linear yet structurally
-  distinct (e.g. pure-memory XOR of t−1 ⊕ t−2 with no t−0 dependence).
+  construction-failed; the 5th task was built exactly this way —
+  pure-memory XOR of t−1 ⊕ t−2 with no t−0 dependence (Task E,
+  §2) — and validated at attempt0, confirming the constraint is
+  navigable rather than limiting.
+- **Task E sits at the fidelity edge:** its held-out CE rises across
+  construction order (1.685 → 1.758 → 1.849 → 1.997 for seeds 0–3,
+  gate at 2.00) — seed3 cleared by 0.003. A 5th E seed may fail on CE
+  rather than site; if so, the pure-memory task's flag-LM pressure is
+  the binding limit, not the plant.
 - Random-chance row averaged over 100 draws; abstaining methods (PCA/SAE) are
   scored as the averaged chance row, not their single abstention draw.
 - Attempt statistics depend on MPS nondeterminism; same-seed-different-
