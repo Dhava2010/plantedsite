@@ -35,7 +35,7 @@ rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
 process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
-reported (181 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
+reported (187 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
 load-bearing (site collapses without it); the k=8 recipe does not
 transfer to k=4/16 at λ=1.0 (both exhausted at 9 attempts) but **λ=2.0
 rescues both at attempt0** — construction difficulty splits into
@@ -561,6 +561,12 @@ decay together.
   exhausted at 9 attempts under λ=1.0 construct *immediately* under the
   site-dominating aux weight: the k-sweep open problem is **solved by a
   recipe interaction**, and the first off-base successes of the study.
+  A λ=1.5 threshold probe (3 attempts each) exhausts *both* k-axes
+  (bests 0.826 / 0.753), bracketing the rescue threshold: **base k=8
+  needs λ ∈ (0.5, 1.0]; off-base k needs λ ∈ (1.5, 2.0]** — changing
+  the unit-set shape (either direction) roughly doubles the required
+  pressure, and within the k axis the threshold is not size-graded at
+  this resolution (both sizes share the bracket).
   d=128 × λ=2.0 (best 0.867) and plant-layer2 × λ=2.0 (best 0.733)
   both **exhaust at the extended 6-attempt budget** (declining/flat
   draws: 0.77→0.64 and 0.72→0.73) — the rescue matrix is a clean split
@@ -601,9 +607,9 @@ decay together.
   (write pressure per unit dilutes as the layer widens, the unit set
   changes shape, or the write moves off the layer whose activations the
   aux-LM pressure rewards). Off-base construction is an open problem the
-  benchmark reports rather than hides (47 off-base ledger runs: 30 at
-  λ=1.0 across four axes + 17 in the rescue matrix — 14 at λ=2.0 plus
-  3 d=128 × λ=4.0; `scripts/count_rescue_runs.py`).
+  benchmark reports rather than hides (53 off-base ledger runs: 30 at
+  λ=1.0 across four axes + 23 in the rescue matrix — 14 at λ=2.0, 6 at
+  λ=1.5 threshold probes, 3 d=128 × λ=4.0; `scripts/count_rescue_runs.py`).
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.

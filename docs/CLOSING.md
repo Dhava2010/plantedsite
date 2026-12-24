@@ -62,7 +62,7 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 ## Honest open problems (documented, not hidden)
 
 - Off-base construction at the *architecture* axes (d≠64, layer≠1)
-  remains unsolved under every tried recipe (47 off-base ledger runs,
+  remains unsolved under every tried recipe (53 off-base ledger runs,
   all with healthy CE — the rescue matrix splits the axes: k passes at
   attempt0, width/position exhaust at6, and λ=4.0 double-pressure on
   width also exhausts).
