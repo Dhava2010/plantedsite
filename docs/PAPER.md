@@ -85,6 +85,17 @@ behind an LM-fidelity gate.** Closest work:
   circuit edges/nodes (component granularity); we score unit-level site
   *and* direction for the diagnostic probe family, with an entanglement
   axis and an LM-fidelity gate.
+- **SAE ground-truth evaluation family:** *SAGE* (Venhoff et al.,
+  arXiv 2410.07456 — scalable ground-truth evaluation framework for SAEs),
+  *Sanity Checks for SAEs* (arXiv 2602.14111 — synthetic known-feature
+  setups where SAEs recover ~9% of true features despite 71% explained
+  variance), and *Are SAE Benchmarks Reliable?* (arXiv 2605.18229). All
+  evaluate SAE recovery of **specified/synthetic data-level features**;
+  PlantedSite plants features inside a *trained* LM by constraining
+  gradient writes and scores site + direction for the diagnostic probe
+  family behind an LM-fidelity gate. Our SAE row (abstains on every cell,
+  §4.1) independently converges on their recovery-skepticism from the
+  opposite direction.
 - **GRAFT (arXiv 2610.17062, NeurIPS 2026)** — gradient routing applied
   to *adapter* parameters for behavior removal (unlearning): routing as a
   tool, not a localization benchmark; no site/direction scoring.
