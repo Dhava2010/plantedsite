@@ -424,12 +424,17 @@ substrate instead of suppressing it). Dose-response on A-seed0
 | 0.5 | 2 | 0.6629, 0.6126 | 1.306, 1.331 | FAIL |
 | 1.0 (default) | 1 | 0.9820 | 1.417 | **PASS** |
 | 2.0 | 1 | **0.9974** | **1.351** | **PASS (attempt0)** |
+| 4.0 | 1 | 0.9390 | 1.349 | PASS (attempt0) |
 
 Two findings: (1) **the aux term is necessary** — removing or halving it
 collapses site (0.98 → 0.51–0.66) while held-out CE barely moves (≈1.30),
 i.e. the loss is what carries site formation, not LM quality; (2) **λ=2.0
 dominates the default on both axes for A** (site +0.015, CE −0.066, pass at
-attempt0) — λ=1.0 was under-tuned *for A*. **Transfer check on B at λ=2.0:**
+attempt0) — λ=1.0 was under-tuned *for A*; (3) **the response peaks
+near λ=2.0**: doubling again to4.0 still passes (0.9390/1.349, attempt0)
+but sits *below* λ=2.0's 0.9974 — pressure helps up to a point, and the
+same doubled pressure does **not** rescue d=128 (best 0.825, below
+λ2.0's 0.867), so the width ceiling is not pressure-limited. **Transfer check on B at λ=2.0:**
 passes at attempt2 (0.9986 / 1.601) — the *same* attempt count as B's λ=1.0
 pass (0.997 / 1.493), with marginally higher site but **worse CE (+0.108)**.
 So the dominance does **not** transfer: λ is a task-dependent knob (A's
