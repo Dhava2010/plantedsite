@@ -124,6 +124,9 @@ B 2/3 (same hard seeds), C 3/3 at attempt0 (identical), E 3/3, D ρ=0
 3/3 (attempts 4/7/1 ≈ the originals), ρ=0.5 0/3, ρ=1.0 1/3 — the
 difficulty ranking reproduces across checkouts.
 
+**Closing summary:** `docs/CLOSING.md` (one page — evidence, how to
+verify, honest open problems).
+
 **Demo:** open `docs/DEMO.html` (14 s scroll-through recording:
 `docs/demo_recording.mp4`) — a self-contained walkthrough (claim,
 construction, ladder + CIs, entanglement, attempt ledger, reproduction) with
