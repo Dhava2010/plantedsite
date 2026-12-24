@@ -244,6 +244,63 @@ def composite_table():
     print(f"\nwrote results/composite_table.md ({len(rows)} methods)")
 
 
+def rescue_matrix():
+    """§5 figure: best site per off-base axis at lambda=1.0 vs lambda=2.0
+    (from attempts_log — the gate line shows why k-axes clear and d/layer
+    do not)."""
+    import json as _json
+    rows = [ _json.loads(l) for l in
+             (ROOT / "results/matrix/attempts_log.jsonl").read_text().splitlines()
+             if l.strip() ]
+    axes = {
+        "k=4":   ("_k4_",   lambda r: r.get("units") in (4,)),
+        "k=16":  ("_k16_",  lambda r: r.get("units") in (16,)),
+        "d=128": ("_d128_", lambda r: "_d128_" in r.get("cell", "")),
+        "layer=2": ("_p2_",  lambda r: "_p2_" in r.get("cell", "")),
+    }
+    data = {}
+    for name, (tag, pred) in axes.items():
+        for lam, key in ((1.0, "lam1"), (2.0, "lam2")):
+            sel = [r for r in rows if pred(r)
+                   and (("lam" in r.get("cell", "")) == (key == "lam2"))]
+            if not sel:
+                continue
+            best = max(r["site"] for r in sel)
+            npass = sum(1 for r in sel if r.get("gate") == "PASS")
+            data[(name, key)] = (best, len(sel), npass)
+    fig, ax = plt.subplots(figsize=(7.6, 4.2))
+    names = list(axes)
+    x = range(len(names))
+    w = 0.36
+    for i, (key, color, lbl) in enumerate(
+            (("lam1", "#8c8c8c", "λ=1.0 (default recipe)"),
+             ("lam2", "#c44e52", "λ=2.0 (rescue)"))):
+        vals, passes = [], []
+        for n in names:
+            best, runs, npass = data.get((n, key), (float("nan"), 0, 0))
+            vals.append(best)
+            passes.append(npass)
+        bars = ax.bar([xi + (i - 0.5) * w for xi in x], vals, w,
+                      color=color, label=lbl)
+        for b, npass, (n, ) in zip(bars, passes, [(n, ) for n in names]):
+            ax.text(b.get_x() + b.get_width() / 2, b.get_height() + 0.01,
+                    "PASS" if npass else "fail", ha="center", va="bottom",
+                    fontsize=8, fontweight="bold" if npass else "normal",
+                    color="#2e7d32" if npass else "#666666")
+    ax.axhline(0.90, ls="--", c="black", lw=1.2)
+    ax.text(len(names) - 0.45, 0.905, "gate 0.90", fontsize=8, ha="right")
+    ax.set_xticks(list(x))
+    ax.set_xticklabels(names)
+    ax.set_ylabel("best site balanced acc across attempts")
+    ax.set_ylim(0.5, 1.06)
+    ax.set_title("Off-base rescue matrix: unit-set shape (k) clears the gate\n"
+                 "at λ=2.0 attempt0; width and position do not (exhaust at 6)")
+    ax.legend(fontsize=8, loc="lower right")
+    fig.tight_layout()
+    fig.savefig(OUT / "rescue_matrix.png", dpi=150)
+    print(f"wrote figures/rescue_matrix.png ({len(data)} cells)")
+
+
 def causal():
     """Causal evidence figure: (a) intervention bars per task at L1
     (clean / zero-S / scramble-S / random, mean ± range over 5 stream
@@ -305,4 +362,5 @@ if __name__ == "__main__":
     attempts()
     entanglement()
     composite_table()
+    rescue_matrix()
     causal()

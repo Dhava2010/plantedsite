@@ -555,6 +555,8 @@ decay together.
   pressure scales with how many units must be found (shape), not with
   where the layer sits or how wide it is (14 λ=2.0 rescue runs on top
   of the 30 λ=1.0 off-base runs; `scripts/count_rescue_runs.py`).
+
+![Off-base rescue matrix](../figures/rescue_matrix.png)
 - **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
   6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
   0.850/0.670/0.724) — while held-out CE stays *better* than the base
