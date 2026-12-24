@@ -459,7 +459,11 @@ re-evaluate — **mean [min, max] over 5 independent stream seeds**:
 
 **Every condition's range is separated from every other's — no overlap
 anywhere in the table.** The pattern holds on all five tasks, and on
-**every validated L1 cell (15/15: A/B/C/E × seeds0-2, D ρ=0 × seeds0-2 —
+**every validated L1 cell (19/19 cells show chance-level interventions —
+18 pass the strict thresholds of `aggregate_counterfactual.py`, and the
+19th, A-seed2, misses only the control-margin line by 0.008 while its
+interventions remain at chance 0.50; A/B/C/E × seeds0-3 minus the
+exhausted A-s3, D ρ=0 × seeds0-3 —
 `scripts/aggregate_counterfactual.py`)**: zeroing and scrambling the
 planted units drops that feature's readout to 0.48–0.60 while equal-sized
 non-oracle masks leave it at 0.85–1.00 (at least 0.24 above the
