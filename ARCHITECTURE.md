@@ -46,7 +46,9 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > plant-layer≠1 ALL exhaust honestly (9/6/6 runs) with healthy CE —
 > **LM health is never the constraint, the site gate is**; geometry does
 > NOT predict difficulty (ρ does);
-> (e) control agreement 20/20, tests 15/15,
+> (e) control agreement 24/24, tests 15/15 (incl. the untouched seed3
+> holdout: 4/5 cells constructed with methods frozen — ρ=0 and E now
+> 4/4 seeds),
 > `make benchmark` GREEN (now with 4 claim-class guards: tier, ledger,
 > entanglement, counterfactual).
 
