@@ -34,12 +34,12 @@ and ablation selection reach 0.75–1.00 (lasso: 0.875–1.000 on the
 original 13-combo ladder; full range over 32 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
-**Composite Causal-Recovery F1** (site × direction, 14 methods × 34 combos,
-bootstrap 95% CIs): **lasso_probe 0.826 [0.78, 0.87]** leads a top tier of
-four statistically tied methods (postselect_logit 0.806, postselect_ridge
-0.802, intervention_anchored 0.759); the top three are CI-separated from
-elastic (0.622) and below, while intervention's CI grazes elastic's by
-0.006 at this n (reported, not fatal). Six principled attempts to beat
+**Composite Causal-Recovery F1** (site × direction, 14 methods × 38 combos,
+bootstrap 95% CIs): **lasso_probe 0.820 [0.78, 0.86]** leads a top tier of
+four statistically tied methods (postselect_logit 0.800, postselect_ridge
+0.797, intervention_anchored 0.749); the top three are CI-separated from
+elastic (0.603) and below, and intervention sits on the boundary
+(−0.006 at n=34, +0.017 at n=38 — reported as a margin, not a fixed line). Six principled attempts to beat
 lasso (refits, elastic+stability,
 intervention repair, σ(h·w) MLE, dictionary intervention) — **none beat it,
 and support selection, not direction, is the binding constraint from 0.85 →
@@ -110,7 +110,7 @@ Equivalents without make:
 
 ```bash
 /usr/bin/python3 -m pytest tests/ -q                 # data-truth + metric gates (15 tests)
-/usr/bin/python3 scripts/check_control_agreement.py  # 22/22 cells, exit-0 evidence
+/usr/bin/python3 scripts/check_control_agreement.py  # 24/24 cells, exit-0 evidence
 /usr/bin/python3 scripts/run_baselines.py taskC_seed0 1   # methods ladder (~5 s)
 ```
 

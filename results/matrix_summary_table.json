@@ -205,6 +205,22 @@
   },
   {
     "task": "D",
+    "seed": 3,
+    "gate": "PASS",
+    "site": 0.927,
+    "layer0": 0.5168,
+    "heldout_lm_ce": 1.5831,
+    "z_loss": 0.45,
+    "n_features": 2,
+    "overlap": 0.0,
+    "seconds": 995.4,
+    "cross": {
+      "z0_at_S1": 0.4962,
+      "z1_at_S0": 0.5214
+    }
+  },
+  {
+    "task": "D",
     "seed": 0,
     "gate": "PASS",
     "site": 0.9148,
@@ -336,6 +352,19 @@
     "n_features": 1,
     "overlap": 0.0,
     "seconds": 695.7,
+    "cross": {}
+  },
+  {
+    "task": "E",
+    "seed": 3,
+    "gate": "PASS",
+    "site": 1.0,
+    "layer0": 0.5108,
+    "heldout_lm_ce": 1.9974,
+    "z_loss": 0.002,
+    "n_features": 1,
+    "overlap": 0.0,
+    "seconds": 722.8,
     "cross": {}
   }
 ]

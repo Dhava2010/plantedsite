@@ -1,0 +1,98 @@
+[
+  {
+    "method": "random(mean100)",
+    "site_f1": 0.12625,
+    "direction_cosine": 0.09991799999999998,
+    "site_f1_std": 0.1408622997824471
+  },
+  {
+    "method": "ridge_topk",
+    "site_f1": 0.375,
+    "direction_cosine": 0.4613,
+    "composite_causal_f1": 0.173
+  },
+  {
+    "method": "stability_ridge",
+    "site_f1": 0.375,
+    "direction_cosine": 0.4814,
+    "composite_causal_f1": 0.1805
+  },
+  {
+    "method": "lasso_probe",
+    "site_f1": 0.625,
+    "direction_cosine": 0.8816,
+    "composite_causal_f1": 0.551
+  },
+  {
+    "method": "postselect_ridge",
+    "site_f1": 0.625,
+    "direction_cosine": 0.822,
+    "composite_causal_f1": 0.5138
+  },
+  {
+    "method": "postselect_ols",
+    "site_f1": 0.625,
+    "direction_cosine": 0.4164,
+    "composite_causal_f1": 0.2602
+  },
+  {
+    "method": "elastic_stability",
+    "site_f1": 0.5,
+    "direction_cosine": 0.6672,
+    "composite_causal_f1": 0.3336
+  },
+  {
+    "method": "postselect_logit",
+    "site_f1": 0.625,
+    "direction_cosine": 0.7918,
+    "composite_causal_f1": 0.4949
+  },
+  {
+    "method": "intervention_anchored",
+    "site_f1": 0.5,
+    "direction_cosine": 0.6066,
+    "composite_causal_f1": 0.3033
+  },
+  {
+    "method": "dict_intervention",
+    "site_f1": 0.25,
+    "direction_cosine": 0.1463,
+    "composite_causal_f1": 0.0366
+  },
+  {
+    "method": "pca",
+    "site_f1": 0.375,
+    "direction_cosine": 0.019,
+    "composite_causal_f1": 0.0071
+  },
+  {
+    "method": "fastica(abstain)",
+    "site_f1": 0.12625,
+    "direction_cosine": 0.09991799999999998,
+    "abstained": true
+  },
+  {
+    "method": "sae(abstain)",
+    "site_f1": 0.12625,
+    "direction_cosine": 0.09991799999999998,
+    "abstained": true
+  },
+  {
+    "method": "attribution",
+    "site_f1": 0.5,
+    "direction_cosine": 0.041,
+    "composite_causal_f1": 0.0205
+  },
+  {
+    "method": "ablation_loo",
+    "site_f1": 0.5,
+    "direction_cosine": 0.1928,
+    "composite_causal_f1": 0.0964
+  },
+  {
+    "method": "oracle(ceiling)",
+    "site_f1": 1.0,
+    "direction_cosine": 1.0,
+    "composite_causal_f1": 1.0
+  }
+]

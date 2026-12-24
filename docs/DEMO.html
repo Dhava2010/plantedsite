@@ -32,8 +32,8 @@
 transformer, and <b>along which direction</b> — with ground truth, because the
 feature was <i>planted under gradient routing</i> during training.</p>
 <p>
-  <span class="pill ok">22/22 cells validated</span>
-  <span class="pill ok">control agreement 22/22</span>
+  <span class="pill ok">24/24 cells validated</span>
+  <span class="pill ok">control agreement 24/24</span>
   <span class="pill ok">tests 15/15</span>
   <span class="pill ok">make benchmark GREEN</span>
   <span class="pill">full ledger: attempts_log.jsonl</span>
@@ -78,7 +78,7 @@ linearly. Formation always reaches 1.000; the interleave equilibrium is a per-ru
 <h2>3. The methods ladder</h2>
 <img src="../figures/methods_ladder.png" alt="methods ladder">
 <p class="mut">Naive probe-weight selection stalls at 0.50–0.75 site F1; sparsity-aware
-(lasso) and ablation selection reach 0.75–1.00 across 34 cell-layer combos
+(lasso) and ablation selection reach 0.75–1.00 across 38 cell-layer combos
 (0.875–1.000 on the original 13-combo ladder) —
 <b>the gap is method-limited, not information-limited.</b></p>
 
@@ -86,20 +86,20 @@ linearly. Formation always reaches 1.000; the interleave equilibrium is a per-ru
 <div class="card"><!-- COMPOSITE-TABLE:BEGIN -->
 <table>
 <tr><th>method</th><th class="num">composite mean</th><th class="num">95% bootstrap CI (B=2000)</th><th class="num">n</th></tr>
-<tr><td>oracle(ceiling)</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">34</td></tr>
-<tr><td>lasso_probe</td><td class="num">0.8257</td><td class="num">[0.7800, 0.8716]</td><td class="num">34</td></tr>
-<tr><td>postselect_logit</td><td class="num">0.8058</td><td class="num">[0.7539, 0.8560]</td><td class="num">34</td></tr>
-<tr><td>postselect_ridge</td><td class="num">0.8019</td><td class="num">[0.7493, 0.8536]</td><td class="num">34</td></tr>
-<tr><td>intervention_anchored</td><td class="num">0.7585</td><td class="num">[0.6972, 0.8155]</td><td class="num">34</td></tr>
-<tr><td>elastic_stability</td><td class="num">0.6225</td><td class="num">[0.5417, 0.7030]</td><td class="num">34</td></tr>
-<tr><td>postselect_ols</td><td class="num">0.5605</td><td class="num">[0.5045, 0.6190]</td><td class="num">34</td></tr>
-<tr><td>stability_ridge</td><td class="num">0.4350</td><td class="num">[0.3738, 0.4923]</td><td class="num">34</td></tr>
-<tr><td>ridge_topk</td><td class="num">0.4197</td><td class="num">[0.3640, 0.4767]</td><td class="num">34</td></tr>
-<tr><td>ablation_loo</td><td class="num">0.3009</td><td class="num">[0.2362, 0.3676]</td><td class="num">34</td></tr>
-<tr><td>pca</td><td class="num">0.2806</td><td class="num">[0.1426, 0.4334]</td><td class="num">19</td></tr>
-<tr><td>attribution</td><td class="num">0.1822</td><td class="num">[0.1403, 0.2253]</td><td class="num">34</td></tr>
-<tr><td>fastica</td><td class="num">0.0327</td><td class="num">[0.0197, 0.0484]</td><td class="num">28</td></tr>
-<tr><td>dict_intervention</td><td class="num">0.0189</td><td class="num">[0.0127, 0.0260]</td><td class="num">34</td></tr>
+<tr><td>oracle(ceiling)</td><td class="num">1.0000</td><td class="num">[1.0000, 1.0000]</td><td class="num">38</td></tr>
+<tr><td>lasso_probe</td><td class="num">0.8204</td><td class="num">[0.7757, 0.8594]</td><td class="num">38</td></tr>
+<tr><td>postselect_logit</td><td class="num">0.8003</td><td class="num">[0.7508, 0.8472]</td><td class="num">38</td></tr>
+<tr><td>postselect_ridge</td><td class="num">0.7969</td><td class="num">[0.7466, 0.8453]</td><td class="num">38</td></tr>
+<tr><td>intervention_anchored</td><td class="num">0.7488</td><td class="num">[0.6912, 0.8049]</td><td class="num">38</td></tr>
+<tr><td>elastic_stability</td><td class="num">0.6034</td><td class="num">[0.5313, 0.6739]</td><td class="num">38</td></tr>
+<tr><td>postselect_ols</td><td class="num">0.5451</td><td class="num">[0.4888, 0.6049]</td><td class="num">38</td></tr>
+<tr><td>stability_ridge</td><td class="num">0.4196</td><td class="num">[0.3618, 0.4813]</td><td class="num">38</td></tr>
+<tr><td>ridge_topk</td><td class="num">0.4040</td><td class="num">[0.3479, 0.4581]</td><td class="num">38</td></tr>
+<tr><td>ablation_loo</td><td class="num">0.3002</td><td class="num">[0.2422, 0.3636]</td><td class="num">38</td></tr>
+<tr><td>pca</td><td class="num">0.2409</td><td class="num">[0.1209, 0.3814]</td><td class="num">23</td></tr>
+<tr><td>attribution</td><td class="num">0.1759</td><td class="num">[0.1387, 0.2143]</td><td class="num">38</td></tr>
+<tr><td>fastica</td><td class="num">0.0313</td><td class="num">[0.0192, 0.0449]</td><td class="num">31</td></tr>
+<tr><td>dict_intervention</td><td class="num">0.0199</td><td class="num">[0.0141, 0.0260]</td><td class="num">38</td></tr>
 </table>
 <!-- COMPOSITE-TABLE:END -->
 <p class="mut">Six principled attempts to beat lasso — refits, elastic-net, stability,

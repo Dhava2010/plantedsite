@@ -55,13 +55,13 @@ for rho in sorted(by):
 
 # --- PAPER's quoted ρ=0 values (the replication claim)
 claims = {
-    "own mean": (0.9355, stats(by[0.0], "own")[0]),
+    "own mean": (0.9334, stats(by[0.0], "own")[0]),
     "own lo": (0.9145, stats(by[0.0], "own")[1]),
     "own hi": (0.9568, stats(by[0.0], "own")[2]),
-    "z0@S1 mean": (0.5028, stats(by[0.0], "c01")[0]),
+    "z0@S1 mean": (0.5011, stats(by[0.0], "c01")[0]),
     "z0@S1 lo": (0.4924, stats(by[0.0], "c01")[1]),
     "z0@S1 hi": (0.5098, stats(by[0.0], "c01")[2]),
-    "z1@S0 mean": (0.5165, stats(by[0.0], "c10")[0]),
+    "z1@S0 mean": (0.5177, stats(by[0.0], "c10")[0]),
     "z1@S0 lo": (0.5014, stats(by[0.0], "c10")[1]),
     "z1@S0 hi": (0.5280, stats(by[0.0], "c10")[2]),
 }
