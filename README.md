@@ -47,9 +47,10 @@ and support selection, not direction, is the binding constraint from 0.85 →
 overfits where support errors dominate.
 
 **Entanglement (Task D):** cross-site probes z_i@S_j track overlap exactly
-— **ρ=0: chance on three independently-built passing models (mean 0.503 /
-0.517, own-site 0.936; ranges [0.492, 0.528]) — no crosstalk is a
-construction property, not one lucky model** (3/3 seeds validated);
+— **ρ=0: chance on four independently-built passing models (mean 0.501 /
+0.518, own-site 0.933; ranges [0.492, 0.528]) — no crosstalk is a
+construction property, not one lucky model** (4/4 seeds validated,
+the fourth from the untouched holdout);
 ρ=0.5: 0.84/0.91 and ρ=1.0: **0.917 ≡ own-site** (identity by construction),
 each 1/3 seeds (replication cells honestly exhausted at 9 attempts). The
 per-ρ construction rule: **joint plant steps for private units (ρ=0),

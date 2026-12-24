@@ -29,15 +29,18 @@ unusually strong baseline** — six principled attempts to beat its 0.850
 composite (refits, elastic+stability, intervention repair, σ-structured MLE,
 dictionary intervention) all fail, and **support selection, not direction,
 is the binding constraint**; (3) **entanglement is a construction property:
-at unit-set overlap ρ=0 the cross-site readout sits at chance on three
-independently-built passing models** (mean 0.503/0.517 vs own-site 0.936),
+at unit-set overlap ρ=0 the cross-site readout sits at chance on four
+independently-built passing models** (mean 0.501/0.518 vs own-site 0.933),
 rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
 process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
 reported (80+ logged runs), with ablations showing the flag-LM aux loss is
 load-bearing (site collapses without it) and the k=8 recipe does not
-transfer to k=4/16 (both exhausted at 9 attempts). Closest prior work
+transfer to k=4/16 (both exhausted at 9 attempts). An **untouched seed3
+holdout** (all methods frozen before it ran) then constructed **4/5 further
+cells** — including a fourth independent ρ=0 model — with A-seed3 the only
+honest exhaustion. Closest prior work
 plants heads or adapter latents and scores patching/containment; no work
 scores unit-level site + direction for the diagnostic method family behind
 an LM-fidelity gate.
@@ -361,7 +364,8 @@ seed0).
 14 complete-ledger cells): unit-set *geometry* does **not** —
 Spearman(consecutive-unit-pairs, runs-to-pass) = **+0.015**, vs best-site
 **−0.248** (if anything, weakly the wrong way). The predictor is **overlap
-itself: ρ=0 validated 3/3 seeds; ρ>0 validated only 2/6** (seed0 only).
+itself: ρ=0 validated 4/4 seeds (incl. the untouched holdout);
+ρ>0 validated only 2/6** (seed0 only).
 An earlier NOTES claim that "seed2's clustered units made its cells harder"
 is therefore **retracted** — seed2-ρ0.0 passed at attempt1 (0.957); the
 four exhausted cells are all ρ>0 shared-unit cells regardless of geometry.
