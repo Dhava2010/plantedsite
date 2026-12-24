@@ -60,8 +60,9 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 ## Honest open problems (documented, not hidden)
 
 - Off-base construction at the *architecture* axes (d≠64, layer≠1)
-  remains unsolved under every tried recipe (36 logged runs, all with
-  healthy CE — λ=2.0 rescues the k-axes but not width or position).
+  remains unsolved under every tried recipe (44 off-base ledger runs,
+  all with healthy CE — the 14-run λ=2.0 rescue matrix splits the axes:
+  k passes at attempt0, width/position exhaust at6).
   The k≠8 axis is solved (λ=2.0, attempt0 both sizes).
 - ρ=0.5/ρ=1.0 pass only seed0 (2/6 seeds total) — reported as-is.
 - A-s3 holdout exhaustion; the composite's intervention↔elastic boundary
