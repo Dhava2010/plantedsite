@@ -14,7 +14,8 @@ checks = [
     (r"4/5", "holdout 4/5"),
     (r"15/15", "tests 15/15"),
     (r"0\.933|0\.9334", "four-model own-site"),
-    (r"14/21", "rebuild 14/21"),\n    (r"5/5 seeds", "E five-seed claim"),
+    (r"14/21", "rebuild 14/21"),
+    (r"5/5 seeds", "E five-seed claim"),
     (r"53 off-base", "off-base run count (PAPER+CLOSING)"),
     (r"187 logged runs", "total ledger count (PAPER)"),
 ]
