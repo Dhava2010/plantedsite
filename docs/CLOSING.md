@@ -35,7 +35,9 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 - **Zero-sum trajectory:** formation ends at site 1.000 / CE 4.37; CE repair
   crashes site to 0.724; recovery to 0.94 — the site must survive its own
   CE repair (why the gate needs both numbers).
-- **Ablation matrix complete:** λ aux-loss load-bearing (dose-response);
+- **Ablation matrix complete:** λ aux-loss load-bearing (dose-response
+  peaking at λ≈2 — λ=4.0 passes but sits below it, and doubled pressure
+  does not rescue the width axis);
   off-base axes k≠8, d≠64, plant-layer≠1 all exhaust under λ=1.0 with
   healthy CE — LM health is never the constraint, the site gate is — and a
   λ=2.0 rescue matrix splits them cleanly: **both k-axes pass at attempt0
