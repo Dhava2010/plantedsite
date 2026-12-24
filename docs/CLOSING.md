@@ -58,7 +58,9 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 ## Honest open problems (documented, not hidden)
 
 - Off-base construction (k≠8, d≠64, layer≠1) is unsolved under the current
-  recipe (30 logged runs, all with healthy CE).
+  recipe (33 logged runs, all with healthy CE — including a d=128 × λ=2.0
+  rescue attempt that also exhausted: even the site-dominating aux weight
+  does not transfer to the wide axis).
 - ρ=0.5/ρ=1.0 pass only seed0 (2/6 seeds total) — reported as-is.
 - A-s3 holdout exhaustion; the composite's intervention↔elastic boundary
   moves with n (reported as a margin).
