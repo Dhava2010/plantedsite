@@ -34,8 +34,12 @@ bad = False
 for pat, label in stale:
     for f, s in docs.items():
         for m in re.finditer(pat, s):
+            window = s[max(0, m.start() - 200):m.end() + 200]
+            if "n=38" in window or "+0.017" in window:
+                continue  # tier-boundary narrative legitimately cites n=34
             line = s[:m.start()].count("\n") + 1
             print(f"  STALE {label} in {f}:{line}")
             bad = True
 if not bad:
     print("  clean — no stale headline values")
+raise SystemExit(1 if bad else 0)
