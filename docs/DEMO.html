@@ -116,6 +116,15 @@ site to <b>0.724</b> by step1100, then site re-climbs to 0.94 while CE
 settles 1.61→1.26. The gate needs both numbers <i>because</i> of this
 trade — and why retries exist.</p>
 
+<h3>Off-base rescue matrix: shape rescues, architecture resists</h3>
+<img src="../figures/rescue_matrix.png" alt="rescue matrix">
+<p class="mut">Off-base construction (k≠8, d≠64, layer≠1) exhausts under the default
+recipe with healthy CE every time — then a λ=2.0 rescue (the aux weight that
+dominated site construction) splits the axes cleanly: <b>both unit-set-shape
+cells (k=4, k=16) pass at attempt0; width (d=128) and position (layer=2)
+exhaust at 6</b>. Construction difficulty is a shape×pressure interaction, not
+one phenomenon — 44 off-base ledger runs.</p>
+
 <h2>4. Entanglement (Task D)</h2>
 <img src="../figures/entanglement.png" alt="entanglement">
 <p class="mut">Cross-site readout tracks overlap exactly: ρ=0 sits at <b>chance on
