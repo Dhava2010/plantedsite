@@ -41,8 +41,11 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
   off-base axes k≠8, d≠64, plant-layer≠1 all exhaust under λ=1.0 with
   healthy CE — LM health is never the constraint, the site gate is — and a
   λ=2.0 rescue matrix splits them cleanly: **both k-axes pass at attempt0
-  (shape rescues), d=128 and layer2 exhaust (architecture/position
-  resist)**; geometry does not predict difficulty (ρ does).
+  (shape rescues; a λ=1.5 probe brackets the rescue threshold at
+  (1.5, 2.0] vs base k=8's (0.5, 1.0] — a shape change doubles the
+  required pressure), d=128 and layer2 exhaust even at λ=4.0
+  (architecture/position resist)**; geometry does not predict difficulty
+  (ρ does).
 - **Untouched seed3 holdout (methods frozen): 4/5 cells constructed** —
   C at attempt0 (4/4 seeds), E at attempt0 (4/4), B at attempt8, D-ρ0 at
   attempt7 (4/4); A-s3 honestly exhausted at6.
