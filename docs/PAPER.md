@@ -545,13 +545,15 @@ decay together.
   exhausted at 9 attempts under λ=1.0 construct *immediately* under the
   site-dominating aux weight: the k-sweep open problem is **solved by a
   recipe interaction**, and the first off-base successes of the study.
-  d=128 × λ=2.0 (0.867) and plant-layer2 × λ=2.0 (0.707) both
-  exhausted — the rescue matrix is a clean split: **both unit-set-shape
-  axes (k=4, k=16) rescue at attempt0; both architecture/position axes
-  (width, layer) resist even the strongest aux pressure.** Construction
+  d=128 × λ=2.0 (best 0.867) and plant-layer2 × λ=2.0 (best 0.733)
+  both **exhaust at the extended 6-attempt budget** (declining/flat
+  draws: 0.77→0.64 and 0.72→0.73) — the rescue matrix is a clean split
+  confirmed at equal budget: **both unit-set-shape axes (k=4, k=16)
+  rescue at attempt0; both architecture/position axes (width, layer)
+  exhaust at6 even under the strongest aux pressure.** Construction
   difficulty is therefore not one phenomenon but an interaction: aux
   pressure scales with how many units must be found (shape), not with
-  where the layer sits or how wide it is.
+  where the layer sits or how wide it is (21 rescue runs total).
 - **Architecture scaling (d=128, k=8, chance k/d = 0.0625): exhausted at
   6 attempts, best 0.8758** (rounds: 0.820/0.811/0.876 then
   0.850/0.670/0.724) — while held-out CE stays *better* than the base
