@@ -15,7 +15,7 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
 
 - **24/24 control agreement** (every validated cell: flags readable at L0,
   oracle z at chance at L0, site readable, no direction leak, site beats L0
-  by ≥0.15), **tests 15/15**, `make benchmark` GREEN with four claim guards
+  by ≥0.15), **tests 15/15**, `make benchmark` GREEN with five claim guards
   (tier, ledger, entanglement, counterfactual).
 - **Methods ladder / composite (n=38 cell-layer combos, bootstrap CIs):**
   lasso 0.820 [0.776, 0.859] leads a four-method statistical tier; the top

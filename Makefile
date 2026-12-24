@@ -47,7 +47,7 @@ benchmark: test control summary figures
 	$(PYTHON) scripts/check_entanglement.py
 	$(PYTHON) scripts/check_counterfactual.py
 	$(PYTHON) scripts/check_docs_consistency.py
-	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement + counterfactual"
+	@echo "BENCHMARK GREEN: tests + control + summaries + figures + tier + ledger + entanglement + counterfactual + docs-consistency"
 
 # Reproduce the full validated matrix. Skip semantics: an existing PASS is
 # never retrained, an exhausted cell (attempt >= max) auto-skips, so on this

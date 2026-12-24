@@ -579,7 +579,7 @@ make full             # all five tasks with the per-ρ construction recipes
 
 1. **Fresh `git clone` → `make benchmark` exits 0** — 15 tests, control
    agreement, all summaries and figures regenerated from committed
-   results, all four claim guards passing (no `.pt` files needed).
+   results, all five claim guards passing (no `.pt` files needed).
 2. **`make full` on the existing checkout exits 0** — every matrix
    invocation skips PASS/exhausted cells correctly, then baselines and
    benchmark re-verify (skip semantics proven, not assumed).

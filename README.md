@@ -102,7 +102,7 @@ results/          reports, oracles, models, baselines, attempts log
 ## Quickstart (M4 Mac, Python 3.9 with torch — use `/usr/bin/python3`)
 
 ```bash
-make benchmark     # ONE command: tests + control + summaries + figures + 4 claim guards (~1 min, CPU)
+make benchmark     # ONE command: tests + control + summaries + figures + 5 claim guards (~1 min, CPU)
 make baselines     # re-run every cell×layer method table (~4 min, GPU)
 make full          # full matrix, per-rho recipes (fresh clone ~3 h GPU; existing checkout skips PASS/exhausted, ~5 min)
 make quick         # 1-minute plumbing run of the whole pipeline
@@ -117,7 +117,7 @@ Equivalents without make:
 ```
 
 Verified on a fresh `git clone`: `make benchmark` exits 0 (15 tests +
-control agreement + summaries + figures + all four claim guards), and a
+control agreement + summaries + figures + all five claim guards), and a
 **from-scratch rebuild** (reports stripped, the entire A/B/C/D/E matrix
 retrained with validation-retry) reconstructed **14/21 cells in 80
 runs**, with the pass-rate structure matching the originals: A 2/3 and
