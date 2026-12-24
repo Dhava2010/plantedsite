@@ -63,11 +63,11 @@ every attempt logged, pass rate reported.</p>
 <div class="card">
 <table>
 <tr><th>task</th><th>target z</th><th>structure</th><th>validated cells</th></tr>
-<tr><td>A</td><td>f<sub>t</sub> ⊕ f<sub>t−1</sub></td><td>two-stream XOR</td><td class="ok">3/3 (attempts 1,2,2)</td></tr>
-<tr><td>B</td><td>parity of 3 flags (t, t−1, t−2)</td><td>two-back chain</td><td class="ok">3/3 (attempts 3,6,8)</td></tr>
-<tr><td>C</td><td>fA<sub>t</sub> ⊕ fB<sub>t−1</sub></td><td>cross-stream, 2 embeddings</td><td class="ok">3/3 (attempt 1 each)</td></tr>
+<tr><td>A</td><td>f<sub>t</sub> ⊕ f<sub>t−1</sub></td><td>two-stream XOR</td><td class="ok">3/4 (attempts 1,2,2; s3 exhausted)</td></tr>
+<tr><td>B</td><td>parity of 3 flags (t, t−1, t−2)</td><td>two-back chain</td><td class="ok">4/4 (attempts 3,6,8,9)</td></tr>
+<tr><td>C</td><td>fA<sub>t</sub> ⊕ fB<sub>t−1</sub></td><td>cross-stream, 2 embeddings</td><td class="ok">4/4 (attempt 0 each)</td></tr>
 <tr><td>D</td><td>twin XOR features</td><td>unit-set overlap ρ ∈ {0, .5, 1}</td><td class="ok">3/3 (joint / +50% / +100%)</td></tr>
-<tr><td>E</td><td>f<sub>t−1</sub> ⊕ f<sub>t−2</sub> (no t−0)</td><td>pure-memory retrieval</td><td class="ok">3/3 (attempt 0 each)</td></tr>
+<tr><td>E</td><td>f<sub>t−1</sub> ⊕ f<sub>t−2</sub> (no t−0)</td><td>pure-memory retrieval</td><td class="ok">4/4 (attempt 0 each)</td></tr>
 </table>
 <p class="mut">Why retries exist is itself a result: site storage and LM damage occupy the
 <b>same parameters</b> (measured: <code>linear1</code> ≈ +1.2 CE <i>and</i> the only
@@ -119,11 +119,12 @@ trade — and why retries exist.</p>
 <h2>4. Entanglement (Task D)</h2>
 <img src="../figures/entanglement.png" alt="entanglement">
 <p class="mut">Cross-site readout tracks overlap exactly: ρ=0 sits at <b>chance on
-three independently-built passing models</b> (mean 0.503/0.517, own-site
-0.936 — no crosstalk is a construction property, not one lucky model),
+four independently-built passing models</b> (mean 0.501/0.518, own-site
+0.933 — no crosstalk is a construction property, not one lucky model;
+the fourth from the untouched seed3 holdout),
 ρ=0.5 partial (0.84/0.91), ρ=1.0 identity (0.917 ≡ own-site). Constructing
 ρ=0 exposed that feature <b>rotation halves private-unit pressure</b> —
-joint plant steps passed all three seeds where rotation could not, while
+joint plant steps passed all four seeds where rotation could not, while
 shared-unit cells (ρ&gt;0) prefer rotation (the per-ρ construction rule).
 The figure's right panel adds the <b>necessity</b> side: masking the shared
 units hurts z0 at ρ=0.5 (0.635) while z1 survives (0.964) — yet z1 still
