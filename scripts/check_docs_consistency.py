@@ -15,6 +15,8 @@ checks = [
     (r"15/15", "tests 15/15"),
     (r"0\.933|0\.9334", "four-model own-site"),
     (r"14/21", "rebuild 14/21"),
+    (r"53 off-base", "off-base run count (PAPER+CLOSING)"),
+    (r"187 logged runs", "total ledger count (PAPER)"),
 ]
 print(f"{'claim':30s} docs")
 for pat, label in checks:
