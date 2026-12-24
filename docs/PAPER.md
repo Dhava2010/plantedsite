@@ -35,7 +35,7 @@ rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
 process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
-reported (80+ logged runs), with ablations showing the flag-LM aux loss is
+reported (177 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
 load-bearing (site collapses without it); the k=8 recipe does not
 transfer to k=4/16 at λ=1.0 (both exhausted at 9 attempts) but **λ=2.0
 rescues both at attempt0** — construction difficulty splits into
@@ -580,8 +580,9 @@ decay together.
   (write pressure per unit dilutes as the layer widens, the unit set
   changes shape, or the write moves off the layer whose activations the
   aux-LM pressure rewards). Off-base construction is an open problem the
-  benchmark reports rather than hides (33 logged runs across the three
-  axes plus the λ×d rescue; `results/matrix/attempts_log.jsonl`).
+  benchmark reports rather than hides (44 off-base ledger runs: 30 at
+  λ=1.0 across four axes + 14 in the λ=2.0 rescue matrix —
+  `scripts/count_rescue_runs.py`).
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.
