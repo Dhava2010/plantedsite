@@ -52,7 +52,7 @@ an LM-fidelity gate.
 ## 1. Introduction & Prior Art
 
 The claim we verified against fresh literature (2026-12-19/20, **refreshed
-2026-12-21 after the mid-week scoop check**): several works now plant known
+2026-12-21/22/24/25 — four scans; #4 found nothing new**): several works now plant known
 structure inside trained models — so the naive "nobody plants" framing is
 dead — but **no work scores unit-level site F1 *and* direction recovery for
 the diagnostic method family (probe / SAE / ICA / attribution / ablation)

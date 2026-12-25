@@ -9,9 +9,10 @@ unit set), with a fidelity gate proving the LM survived. Five oracle tasks
 (A–E), a method ladder of 14 diagnostic/localization methods, and five
 claim-class guards enforce every headline number. The prior-art gap —
 unit-level site × direction for the method family behind an LM-fidelity
-gate — survived three fresh literature refreshes (2026-12-21, 12-22,
-12-24) and was strengthened by each (InterpBench/TracrBench and the
-SAE ground-truth family were found and cited mid-week).
+gate — survived four fresh literature refreshes (2026-12-21, 12-22,
+12-24, 12-25; #4 found nothing new) and was strengthened by each
+(InterpBench/TracrBench and the SAE ground-truth family were found and
+cited mid-week).
 
 ## The evidence (all script-generated; see docs/PAPER.md for citations)
 
