@@ -51,8 +51,8 @@ overfits where support errors dominate.
 — **ρ=0: chance on four independently-built passing models (mean 0.501 /
 0.518, own-site 0.933; ranges [0.492, 0.528]) — no crosstalk is a
 construction property, not one lucky model** (4/4 seeds validated,
-the fourth from the untouched holdout — whose overall verdict was 4/5
-cells constructed with all methods frozen);
+from the untouched holdout — whose overall verdict across every task
+and ρ was 4/7 cells constructed with all methods frozen);
 ρ=0.5: 0.84/0.91 and ρ=1.0: **0.917 ≡ own-site** (identity by construction),
 each 1/3 seeds (replication cells honestly exhausted at 9 attempts). The
 per-ρ construction rule: **joint plant steps for private units (ρ=0),

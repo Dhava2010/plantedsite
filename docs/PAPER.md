@@ -35,15 +35,16 @@ rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
 process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
-reported (187 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
+reported (194 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
 load-bearing (site collapses without it); the k=8 recipe does not
 transfer to k=4/16 at λ=1.0 (both exhausted at 9 attempts) but **λ=2.0
 rescues both at attempt0** — construction difficulty splits into
 unit-set-shape (rescuable) vs architecture/position (resistant)
 components. An **untouched seed3
-holdout** (all methods frozen before it ran) then constructed **4/5 further
-cells** — including a fourth independent ρ=0 model — with A-seed3 the only
-honest exhaustion. Closest prior work
+holdout** (all methods frozen before it ran, now spanning every task and
+ρ) then constructed **4/7 further cells** — including a fourth
+independent ρ=0 model — with A-seed3 and both ρ>0 seed3 cells the honest
+exhaustions. Closest prior work
 plants heads or adapter latents and scores patching/containment; no work
 scores unit-level site + direction for the diagnostic method family behind
 an LM-fidelity gate.
@@ -278,11 +279,13 @@ A=lax / B=lx, `--max-attempts 3`; C = plain defaults, 3/3 at attempt0):
 | B-s3 | 9 | 1 | 0:F@0.749, 1:F@0.555, 2:F@0.714, 3:F@0.613, 4:F@0.785, 5:F@0.674, 6:F@0.732, 7:F@0.822, 8:P@0.994 |
 | C-s3 | 1 | 1 | 0:P@0.950 |
 
-§ Seed3 rows are the **untouched holdout** (methods frozen before it ran):
-4/5 constructed — C at attempt0 (4/4 C seeds at attempt0), B at attempt8
-(mirroring B-s2's history), E at attempt0 (E now 5/5 seeds, four at
-attempt0 — seed4 added by the CE-trend prediction test),
-D-ρ=0 at attempt7 (4/4 ρ0.0 seeds); A honestly exhausted at6.
+§ Seed3 rows are the **untouched holdout** (methods frozen before it ran,
+now spanning every task × ρ): **4/7 constructed** — C at attempt0 (4/4 C
+seeds), B at attempt8 (mirroring B-s2's history), E at attempt0 (E now
+5/5 seeds, four at attempt0), D-ρ=0 at attempt7 (4/4 ρ0.0 seeds); A
+exhausted at6, and D-ρ0.5/D-ρ1.0 seed3 both exhausted at3 (near-misses
+0.889/0.845 at attempt0) — extending the ρ>0 limitation to 2/8 on
+unseen seeds.
 
 † B-s0 attempt0 hit site 0.900 but failed the CE gate — the fidelity contract
 catching the site/CE trade in the wild.
@@ -388,7 +391,8 @@ seed0).
 Spearman(consecutive-unit-pairs, runs-to-pass) = **+0.015**, vs best-site
 **−0.248** (if anything, weakly the wrong way). The predictor is **overlap
 itself: ρ=0 validated 4/4 seeds (incl. the untouched holdout);
-ρ>0 validated only 2/6** (seed0 only).
+ρ>0 validated only 2/8** — seed0 only, with seed3 screening
+exhausting both ρ values (near-misses 0.889/0.845 at attempt0).
 An earlier NOTES claim that "seed2's clustered units made its cells harder"
 is therefore **retracted** — seed2-ρ0.0 passed at attempt1 (0.957); the
 four exhausted cells are all ρ>0 shared-unit cells regardless of geometry.

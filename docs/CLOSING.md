@@ -46,7 +46,8 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
   required pressure), d=128 and layer2 exhaust even at λ=4.0
   (architecture/position resist)**; geometry does not predict difficulty
   (ρ does).
-- **Untouched seed3 holdout (methods frozen): 4/5 cells constructed** —
+- **Untouched seed3 holdout (methods frozen, every task × ρ): 4/7 cells
+  constructed** —
   C at attempt0 (4/4 seeds), E at attempt0 (4/4), B at attempt8, D-ρ0 at
   attempt7 (4/4); A-s3 honestly exhausted at6.
 - **Three-layer reproduction:** fresh clone → `make benchmark` EXIT:0;
@@ -70,7 +71,8 @@ gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
   attempt0, width/position exhaust at6, and λ=4.0 double-pressure on
   width also exhausts).
   The k≠8 axis is solved (λ=2.0, attempt0 both sizes).
-- ρ=0.5/ρ=1.0 pass only seed0 (2/6 seeds total) — reported as-is.
+- ρ=0.5/ρ=1.0 pass only seed0 (2/8 seeds total — seed3 screening
+  exhausted both ρ with near-misses 0.889/0.845) — reported as-is.
 - A-s3 holdout exhaustion; the composite's intervention↔elastic boundary
   moves with n (reported as a margin).
 - The residual 0.82 → 1.0 gap in composite recovery (support selection).

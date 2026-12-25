@@ -11,13 +11,13 @@ checks = [
     (r"0\.5011|0\.501/0\.518|0\.501 \[", "four-model z0@S1 mean"),
     (r"28/28", "control agreement"),
     (r"40 combos|40 cell-layer|n=40|n = 40", "composite n=40"),
-    (r"4/5", "holdout 4/5"),
+    (r"4/7", "holdout 4/7"),
     (r"15/15", "tests 15/15"),
     (r"0\.933|0\.9334", "four-model own-site"),
     (r"14/21", "rebuild 14/21"),
     (r"5/5 seeds", "E five-seed claim"),
     (r"53 off-base", "off-base run count (PAPER+CLOSING)"),
-    (r"187 logged runs", "total ledger count (PAPER)"),
+    (r"194 logged runs", "total ledger count (PAPER)"),
 ]
 print(f"{'claim':30s} docs")
 for pat, label in checks:
