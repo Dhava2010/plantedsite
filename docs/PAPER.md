@@ -229,7 +229,7 @@ fixed. Paired vs lasso: postselect_logit beats it on 10/40 combos
 (mean Δ −0.0195, i.e., its L1 wins don't outweigh its L2 losses).
 
 **H2 verdict (honest negative with structure):** six principled improve-
-ments over lasso were tried and none beat its 0.8314 mean —
+ments over lasso were tried and none beat its 0.8215 mean —
 (1) ridge-on-support refit, (2) OLS-on-support (0.546: collinear support
 makes support-restricted fits unstable), (3) elastic-net + bootstrap
 stability (0.603: fixed-α loses to lasso's per-cell grid), (4)
