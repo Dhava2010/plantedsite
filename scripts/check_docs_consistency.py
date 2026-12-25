@@ -31,6 +31,9 @@ stale = [
     (r"n=34|34 combos", "old composite n=34"),
     (r"mean 0\.5028|0\.5028 \[", "old z0 mean"),
     (r"3/3 seeds validated", "old 3/3 claim"),
+    (r"32 cell-layer combos", "old composite 32"),
+    (r"44 off-base", "old off-base count 44"),
+    (r"each 1/3 seeds", "old per-rho seed count"),
 ]
 print("\nstale-value scan:")
 bad = False

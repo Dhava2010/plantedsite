@@ -31,7 +31,7 @@ site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE �
 **Finding:** site selection is **method-limited, not information-limited** —
 naive probe-weight selection stalls at 0.50–0.75 while sparsity-aware (L1)
 and ablation selection reach 0.75–1.00 (lasso: 0.875–1.000 on the
-original 13-combo ladder; full range over 32 cell-layer combos); a residual
+original 13-combo ladder; full range over 40 cell-layer combos); a residual
 gap and sub-unit direction error remain the open frontier.
 
 **Composite Causal-Recovery F1** (site × direction, 14 methods × 40 combos,
@@ -54,7 +54,8 @@ construction property, not one lucky model** (4/4 seeds validated,
 from the untouched holdout — whose overall verdict across every task
 and ρ was 4/7 cells constructed with all methods frozen);
 ρ=0.5: 0.84/0.91 and ρ=1.0: **0.917 ≡ own-site** (identity by construction),
-each 1/3 seeds (replication cells honestly exhausted at 9 attempts). The
+each 1/4 seeds (seed0 passes; seeds1-2 exhausted at 9 and seed3 at 3 on
+the untouched holdout — the limitation is reported, not hidden). The
 per-ρ construction rule: **joint plant steps for private units (ρ=0),
 rotation for shared units (ρ>0)** — rotation halves private-unit pressure
 while joint's simultaneous gradients conflict on shared rows.
@@ -89,7 +90,7 @@ off-base axes (k≠8, d≠64, layer≠1) all exhaust at λ=1.0 with healthy CE �
 but a λ=2.0 rescue matrix splits them cleanly: **k=4 and k=16 pass at
 attempt0; d=128 and layer=2 exhaust at 6** — aux pressure scales with
 *unit-set shape* (how many units must be found), not width or position
-(44 off-base ledger runs; `figures/rescue_matrix.png`).
+(53 off-base ledger runs; `figures/rescue_matrix.png`).
 
 ## Layout
 
