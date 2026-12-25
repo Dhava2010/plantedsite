@@ -230,12 +230,12 @@ fixed. Paired vs lasso: postselect_logit beats it on 10/40 combos
 
 **H2 verdict (honest negative with structure):** six principled improve-
 ments over lasso were tried and none beat its 0.8314 mean —
-(1) ridge-on-support refit, (2) OLS-on-support (0.567: collinear support
+(1) ridge-on-support refit, (2) OLS-on-support (0.546: collinear support
 makes support-restricted fits unstable), (3) elastic-net + bootstrap
-stability (0.689: fixed-α loses to lasso's per-cell grid), (4)
-**intervention-anchored support repair** (0.767: ablation drops too noisy —
+stability (0.603: fixed-α loses to lasso's per-cell grid), (4)
+**intervention-anchored support repair** (0.746: ablation drops too noisy —
 it *broke* C's correct support 1.0→0.75), (5) **postselect_logit**
-(0.8125, closest): unpenalized logistic MLE on the lasso support — the
+(0.802, closest): unpenalized logistic MLE on the lasso support — the
 estimator structurally matched to z = σ(h·w) — **wins direction on 3/4 L1
 cells (0.9929 vs 0.9375 on C, +0.055) but loses at L2**, where support
 errors make the unpenalized MLE overfit while lasso's L1 shrinkage stays

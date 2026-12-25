@@ -33,6 +33,7 @@ stale = [
     (r"3/3 seeds validated", "old 3/3 claim"),
     (r"32 cell-layer combos", "old composite 32"),
     (r"44 off-base", "old off-base count 44"),
+    (r"0\.8314", "old lasso mean 0.8314"),
     (r"each 1/3 seeds", "old per-rho seed count"),
 ]
 print("\nstale-value scan:")
