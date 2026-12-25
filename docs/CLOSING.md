@@ -62,7 +62,8 @@ cited mid-week).
 
 ## How to look at it
 
-1. **Paper:** `docs/PAPER.md` (6 sections, 6 captioned+referenced figures).
+1. **Paper:** `docs/PAPER.md` (6 sections, 6 captioned+referenced figures) —
+   or `docs/PAPER.pdf` for reading (16 pages, same content, rendered).
 2. **Demo:** `docs/DEMO.html` (+ `docs/demo_recording.mp4`, 14 s scroll).
 3. **README:** headline numbers + one-command reproduction.
 4. **Verify:** `make benchmark` (exits 0 on a fresh clone — proven).
