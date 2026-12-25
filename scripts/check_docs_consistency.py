@@ -47,6 +47,13 @@ for pat, label in stale:
             line = s[:m.start()].count("\n") + 1
             print(f"  STALE {label} in {f}:{line}")
             bad = True
+# rendered PDF must not be older than its source
+import os
+pdf = "docs/PAPER.pdf"
+if os.path.exists(pdf) and os.path.getmtime("docs/PAPER.md") > os.path.getmtime(pdf):
+    print("  STALE docs/PAPER.pdf older than docs/PAPER.md — re-render "
+          "(pandoc -s docs/PAPER.md -o docs/_paper_print.html, then print-to-PDF)")
+    bad = True
 if not bad:
     print("  clean — no stale headline values")
 raise SystemExit(1 if bad else 0)
