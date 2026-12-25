@@ -345,12 +345,12 @@ probes z_i read at S_j are the entanglement diagnostic.
 | ρ | construction | validated seeds | own site (mean±range) | z0@S1 | z1@S0 | gate | held-out CE |
 |---|---|---|---|---|---|---|---|
 | 0.0 | **joint** | **4/4 (seeds 0,1,2,3)** | 0.9334 [0.9145, 0.9568] | **0.5011** [0.4924, 0.5098] | **0.5177** [0.5014, 0.5280] | **PASS×4** | 1.474–1.583 |
-| 0.5 | rotation +50% | 1/3 (seed0; seeds1/2 exhausted at9 runs each, best 0.847/0.877) | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
-| 1.0 | rotation +100% | 1/3 (seed0; seeds1/2 exhausted at9, best 0.645/0.796) | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
+| 0.5 | rotation +50% | 1/4 (seed0; seeds1/2 exhausted at9 runs each, best 0.847/0.877; seed3 exhausted at3 after a 0.889 near-miss) | 0.9148 | 0.8378 | 0.9088 | **PASS** | 1.7025 |
+| 1.0 | rotation +100% | 1/4 (seed0; seeds1/2 exhausted at9, best 0.645/0.796; seed3 exhausted at3 after a 0.845 near-miss) | 0.9169 | **0.9169** | 0.9878 | **PASS** | 1.3619 |
 
 **The headline is replicated: at ρ=0, cross-site readout sits at chance on
 four independently-built passing models (mean 0.501/0.518, range entirely
-within [0.492, 0.528]) while own-site averages 0.936** — no crosstalk is a
+within [0.492, 0.528]) while own-site averages 0.933** — no crosstalk is a
 property of the construction, not one lucky model. The ρ dose-response
 (n=1 at 0.5/1.0) shows the readout climbing to 0.84/0.91 and 0.92/0.99.
 
