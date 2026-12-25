@@ -153,11 +153,11 @@ in `tests/test_metrics.py` (15 tests, green).
   0.0, random → 0.0002.
 
 **Control-benchmark agreement** (`scripts/check_control_agreement.py`, exit-0
-evidence): on all 12 validated cells, C1 input flags readable at layer 0
+evidence): on all 28 validated cells, C1 input flags readable at layer 0
 (0.91–1.00), C2 z at chance at layer 0 (0.49–0.56), C3 site readable
 (0.91–0.997), C4 no direction leak at layer 0 (−0.10–0.18), C5 site beats
 layer-0 z by ≥0.15 everywhere — **28/28 PASS** (every validated cell,
-including all three Task-E seeds, both λ-variants, and the trajectory
+including all five Task-E seeds, both λ-variants, and the trajectory
 snapshot cell): the probe machinery reads
 what should be readable and refuses what should not, so method scores are
 about the methods, not the measurement.
