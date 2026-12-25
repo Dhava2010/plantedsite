@@ -97,6 +97,8 @@ attempt0; d=128 and layer=2 exhaust at 6** — aux pressure scales with
 ```
 ARCHITECTURE.md   claim, prior art, design, risks, week plan
 docs/PAPER.md     paper-style writeup (every number script-produced)
+docs/PAPER.pdf    rendered PDF (pandoc HTML + headless print; regenerate:
+                  pandoc -s docs/PAPER.md -o docs/_paper_print.html, then print-to-PDF)
 NOTES.md          timestamped debug/experiment log (the real history)
 src/plant/        model, gradient routing, 5-phase training
 src/tasks/        A (XOR), B (3-bit parity), C (cross-stream), D (twin/overlap),
