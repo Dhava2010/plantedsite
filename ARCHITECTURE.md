@@ -28,15 +28,15 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > a logged attempt ledger (per-run pass ≈ 27% A+B over 22 runs,
 > 100% C).
 
-> **Day-4 empirical status (2026-12-22):** **H2's verdict is in — the bar
+> **Day-4→6 empirical status (2026-12-22, updated through 12-25):** **H2's verdict is in — the bar
 > is NOT met: six principled attempts (ridge/OLS refits, elastic+stability,
 > intervention-anchored repair, σ(h·w)-MLE postselect, dictionary
-> intervention) none beat lasso's 0.8314 composite** (top tier of four
+> intervention) none beat lasso's 0.8215 composite at n=40** (top tier of four
 > statistically tied; support selection is the binding constraint 0.85→1.0)
 > — shipped as the structured negative §4.1/§4.7 of PAPER. Beyond the
 > registered hypotheses: (a) **the site is now causally validated** —
 > zero AND distribution-preserving scramble interventions drop the readout
-> to chance on all FIVE tasks (15 validated cells) with non-overlapping
+> to chance on all FIVE tasks (20 validated L1 cells) with non-overlapping
 > 5-seed CIs, feature-selective on D, diffusing at L2, and a causal-mass
 > curve (probe top-4 restores 97% vs random 71%); (b) ρ=0 entanglement
 > replicated 3/3 seeds (cross-readout 0.503/0.517 vs own 0.936);
@@ -49,10 +49,10 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > d/layer exhaust (architecture/position resist)**; geometry does NOT
 > predict difficulty (ρ does);
 > (e) control agreement 28/28, tests 15/15 (incl. the untouched seed3
-> holdout: 4/7 cells constructed with methods frozen — ρ=0 and E now
-> 4/4 seeds),
-> `make benchmark` GREEN (now with 4 claim-class guards: tier, ledger,
-> entanglement, counterfactual).
+> holdout: 4/7 cells constructed with methods frozen — ρ=0 now 4/4
+> seeds, E 5/5),
+> `make benchmark` GREEN (now with 5 claim-class guards: tier, ledger,
+> entanglement, counterfactual, docs-consistency).
 
 ## 2. Why this is novel (prior-art scan, 2026-12-19/20)
 
@@ -85,8 +85,9 @@ Re-verification pass 1 (2026-12-20 00:26): fresh web/arXiv searches for planted-
 ```
 src/
   plant/      gradient-routing planting + training loops; plant-fidelity gate (>=90% site purity)
-  tasks/      (a) planted sparse-feature sequence task  (b) planted modular-addition/parity (grokking)
-              (c) planted IOI-style synthetic task      + entanglement-angle sweep {15,45,90} deg
+  tasks/      as-built: A-E (see PAPER §2) — two-stream XOR, parity-3, cross-stream,
+              twin/overlap-ρ, pure-memory XOR; the Day-1 angle sweep {15,45,90}°
+              became the unit-set overlap sweep ρ ∈ {0, 0.5, 1.0}
   oracle/     ground-truth JSON per model: planted directions, (layer, unit) sites, causal readout heads
   baselines/  ridge probe · TopK/ReLU SAE (L0 sweep) · whitening+FastICA · PCA · attribution patching
               controls: activation patching (upper bound, labeled), random direction/unit (must ~0)
@@ -109,11 +110,15 @@ scripts/      make-benchmark pipeline: every table regenerated from raw JSON in 
 - **Mac (this machine):** primary dev + training (sub-1M-param transformers — minutes each on CPU/MPS).
 - **`ssh lap`** (Debian, 8 cores, 23 GB): seed/ablation sweeps in parallel.
 - **`ssh pc`** (GTX 1060): optional extra-seed farm only; **no result depends on it** (sm61, no FlashAttention).
-- Everything reproducible: `python -m scripts.benchmark` regenerates every table/figure from raw JSON.
+- Everything reproducible: `make benchmark` regenerates every table/figure from raw JSON (verified exit-0 on a fresh clone).
 
 ## 5. Statistics
 
-3 seeds × 3 tasks × 3 entanglement angles minimum; bootstrap 95% CIs; paired significance tests on method-vs-baseline deltas; pre-registered thresholds (H1, H2) — no post-hoc metric shopping; ablation matrix in §evaluation (intervention loss on/off, planting mechanism, feature count, overcompleteness, L0 sweep, grokking stage).
+As-run: 5 tasks × up to 5 seeds × ρ ∈ {0, 0.5, 1.0}; bootstrap 95% CIs
+(B=2000); paired significance on method-vs-baseline deltas; pre-registered
+thresholds (H1, H2) — no post-hoc metric shopping; ablation matrix
+COMPLETE (λ dose-response incl. 1.5/4.0 probes, k ∈ {4,8,16}, d ∈ {64,128},
+plant-layer ∈ {1,2}, ρ, seeds, geometry — see PAPER §4.6/§5).
 
 ## 6. Risk register
 
