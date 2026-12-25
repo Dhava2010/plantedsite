@@ -39,7 +39,7 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > to chance on all FIVE tasks (20 validated L1 cells) with non-overlapping
 > 5-seed CIs, feature-selective on D, diffusing at L2, and a causal-mass
 > curve (probe top-4 restores 97% vs random 71%); (b) ρ=0 entanglement
-> replicated 3/3 seeds (cross-readout 0.503/0.517 vs own 0.936);
+> replicated 4/4 seeds (cross-readout 0.501/0.518 vs own 0.933);
 > (c) Task E (pure-memory XOR) constructed attempt0 and holds both evidence
 > lines; (d) ablations — the matrix is COMPLETE: λ aux-loss load-bearing
 > (dose-response); the three construction-regime axes k≠8 / d≠64 /
