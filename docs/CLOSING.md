@@ -6,17 +6,19 @@ and its direction, in a language model, when you know the answer by
 construction?* The ground truth is planted during ordinary LM training by
 constraining only where the gradient may write (gradient routing to a named
 unit set), with a fidelity gate proving the LM survived. Five oracle tasks
-(A–E), a method ladder of 14 diagnostic/localization methods, and four
+(A–E), a method ladder of 14 diagnostic/localization methods, and five
 claim-class guards enforce every headline number. The prior-art gap —
 unit-level site × direction for the method family behind an LM-fidelity
-gate — survived three fresh literature refreshes (2026-12-21, 12-22 ×2).
+gate — survived three fresh literature refreshes (2026-12-21, 12-22,
+12-24) and was strengthened by each (InterpBench/TracrBench and the
+SAE ground-truth family were found and cited mid-week).
 
 ## The evidence (all script-generated; see docs/PAPER.md for citations)
 
 - **28/28 control agreement** (every validated cell: flags readable at L0,
   oracle z at chance at L0, site readable, no direction leak, site beats L0
   by ≥0.15), **tests 15/15**, `make benchmark` GREEN with five claim guards
-  (tier, ledger, entanglement, counterfactual).
+  (tier, ledger, entanglement, counterfactual, docs-consistency).
 - **Methods ladder / composite (n=40 cell-layer combos, bootstrap CIs):**
   lasso 0.820 [0.776, 0.859] leads a four-method statistical tier; the top
   three are CI-separated from elastic (0.603) and below; intervention_anchored
