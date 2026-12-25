@@ -20,16 +20,17 @@ SAE ground-truth family were found and cited mid-week).
   by ≥0.15), **tests 15/15**, `make benchmark` GREEN with five claim guards
   (tier, ledger, entanglement, counterfactual, docs-consistency).
 - **Methods ladder / composite (n=40 cell-layer combos, bootstrap CIs):**
-  lasso 0.820 [0.776, 0.859] leads a four-method statistical tier; the top
+  lasso 0.822 [0.778, 0.861] leads a four-method statistical tier; the top
   three are CI-separated from elastic (0.603) and below; intervention_anchored
-  sits on the boundary (−0.006 at n=34, +0.017 at n=38 — reported as a
-  margin). **H2 verdict: six principled attempts failed to beat lasso** —
+  sits on the boundary (−0.006 at n=34, +0.017 at n=38, +0.011 at n=40 —
+  reported as a margin). **H2 verdict: six principled attempts failed to beat lasso** —
   support selection, not direction, is the binding constraint.
 - **Entanglement is a construction property:** at ρ=0 the cross-site readout
   is chance on **four independently-built models** (0.501/0.518 vs
   own-site 0.933); ρ=0.5 gives 0.84/0.91, ρ=1.0 identity. The causal
   version (shared-unit masks) shows decodability ≠ necessity at ρ=0.5.
-- **Causal counterfactuals on every validated L1 cell (15+):** zeroing or
+- **Causal counterfactuals on all 20 validated L1 cells** (19 strict PASS
+  + A-seed2's benign control-margin miss): zeroing or
   scrambling the planted units drops that feature to 0.48–0.60 while
   equal-sized non-oracle masks hold 0.85–1.00; the scramble (exact marginal,
   destroyed code) reproduces the collapse, ruling out OOD; D's selectivity
@@ -49,9 +50,9 @@ SAE ground-truth family were found and cited mid-week).
   (architecture/position resist)**; geometry does not predict difficulty
   (ρ does).
 - **Untouched seed3 holdout (methods frozen, every task × ρ): 4/7 cells
-  constructed** —
-  C at attempt0 (4/4 seeds), E at attempt0 (4/4), B at attempt8, D-ρ0 at
-  attempt7 (4/4); A-s3 honestly exhausted at6.
+  constructed** — C at attempt0 (4/4 seeds), E at attempt0 (now 5/5),
+  B at attempt8, D-ρ0 at attempt7 (4/4); A-s3 exhausted at6 and both
+  ρ>0 seed3 cells exhausted at3 (near-misses 0.889/0.845).
 - **Three-layer reproduction:** fresh clone → `make benchmark` EXIT:0;
   `make full` skip-semantics EXIT:0; **from-scratch rebuild of the whole
   matrix: 14/21 cells in 80 runs with the pass-rate structure matching the
@@ -60,7 +61,7 @@ SAE ground-truth family were found and cited mid-week).
 
 ## How to look at it
 
-1. **Paper:** `docs/PAPER.md` (6 sections, 5 figures).
+1. **Paper:** `docs/PAPER.md` (6 sections, 6 captioned+referenced figures).
 2. **Demo:** `docs/DEMO.html` (+ `docs/demo_recording.mp4`, 14 s scroll).
 3. **README:** headline numbers + one-command reproduction.
 4. **Verify:** `make benchmark` (exits 0 on a fresh clone — proven).
