@@ -487,14 +487,14 @@ anywhere in the table.** The pattern holds on all five tasks, and on
 **every validated L1 cell (20 cells show chance-level interventions —
 19 pass the strict thresholds of `aggregate_counterfactual.py`, and the
 19th, A-seed2, misses only the control-margin line by 0.008 while its
-interventions remain at chance 0.50; A/B/C/E × seeds0-3 minus the
-exhausted A-s3, D ρ=0 × seeds0-3 —
+interventions remain at chance 0.50; the 20 = A 3 + B 4 + C 4 + D-ρ0 4
++ E 5 cells —
 `scripts/aggregate_counterfactual.py`)**: zeroing and scrambling the
 planted units drops that feature's readout to 0.48–0.60 while equal-sized
 non-oracle masks leave it at 0.85–1.00 (at least 0.24 above the
 interventions even in the worst cell), and the scramble's exact-marginal
 collapse rules out "zeroing is OOD". On the two-feature task the
-intervention is **selective — and replicated across all three
+intervention is **selective — and replicated across all four
 independently-built ρ=0 models** (seeds 0/1/2/3 × 5 stream seeds = 20
 draws: masking the planted set kills that feature to chance
 (0.50–0.56) while the sibling stays ≥0.88, in both intervention types
@@ -636,7 +636,7 @@ decay together.
 
 ```bash
 make benchmark        # tests + control agreement + summaries + figures
-                      #   + tier/ledger/entanglement/counterfactual guards
+                      #   + tier/ledger/entanglement/counterfactual/docs guards
 make full             # all five tasks with the per-ρ construction recipes
                       #   (fresh clone ~3 h GPU; existing checkout skips
                       #   PASS/exhausted cells in ~5 min)
