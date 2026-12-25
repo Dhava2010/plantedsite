@@ -99,7 +99,8 @@ ARCHITECTURE.md   claim, prior art, design, risks, week plan
 docs/PAPER.md     paper-style writeup (every number script-produced)
 NOTES.md          timestamped debug/experiment log (the real history)
 src/plant/        model, gradient routing, 5-phase training
-src/tasks/        A (XOR), B (3-bit parity), C (cross-stream), D (twin/overlap)
+src/tasks/        A (XOR), B (3-bit parity), C (cross-stream), D (twin/overlap),
+                  E (pure-memory XOR, no t-0 dependence)
 src/eval/         probes, scoring (site F1 / direction cos / leakage), methods,
                   baselines (ridge, stability, lasso, attribution, ablation, …)
 scripts/          run_matrix (grid+retry), run_baselines, summarize_matrix,
