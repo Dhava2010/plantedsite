@@ -35,7 +35,8 @@ cited mid-week).
 - **Causal counterfactuals on all 20 validated L1 cells** (19 strict PASS
   + A-seed2's benign control-margin miss): zeroing or
   scrambling the planted units drops that feature to 0.48–0.60 while
-  equal-sized non-oracle masks hold 0.85–1.00; the scramble (exact marginal,
+  equal-sized non-oracle masks hold 0.85–1.00 (E's 0.60 end is diagnosed —
+  ~8 content units carry it, PAPER §4.7); the scramble (exact marginal,
   destroyed code) reproduces the collapse, ruling out OOD; D's selectivity
   replicates across four models (20 stream-seed draws). L2 shows diffusion.
 - **Zero-sum trajectory:** formation ends at site 1.000 / CE 4.37; CE repair
