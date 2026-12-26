@@ -711,7 +711,11 @@ structure the metric exposes <em>is</em> the finding: <strong>a tuned L1
 probe is an unusually strong causal-recovery baseline</strong>, and the
 σ-structured MLE is the right direction estimator <em>conditional on a
 correct support</em> — support selection, not direction estimation, is
-now the binding constraint at 0.85 → 1.0.</p>
+now the binding constraint at 0.85 → 1.0. **Paired bootstrap CIs
+(B=2000, cells resampled jointly) make the negative rigorous: every
+method’s Δ vs lasso has a 95% CI entirely below zero — even the closest,
+postselect_logit, at [−0.028, −0.010] — so at n=40 no alternative is
+even statistically tied with lasso, let alone above it.</p>
 <p><strong>SAE robustness</strong> (<code>scripts/sae_sweep.py</code>):
 across a 5-config grid (width 32–256 × L1 0.005–0.03) <strong>every
 config abstains</strong> — no single latent ever reaches the 0.05
