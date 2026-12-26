@@ -25,7 +25,9 @@ cited mid-week).
   three are CI-separated from elastic (0.603) and below; intervention_anchored
   sits on the boundary (−0.006 at n=34, +0.017 at n=38, +0.011 at n=40 —
   reported as a margin). **H2 verdict: six principled attempts failed to beat lasso** —
-  support selection, not direction, is the binding constraint.
+  support selection, not direction, is the binding constraint; paired
+  bootstrap CIs (B=2000) put every alternative significantly below lasso
+  (closest: postselect_logit [−0.028, −0.010]).
 - **Entanglement is a construction property:** at ρ=0 the cross-site readout
   is chance on **four independently-built models** (0.501/0.518 vs
   own-site 0.933); ρ=0.5 gives 0.84/0.91, ρ=1.0 identity. The causal
