@@ -238,8 +238,16 @@ def composite_table():
                 continue
             arr = np.asarray(v, dtype=float)
             wins = int(np.sum(arr > lasso + 1e-9))
+            # paired bootstrap CI on the mean delta (cells resampled jointly)
+            idx = rng.integers(0, len(arr), size=(2000, len(arr)))
+            md = (arr[idx] - lasso[idx]).mean(axis=1)
+            lo, hi = np.percentile(md, [2.5, 97.5])
+            verdict = "CI excludes +0 (significantly below)" if hi < 0 else \
+                      ("CI includes 0 (statistically tied)" if lo <= 0 else
+                       "CI excludes -0 (significantly above)")
             print(f"  {m:24s} beats lasso on {wins}/{len(arr)} combos "
-                  f"(mean delta {arr.mean() - lasso.mean():+.4f})")
+                  f"(mean delta {arr.mean() - lasso.mean():+.4f}, "
+                  f"paired Δ95% CI [{lo:+.4f}, {hi:+.4f}] — {verdict})")
     (ROOT / "results/composite_table.md").write_text(table + "\n")
     print(f"\nwrote results/composite_table.md ({len(rows)} methods)")
 
