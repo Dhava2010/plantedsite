@@ -1,0 +1,19 @@
+taskE_seed0 L1: oracle=[1, 2, 4, 16, 18, 30, 36, 48] (|oracle|=8, content matched per unit-feature)
+  clean          mean 0.9920  range [0.9900, 0.9932]  n=5
+  zero_oracle    mean 0.6029  range [0.5283, 0.6378]  n=5
+  zero_content   mean 0.9437  range [0.9273, 0.9565]  n=5
+  zero_both      mean 0.4702  range [0.4097, 0.5051]  n=5
+  zero_random    mean 0.9822  range [0.9597, 0.9900]  n=5
+
+dose-response (oracle + top-N non-oracle content units):
+  top-8    mean 0.4702  range [0.4097, 0.5051]
+  top-16   mean 0.4855  range [0.4503, 0.5056]
+  top-32   mean 0.4979  range [0.4882, 0.5017]
+  top-64   mean 0.5000  range [0.5000, 0.5000]
+  top-128  mean 0.5000  range [0.5000, 0.5000]
+taskE_seed0 L1: oracle=[1, 2, 4, 16, 18, 30, 36, 48] (|oracle|=8, content matched per unit-feature)
+  clean          mean 0.9920  range [0.9900, 0.9932]  n=5
+  zero_oracle    mean 0.6029  range [0.5283, 0.6378]  n=5
+  zero_content   mean 0.9437  range [0.9273, 0.9565]  n=5
+  zero_both      mean 0.4702  range [0.4097, 0.5051]  n=5
+  zero_random    mean 0.9822  range [0.9597, 0.9900]  n=5

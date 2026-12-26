@@ -16,6 +16,7 @@ Regenerate everything with `make benchmark` (fast, no GPU) or `make full`
 | `counterfactual_*.json` | `scripts/counterfactual_ablation.py` | zero / scramble / random-mask conditions, mean[min,max] over 5 stream seeds |
 | `entanglement_table.md` + `entanglement_intervention_*.json` | `scripts/summarize_entanglement.py`, `scripts/entanglement_intervention.py` | decodability vs overlap; shared/private necessity |
 | `composite_table.md` | `scripts/make_figures.py composite_table()` | 14 methods × n cell-layer combos, bootstrap 95% CIs (B=2000) + paired-vs-lasso |
+| `e_residual_diagnosis.txt` | `scripts/diagnose_e_residual.py` | E's zeroing residual: oracle/content/both/random + top-N dose-response (~8 content units carry it) |
 | `trajectory_*.json` | `scripts/trajectory_probe.py` | site/CE per interleave snapshot (zero-sum trajectory) |
 | `day1/taskB/taskC_gate_*_evidence.json` | archived at PASS time | immutable pass evidence (canonical reports get rewritten by reruns) |
 

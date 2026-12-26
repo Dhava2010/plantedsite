@@ -497,7 +497,22 @@ interventions remain at chance 0.50; the 20 = A 3 + B 4 + C 4 + D-ρ0 4
 planted units drops that feature's readout to 0.48–0.60 while equal-sized
 non-oracle masks leave it at 0.85–1.00 (at least 0.24 above the
 interventions even in the worst cell), and the scramble's exact-marginal
-collapse rules out "zeroing is OOD". On the two-feature task the
+collapse rules out "zeroing is OOD".
+
+**Why E's zeroing stops at 0.603 — diagnosed** (`scripts/diagnose_e_residual.py`,
+5 stream seeds): E's residual lives in **~8 non-oracle content units**.
+Zeroing the oracle alone leaves them (0.603 [0.528, 0.638]); zeroing the
+top-|w| content units *too* collapses discrimination (0.470 — and by
+top-64 the readout pins at exactly 0.5000 across all seeds, i.e. constant
+predictions = no discrimination, not "half correct"); content units alone
+barely matter (0.944 — the gate signal is **redundantly encoded across
+both channels**), and size-matched random masks survive (0.982). E is the
+pure-memory task where z is a *function of content*, so a small content-
+path copy of the gate signal is expected; the planted site remains the
+dominant carrier (zeroing it alone is the largest single drop, 0.992→
+0.603, vs 0.992→0.944 for content).
+
+On the two-feature task the
 intervention is **selective — and replicated across all four
 independently-built ρ=0 models** (seeds 0/1/2/3 × 5 stream seeds = 20
 draws: masking the planted set kills that feature to chance
