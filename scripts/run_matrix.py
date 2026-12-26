@@ -69,7 +69,7 @@ def main():
                         "gradient-routed write; tags task{X}_pL{L}_seedN)")
     p.add_argument("--d-model", type=int, default=None, metavar="D",
                    help="d_model override (architecture scaling; k stays at"
-                        " n_units so chance stays k/d; tags taskA_dD_seedN)")
+                        " n_units so chance stays k/d; tags task{L}_dD_seedN)")
     p.add_argument("--units", type=int, default=None, metavar="K",
                    help="n_units override (k-sweep: chance = "
                         "k/d scales with it; cells tag as task{L}_kK_seedN)")
