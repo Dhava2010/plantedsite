@@ -106,7 +106,11 @@ src/tasks/        A (XOR), B (3-bit parity), C (cross-stream), D (twin/overlap),
 src/eval/         probes, scoring (site F1 / direction cos / leakage), methods,
                   baselines (ridge, stability, lasso, attribution, ablation, …)
 scripts/          run_matrix (grid+retry), run_baselines, summarize_matrix,
-                  probe/diagnostic scripts
+                  make_figures (tables/figures), trajectory_probe,
+                  entanglement_intervention, count_rescue_runs, sae_sweep,
+                  unit_geometry, counterfactual/aggregate, update_demo_table,
+                  and the claim guards (check_*) — full artifact→script map
+                  in results/README.md
 tests/            data-truth suites (no-shortcut proofs) + metric sanity gates
 results/          reports, oracles, models, baselines, attempts log
 ```
