@@ -39,9 +39,11 @@ cited mid-week).
   ~8 content units carry it, PAPER §4.7); the scramble (exact marginal,
   destroyed code) reproduces the collapse, ruling out OOD; D's selectivity
   replicates across four models (20 stream-seed draws). L2 shows diffusion.
-- **Zero-sum trajectory:** formation ends at site 1.000 / CE 4.37; CE repair
+- **Zero-sum trajectory (task A):** formation ends at site 1.000 / CE 4.37; CE repair
   crashes site to 0.724; recovery to 0.94 — the site must survive its own
-  CE repair (why the gate needs both numbers).
+  CE repair (why the gate needs both numbers). E's own trajectory never
+  crashes (site ≥0.969, CE 4.71→1.85 — the arc is task-dependent,
+  PAPER §4.3).
 - **Ablation matrix complete:** λ aux-loss load-bearing (dose-response
   peaking at λ≈2 — λ=4.0 passes but sits below it, and doubled pressure
   does not rescue the width axis);

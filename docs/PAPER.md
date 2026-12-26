@@ -333,8 +333,17 @@ works, the LM is destroyed), the interleave repairs CE violently (4.37 →
 9900. Formation and LM health are therefore not just endpoint-competing
 but *sequentially* traded: **the site must survive its own CE repair**,
 which is exactly why the gate needs both numbers and why retries exist.
+
+**Generality check (task E, same protocol):** the arc does *not*
+replicate — E's site never crashes (≥0.969 at every snapshot) while CE
+falls gradually 4.71→1.85 across the full run
+(`results/trajectory_taskE_seed0.json`). A's violent reallocation (perfect
+site at CE 4.37, crash to 0.724 during repair) and E's gradual repair are
+two regimes: the zero-sum arc is **task-dependent**, a mechanism example
+rather than a universal law. The figure below is task A.
+
 ![Site emergence during the interleave phase](../figures/trajectory.png)
-*Figure 3: site emergence during the interleave phase — the zero-sum
+*Figure 3: site emergence during the interleave phase (task A) — the zero-sum
 in motion (site 1.000 at CE 4.37 → repair crash → recovery).*
 
 ### 4.4 Task D (entanglement) — COMPLETE, all three ρ validated
