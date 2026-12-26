@@ -35,7 +35,7 @@ rising to 0.84/0.91 at ρ=0.5 and identity at ρ=1.0; (4) the **planting
 process is a measured zero-sum** — site storage and LM damage share
 parameters (parity's `linear1` ≈ +1.2 CE and the only site-climb driver),
 forcing a validation-retry construction whose attempt statistics are
-reported (194 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
+reported (198 logged runs in `attempts_log.jsonl`), with ablations showing the flag-LM aux loss is
 load-bearing (site collapses without it); the k=8 recipe does not
 transfer to k=4/16 at λ=1.0 (both exhausted at 9 attempts) but **λ=2.0
 rescues both at attempt0** — construction difficulty splits into
@@ -650,9 +650,13 @@ decay together.
   (write pressure per unit dilutes as the layer widens, the unit set
   changes shape, or the write moves off the layer whose activations the
   aux-LM pressure rewards). Off-base construction is an open problem the
-  benchmark reports rather than hides (53 off-base ledger runs: 30 at
-  λ=1.0 across four axes + 23 in the rescue matrix — 14 at λ=2.0, 6 at
+  benchmark reports rather than hides (55 off-base ledger runs: 30 at
+  λ=1.0 across four axes + 25 in the rescue matrix — 16 at λ=2.0, 6 at
   λ=1.5 threshold probes, 3 d=128 × λ=4.0; `scripts/count_rescue_runs.py`).
+**Cross-task replication (easy task C):** both ends of the split reproduce
+— k=4 × λ2.0 passes at attempt0 (site 0.987, L0 0.509, CE 1.57) while
+d=128 × λ2.0 fails its attempt (site 0.614, CE 1.33 healthy) — so the
+shape-rescue and width-resistance are properties of the axes, not of A.
 - **Method failures (all measured, all in §4.1):** postselect-ridge, OLS,
   elastic-stability, intervention-repair (it *broke* a correct support),
   DictionaryIntervention (chance-level). Six attempts, lasso holds.

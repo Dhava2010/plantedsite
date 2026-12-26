@@ -91,7 +91,7 @@ off-base axes (k≠8, d≠64, layer≠1) all exhaust at λ=1.0 with healthy CE �
 but a λ=2.0 rescue matrix splits them cleanly: **k=4 and k=16 pass at
 attempt0; d=128 and layer=2 exhaust at 6** — aux pressure scales with
 *unit-set shape* (how many units must be found), not width or position
-(53 off-base ledger runs; `figures/rescue_matrix.png`).
+(55 off-base ledger runs; both split ends reproduce on task C — k4 passes attempt0, d128 fails attempt0; `figures/rescue_matrix.png`).
 
 ## Layout
 

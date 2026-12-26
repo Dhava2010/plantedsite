@@ -7,7 +7,7 @@ Regenerate everything with `make benchmark` (fast, no GPU) or `make full`
 | Path | Produced by | What it holds |
 |---|---|---|
 | `matrix/task*_report.json` | `scripts/run_matrix.py` | per-cell gate verdicts (site / layer0 / CE), attempt number, config |
-| `matrix/attempts_log.jsonl` | `scripts/run_matrix.py` | **every** training attempt ever made (194 rows as of 2026-12-25) — pass rates, exhaustion counts, `count_rescue_runs.py` reads it |
+| `matrix/attempts_log.jsonl` | `scripts/run_matrix.py` | **every** training attempt ever made (198 rows as of 2026-12-26) — pass rates, exhaustion counts, `count_rescue_runs.py` reads it |
 | `matrix/models/*.pt` (57, gitignored) | `scripts/run_matrix.py` | checkpoints incl. `_snap{step}.pt` trajectory snapshots |
 | `matrix/oracles/*.json` | `write_artifacts()` | planted ground truth per cell (units, heads, tag_seed = cell seed) |
 | `matrix/summary*.md` | `scripts/summarize_matrix.py` | cell table + per-task pass rates |

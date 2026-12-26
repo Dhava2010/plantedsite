@@ -76,11 +76,12 @@ cited mid-week).
 ## Honest open problems (documented, not hidden)
 
 - Off-base construction at the *architecture* axes (d≠64, layer≠1)
-  remains unsolved under every tried recipe (53 off-base ledger runs,
+  remains unsolved under every tried recipe (55 off-base ledger runs,
   all with healthy CE — the rescue matrix splits the axes: k passes at
   attempt0, width/position exhaust at6, and λ=4.0 double-pressure on
-  width also exhausts).
-  The k≠8 axis is solved (λ=2.0, attempt0 both sizes).
+  width also exhausts; both ends reproduce on easy task C — k4 passes
+  attempt0, d128 fails attempt0).
+  The k≠8 axis is solved (λ=2.0, attempt0 both sizes, tasks A and C).
 - ρ=0.5/ρ=1.0 pass only seed0 (2/8 seeds total — seed3 screening
   exhausted both ρ with near-misses 0.889/0.845) — reported as-is.
 - A-s3 holdout exhaustion; the composite's intervention↔elastic boundary

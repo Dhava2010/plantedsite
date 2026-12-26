@@ -1,13 +1,13 @@
 [
   {
-    "task": "E",
+    "task": "C",
     "seed": 0,
     "gate": "PASS",
-    "site": 0.9598,
-    "layer0": 0.5133,
-    "heldout_lm_ce": 1.5913,
-    "z_loss": 0.1863,
-    "seconds": 717.6,
+    "site": 0.9873,
+    "layer0": 0.5093,
+    "heldout_lm_ce": 1.5695,
+    "z_loss": 0.0793,
+    "seconds": 725.5,
     "attempts_used": 1,
     "train_seed": 0
   }

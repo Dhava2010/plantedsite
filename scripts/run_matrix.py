@@ -71,8 +71,8 @@ def main():
                    help="d_model override (architecture scaling; k stays at"
                         " n_units so chance stays k/d; tags taskA_dD_seedN)")
     p.add_argument("--units", type=int, default=None, metavar="K",
-                   help="n_units override for task A (k-sweep: chance = "
-                        "k/d scales with it; cells tag as taskA_kK_seedN)")
+                   help="n_units override (k-sweep: chance = "
+                        "k/d scales with it; cells tag as task{L}_kK_seedN)")
     p.add_argument("--lambda-aux", type=float, default=None, metavar="L",
                    help="flag-LM aux loss weight (LAMBDA_AUX ablation); "
                         "cells tag as taskL_lam{L}_seedN")
@@ -135,7 +135,8 @@ def main():
     if args.joint is not None:
         task_overrides.setdefault("D", {})["joint_xor"] = (args.joint == "on")
     if args.units is not None:
-        task_overrides.setdefault("A", {})["n_units"] = args.units
+        for t in ("A", "B", "C", "D", "E"):
+            task_overrides.setdefault(t, {})["n_units"] = args.units
     if args.d_model is not None:
         for t in ("A", "B", "C", "D", "E"):
             task_overrides.setdefault(t, {})["d_model"] = args.d_model
@@ -167,8 +168,8 @@ def main():
             cell_tag = f"task{task}_seed{seed}"
             if task == "D" and args.overlap is not None:
                 cell_tag = f"task{task}_o{args.overlap}_seed{seed}"
-            if task == "A" and args.units is not None:
-                cell_tag = f"taskA_k{args.units}_seed{seed}"
+            if args.units is not None:
+                cell_tag = f"task{task}_k{args.units}_seed{seed}"
             if args.d_model is not None:
                 cell_tag = f"task{task}_d{args.d_model}_seed{seed}"
             if args.plant_layer is not None:
