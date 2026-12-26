@@ -63,9 +63,10 @@ while joint's simultaneous gradients conflict on shared rows.
 ![Entanglement: decodability and necessity vs overlap](figures/entanglement.png)
 
 **Causal interventions (the site is a handle, not a shadow):** zeroing the
-planted units drops their feature's readout to **chance on all five tasks**
-(A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, E 0.992→0.603, D selective
-0.530/0.506 with the sibling feature intact at 0.92/0.89) while equal-sized
+planted units drops their feature's readout to **chance on four of five
+tasks** (A 0.985→0.478, B 0.996→0.499, C 0.973→0.505, D selective
+0.530/0.506 with the sibling feature intact at 0.92/0.89; E stops at
+0.603 — diagnosed, ~8 content units carry it, PAPER §4.7) while equal-sized
 non-oracle masks leave it intact (0.91–1.00, **5 stream seeds, every
 condition's range separated**); a **distribution-preserving value-scramble**
 reproduces the effect (0.50–0.51 vs controls 0.94–0.99), ruling out
