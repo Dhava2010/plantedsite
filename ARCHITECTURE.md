@@ -36,7 +36,9 @@ Both can fail. If H1 fails, that is a finding (the gap does not exist on these m
 > — shipped as the structured negative §4.1/§4.7 of PAPER. Beyond the
 > registered hypotheses: (a) **the site is now causally validated** —
 > zero AND distribution-preserving scramble interventions drop the readout
-> to chance on all FIVE tasks (20 validated L1 cells) with non-overlapping
+> to chance — zeroing on four of five tasks (E stops at 0.603, diagnosed
+> ~8 content units; its scramble does reach 0.492), scramble on all five
+> (20 validated L1 cells) with non-overlapping
 > 5-seed CIs, feature-selective on D, diffusing at L2, and a causal-mass
 > curve (probe top-4 restores 97% vs random 71%); (b) ρ=0 entanglement
 > replicated 4/4 seeds (cross-readout 0.501/0.518 vs own 0.933);
