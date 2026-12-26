@@ -1,7 +1,9 @@
 """Diagnose Task E's residual-after-zeroing (documented open problem).
 
 E's site accuracy after zeroing the oracle tag-units stays ~0.53-0.64
-(chance = 0.125) while other tasks fall to chance — "observed, not
+(balanced-accuracy chance = 0.5 for this counterfactual metric; the
+0.125 figure quoted elsewhere is set-F1 chance, a different metric)
+while other tasks fall to ~0.5 — "observed, not
 diagnosed" (PAPER/CLOSING). Hypothesis: the gate probe's weight lives
 partly on NON-oracle units that carry the same z signal through another
 path (content/lag channels). Test, per stream seed:
