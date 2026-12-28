@@ -93,7 +93,7 @@ behind an LM-fidelity gate.** Closest work:
   arXiv 2410.07456 — scalable ground-truth evaluation framework for SAEs),
   *Sanity Checks for SAEs* (arXiv 2602.14111 — synthetic known-feature
   setups where SAEs recover ~9% of true features despite 71% explained
-  variance), and *Are SAE Benchmarks Reliable?* (arXiv 2605.18229). All
+  variance), and *Are Sparse Autoencoder Benchmarks Reliable?* (arXiv 2605.18229). All
   evaluate SAE recovery of **specified/synthetic data-level features**;
   PlantedSite plants features inside a *trained* LM by constraining
   gradient writes and scores site + direction for the diagnostic probe
@@ -431,7 +431,7 @@ are recorded in each oracle JSON; every attempt is in
 
 L2 (the layer *after* the plant) is systematically harder than L1 (the plant
 layer itself): probe site acc 0.66–0.95 vs 0.95+; lasso F1 0.75–1.0 vs
-0.875–1.0; ridge 0.625–0.75. Notably **ablation's selection survives L2
+0.875–1.0; ridge 0.625–0.75. **Ablation's selection survives L2
 (0.875–1.0) while its direction estimate collapses** (cos 0.08–0.74 —
 ablation drops are magnitudes, not signed directions), whereas lasso's
 direction stays 0.68–0.96. Site information diffuses past the plant layer;

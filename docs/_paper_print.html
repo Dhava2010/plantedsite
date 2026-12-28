@@ -350,14 +350,14 @@ family, with an entanglement axis and an LM-fidelity gate.</p></li>
 <em>SAGE</em> (Venhoff et al., arXiv 2410.07456 — scalable ground-truth
 evaluation framework for SAEs), <em>Sanity Checks for SAEs</em> (arXiv
 2602.14111 — synthetic known-feature setups where SAEs recover ~9% of
-true features despite 71% explained variance), and <em>Are SAE
-Benchmarks Reliable?</em> (arXiv 2605.18229). All evaluate SAE recovery
-of <strong>specified/synthetic data-level features</strong>; PlantedSite
-plants features inside a <em>trained</em> LM by constraining gradient
-writes and scores site + direction for the diagnostic probe family
-behind an LM-fidelity gate. Our SAE row (abstains on every cell, §4.1)
-independently converges on their recovery-skepticism from the opposite
-direction.</p></li>
+true features despite 71% explained variance), and <em>Are Sparse
+Autoencoder Benchmarks Reliable?</em> (arXiv 2605.18229). All evaluate
+SAE recovery of <strong>specified/synthetic data-level
+features</strong>; PlantedSite plants features inside a <em>trained</em>
+LM by constraining gradient writes and scores site + direction for the
+diagnostic probe family behind an LM-fidelity gate. Our SAE row
+(abstains on every cell, §4.1) independently converges on their
+recovery-skepticism from the opposite direction.</p></li>
 <li><p><strong>GRAFT (arXiv 2610.17062, NeurIPS 2026)</strong> —
 gradient routing applied to <em>adapter</em> parameters for behavior
 removal (unlearning): routing as a tool, not a localization benchmark;
@@ -1041,12 +1041,12 @@ oracle JSON; every attempt is in
 <h3 id="method-layer-structure">4.5 Method × layer structure</h3>
 <p>L2 (the layer <em>after</em> the plant) is systematically harder than
 L1 (the plant layer itself): probe site acc 0.66–0.95 vs 0.95+; lasso F1
-0.75–1.0 vs 0.875–1.0; ridge 0.625–0.75. Notably <strong>ablation’s
-selection survives L2 (0.875–1.0) while its direction estimate
-collapses</strong> (cos 0.08–0.74 — ablation drops are magnitudes, not
-signed directions), whereas lasso’s direction stays 0.68–0.96. Site
-information diffuses past the plant layer; sparsity-aware selection
-degrades gracefully, gradient-free direction estimates do not.</p>
+0.75–1.0 vs 0.875–1.0; ridge 0.625–0.75. <strong>Ablation’s selection
+survives L2 (0.875–1.0) while its direction estimate collapses</strong>
+(cos 0.08–0.74 — ablation drops are magnitudes, not signed directions),
+whereas lasso’s direction stays 0.68–0.96. Site information diffuses
+past the plant layer; sparsity-aware selection degrades gracefully,
+gradient-free direction estimates do not.</p>
 <h3 id="λ-ablation-the-flag-lm-aux-loss-is-load-bearing">4.6 λ ablation
 — the flag-LM aux loss is load-bearing</h3>
 <p><code>LAMBDA_AUX</code> weights the auxiliary flag-LM term in
