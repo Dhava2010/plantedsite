@@ -1,15 +1,21 @@
 # PlantedSite
 
-**A benchmark for localizing and orienting planted features in trained
-transformers.** Most interpretability benchmarks ask *can you decode X?*
-PlantedSite asks *where is X, and along which direction* — with ground truth
-because the feature was **planted under gradient routing** during training,
-then gated by a fidelity contract before it ships as an oracle.
+PlantedSite is a benchmark for AI methods that claim to find *where* a neural
+network stores information. We train small language models so that a chosen
+fact lives in exactly **8 known neurons**, then grade **14 popular finding
+methods** against that known answer — with causal tests to prove the answer
+really lives there: zero out the right neurons and the model's answer
+collapses; zero out random neurons and nothing happens. Ships **28 validated
+models across 5 tasks**, every number produced by a script, and an experiment
+log where every attempt — including every failure — is recorded.
 
-```
-site balanced-acc ≥ 0.90   ·   layer-0 leakage ≤ 0.75   ·   held-out CE ≤ 2.0
-(random ≈ 3.47, site chance ≈ 0.125 for k=8 of d=64)
-```
+**[Live demo](https://dhava2010.github.io/plantedsite/docs/DEMO.html)** ·
+**[Paper (PDF)](docs/PAPER.pdf)** ·
+**[Demo video, 14 s](docs/demo_recording.mp4)** ·
+**[Benchmark results](results/README.md)** ·
+**[Run it in 1 minute](#quickstart)**
+
+---
 
 ## Headline results (all produced by `scripts/`, no hand numbers)
 
@@ -116,7 +122,9 @@ tests/            data-truth suites (no-shortcut proofs) + metric sanity gates
 results/          reports, oracles, models, baselines, attempts log
 ```
 
-## Quickstart (M4 Mac, Python 3.9 with torch — use `/usr/bin/python3`)
+## Quickstart
+
+Works on a 16 GB Apple M4 with system Python 3.9 + torch (`/usr/bin/python3`):
 
 ```bash
 make benchmark     # ONE command: tests + control + summaries + figures + 5 claim guards (~1 min, CPU)
